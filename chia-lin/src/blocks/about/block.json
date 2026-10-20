@@ -26,7 +26,7 @@
 		"imageMain": {
 			"type": "object",
 			"role": "content",
-			"default": { "id": 0, "alt": "生產線上的藥瓶", "fallback": "about-main.webp" }
+			"default": { "id": 0, "alt": "夕陽下行駛於公路的配送貨車", "fallback": "about-main.webp" }
 		}
 	},
 	"editorScript": "file:./index.js",

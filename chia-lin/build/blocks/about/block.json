@@ -41,7 +41,7 @@
       "role": "content",
       "default": {
         "id": 0,
-        "alt": "生產線上的藥瓶",
+        "alt": "夕陽下行駛於公路的配送貨車",
         "fallback": "about-main.webp"
       }
     }
