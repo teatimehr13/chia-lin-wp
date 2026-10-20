@@ -5,7 +5,7 @@
 	"title": "最新品項",
 	"category": "chln",
 	"icon": "products",
-	"description": "首頁的近期品項：標題列（說明、輪播切換、按鈕），加上最新上架藥品的輪播（篇數可調）。",
+	"description": "首頁的最新品項：標題列（說明、輪播切換、按鈕），加上最新上架藥品的輪播（篇數可調）。",
 	"textdomain": "chia-lin",
 	"supports": {
 		"html": false,

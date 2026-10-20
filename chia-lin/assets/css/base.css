@@ -18,7 +18,7 @@
   transform: none;
 }
 
-/* 設計尺寸（原網站 Bricks 的字級與間距變數，換算為 16px 基準的 rem） */
+/* 設計尺寸（字級與間距，16px 基準的 rem） */
 /* 斷點：991／767／478（theme-check.json） */
 
 :root {
@@ -31,13 +31,11 @@
   --chln-fs-h2: clamp(1.8125rem, 1.4681rem + 1.47vw, 2.64375rem);
   --chln-fs-h3: clamp(1.5rem, 1.2075rem + 1.249vw, 2.20625rem);
   --chln-fs-h4: clamp(1.375rem, 1.1806rem + 0.829vw, 1.84375rem);
-  --chln-space-15: clamp(1.875rem, 0.9375rem + 3.125vw, 3.75rem);
   --chln-space-16: clamp(2rem, 1rem + 3.3333vw, 4rem);
   --chln-space-24: clamp(3rem, 1.5rem + 5vw, 6rem);
   /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：手機 56px → 1440px 寬 160px */
   --chln-section-space: clamp(3.5rem, 1.643rem + 9.286vw, 10rem);
   --chln-gutter: 1.25rem;
-  --chln-content: 70rem;
   --chln-wide: 80rem;
   --chln-muted: color-mix(in srgb, var(--wp--preset--color--black) 42%, transparent);
 }
@@ -49,7 +47,7 @@
 }
 
 /* 基本元素 */
-/* 原網站依賴的瀏覽器與 Bricks 預設（連結顏色、行高、按鈕字體）在這裡明確寫出，讓編輯器（WordPress 預設樣式）與前台一致。 */
+/* 連結顏色、行高、按鈕字體在這裡明確寫出，讓編輯器（WordPress 預設樣式）與前台一致。 */
 
 *,
 *::before,

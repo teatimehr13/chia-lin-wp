@@ -46,11 +46,6 @@
           "color": "#1e2a38"
         },
         {
-          "slug": "service-desc",
-          "name": "服務說明",
-          "color": "#67717d"
-        },
-        {
           "slug": "footnote",
           "name": "頁尾小字",
           "color": "#999999"

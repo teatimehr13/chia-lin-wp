@@ -181,13 +181,13 @@ function chln_drug_category_tree() {
 }
 
 /**
- * 藥品卡片（首頁近期品項、列表、相關產品共用）.
+ * 藥品卡片（首頁最新品項、列表、相關產品共用）.
  *
  * @param int    $post_id     藥品 ID.
  * @param string $more_label  「查看詳情」文字.
  * @param string $ingredient_label 主成分前綴文字.
  *
- * 兩個文字都留空時為精簡卡（首頁近期品項）：不顯示主成分與「查看詳情」，改由名稱連到產品頁.
+ * 兩個文字都留空時為精簡卡（首頁最新品項）：不顯示主成分與「查看詳情」，改由名稱連到產品頁.
  * @return string
  */
 function chln_drug_card( $post_id, $more_label, $ingredient_label ) {
@@ -351,7 +351,7 @@ function chln_breadcrumbs( $items ) {
 add_action(
 	'rest_api_init',
 	static function () {
-		// 編輯器預覽用（首頁近期品項、藥品列表與內頁的樣板組件）：公開資料，與前台卡片內容相同.
+		// 編輯器預覽用（首頁最新品項、藥品列表與內頁的樣板組件）：公開資料，與前台卡片內容相同.
 		register_rest_route(
 			'chln/v1',
 			'/drugs',

@@ -1,4 +1,4 @@
-/* 首頁：主視覺、數據、近期品項、關於嘉林、服務項目、行動呼籲。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+/* 首頁：主視覺、數據、最新品項、關於嘉林、服務項目、行動呼籲（檔案內順序；頁面順序見 patterns/home.php）。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
 
 /* 首頁：主視覺 */
 
@@ -203,7 +203,7 @@
   }
 }
 
-/* 首頁：近期品項（標題列＋輪播；輪播左對齊內容寬、往右延伸到畫面邊緣）
+/* 首頁：最新品項（標題列＋輪播；輪播左對齊內容寬、往右延伸到畫面邊緣）
    每張卡寬 --slide：992px 以上一個內容寬放 3.9 張、991px 以下 2.3 張、478px 以下 0.8 張 */
 
 .recent-products {
@@ -407,8 +407,8 @@
 .about-map-dots {
   opacity: 0.3;
   /* 南端淡出（北端有總部，不淡） */
-  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 88%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, var(--wp--preset--color--black) 88%, transparent 98%);
+  mask-image: linear-gradient(to bottom, var(--wp--preset--color--black) 88%, transparent 98%);
 }
 
 /* 連線：往台中往西拱、往高雄經島中央，呈扇形展開；兩端漸層淡出（stroke 指向 render.php 的 linearGradient） */
@@ -508,7 +508,8 @@
   display: grid;
   grid-template-columns: 14.375rem 1fr;
   align-items: start;
-  gap: 8rem;
+  /* 1200px 寬 80px → 1440px 寬 128px */
+  gap: clamp(5rem, 20vw - 10rem, 8rem);
 }
 
 .services-intro {
@@ -544,7 +545,6 @@
   content: counter(service, decimal-leading-zero);
   padding-left: 0.5rem;
   color: color-mix(in srgb, var(--wp--preset--color--primary) 35%, var(--wp--preset--color--white));
-  font-family: var(--wp--preset--font-family--en);
   font-size: 2.5rem;
   font-weight: 300;
   line-height: 1;
@@ -569,12 +569,6 @@
   /* 中文只在標點與空白處換行，避免斷在詞中間 */
   word-break: keep-all;
   overflow-wrap: break-word;
-}
-
-@media (max-width: 1199px) {
-  .services-grid {
-    gap: 5rem;
-  }
 }
 
 @media (max-width: 991px) {

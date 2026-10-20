@@ -46,7 +46,7 @@ function chln_url( $url ) {
 }
 
 /**
- * 區段標題組：藍色短線、英文眉標、標題（近期品項、關於嘉林、服務項目共用）.
+ * 區段標題組：英文眉標、標題（關於嘉林、服務項目、最新品項共用）.
  *
  * @param string $eyebrow 眉標.
  * @param string $heading 標題.
