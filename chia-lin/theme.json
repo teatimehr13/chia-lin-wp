@@ -1,0 +1,238 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": false,
+    "border": {
+      "color": false,
+      "radius": false,
+      "style": false,
+      "width": false
+    },
+    "color": {
+      "custom": false,
+      "customDuotone": false,
+      "customGradient": false,
+      "defaultDuotone": false,
+      "defaultGradients": false,
+      "defaultPalette": false,
+      "duotone": [],
+      "link": false,
+      "palette": [
+        {
+          "slug": "primary",
+          "name": "主色藍",
+          "color": "#1956af"
+        },
+        {
+          "slug": "primary-dark",
+          "name": "深藍",
+          "color": "#124688"
+        },
+        {
+          "slug": "primary-soft",
+          "name": "淺藍底（分類選取）",
+          "color": "#ecf2fd"
+        },
+        {
+          "slug": "text",
+          "name": "內文",
+          "color": "#363636"
+        },
+        {
+          "slug": "heading",
+          "name": "數據數字",
+          "color": "#1e2a38"
+        },
+        {
+          "slug": "service-desc",
+          "name": "服務說明",
+          "color": "#67717d"
+        },
+        {
+          "slug": "footnote",
+          "name": "頁尾小字",
+          "color": "#999999"
+        },
+        {
+          "slug": "white",
+          "name": "白",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "black",
+          "name": "黑",
+          "color": "#000000"
+        },
+        {
+          "slug": "section-gray",
+          "name": "灰底區塊（服務項目）",
+          "color": "#f2f2f2"
+        },
+        {
+          "slug": "rule-dark",
+          "name": "深色分隔線（服務項目）",
+          "color": "#666666"
+        },
+        {
+          "slug": "surface",
+          "name": "淺灰底",
+          "color": "#f8f8f8"
+        },
+        {
+          "slug": "pill",
+          "name": "分類膠囊底",
+          "color": "#f3f4f6"
+        },
+        {
+          "slug": "pill-text",
+          "name": "分類膠囊文字",
+          "color": "#374151"
+        },
+        {
+          "slug": "border",
+          "name": "分隔線",
+          "color": "#ebecef"
+        },
+        {
+          "slug": "border-light",
+          "name": "細分隔線",
+          "color": "#eeeeee"
+        },
+        {
+          "slug": "field-border",
+          "name": "輸入框框線",
+          "color": "#dddedf"
+        },
+        {
+          "slug": "search-border",
+          "name": "搜尋框框線",
+          "color": "#e0e0e0"
+        },
+        {
+          "slug": "navy",
+          "name": "深海軍藍（陰影、遮罩）",
+          "color": "#051b28"
+        },
+        {
+          "slug": "hero-badge",
+          "name": "主視覺標章底",
+          "color": "#112b48"
+        },
+        {
+          "slug": "cta-overlay",
+          "name": "CTA 遮罩",
+          "color": "#071927"
+        },
+        {
+          "slug": "text-dark",
+          "name": "深色文字（麵包屑目前頁）",
+          "color": "#2c3436"
+        },
+        {
+          "slug": "nav-link",
+          "name": "手機選單子項目",
+          "color": "#757575"
+        },
+        {
+          "slug": "caret",
+          "name": "下拉箭頭",
+          "color": "#808080"
+        },
+        {
+          "slug": "cta-overlay-deep",
+          "name": "CTA 遮罩（深）",
+          "color": "#051623"
+        },
+        {
+          "slug": "error",
+          "name": "錯誤訊息",
+          "color": "#c62828"
+        }
+      ]
+    },
+    "layout": {
+      "allowEditing": false,
+      "allowCustomContentAndWideSize": false
+    },
+    "shadow": {
+      "defaultPresets": false
+    },
+    "spacing": {
+      "blockGap": null,
+      "customSpacingSize": false,
+      "defaultSpacingSizes": false,
+      "margin": false,
+      "padding": false,
+      "units": [
+        "rem"
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "dropCap": false,
+      "fluid": false,
+      "fontFamilies": [
+        {
+          "slug": "body",
+          "name": "內文（Noto Sans TC）",
+          "fontFamily": "\"Noto Sans TC\", sans-serif"
+        },
+        {
+          "slug": "en",
+          "name": "英文標籤（Roboto Condensed）",
+          "fontFamily": "\"Roboto Condensed\", sans-serif"
+        }
+      ],
+      "fontSizes": [],
+      "fontStyle": false,
+      "fontWeight": false,
+      "letterSpacing": false,
+      "lineHeight": false,
+      "textDecoration": false,
+      "textTransform": false,
+      "writingMode": false
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    },
+    {
+      "name": "drug-archive",
+      "title": "藥品列表（全部產品、分類、搜尋）",
+      "area": "uncategorized"
+    },
+    {
+      "name": "drug-single",
+      "title": "藥品內頁",
+      "area": "uncategorized"
+    },
+    {
+      "name": "not-found",
+      "title": "找不到頁面（404）",
+      "area": "uncategorized"
+    }
+  ],
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--body)"
+        }
+      }
+    }
+  }
+}

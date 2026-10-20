@@ -1,0 +1,90 @@
+<?php
+/**
+ * 樣式與腳本載入.
+ *
+ * 前台與編輯器 iframe 共用 assets/css/ 的樣式（以 enqueue_block_assets 依序載入，依區域分檔方便維護）；
+ * 互動腳本只在前台載入。新增前台腳本時加進 $scripts.
+ *
+ * @package chia-lin
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * 主題檔案的版本字串（檔案修改時間），避免快取舊檔.
+ *
+ * @param string $file 相對主題根目錄的路徑.
+ * @return string
+ */
+function chln_asset_version( $file ) {
+	$path = get_theme_file_path( $file );
+	return file_exists( $path ) ? CHLN_VERSION . '.' . filemtime( $path ) : CHLN_VERSION;
+}
+
+add_action(
+	'enqueue_block_assets',
+	static function () {
+		// 網頁字體（theme.json 的 fontFamilies）：Noto Sans TC 與 Roboto Condensed，只載入用到的字重.
+		wp_enqueue_style( 'chln-fonts', 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Roboto+Condensed:wght@300;500;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts 以網址參數管理版本.
+		// 依區域分檔，順序即原本單一檔案的頁面順序（後面的檔案可覆寫前面的規則）.
+		$styles   = array( 'base', 'header', 'home', 'contact', 'drug', 'pages', 'footer', 'motion' );
+		$previous = 'chln-fonts';
+		foreach ( $styles as $style ) {
+			$file = 'assets/css/' . $style . '.css';
+			wp_enqueue_style( 'chln-' . $style, get_theme_file_uri( $file ), array( $previous ), chln_asset_version( $file ) );
+			$previous = 'chln-' . $style;
+		}
+
+		// 首頁與「設計版面」頁面的前台不顯示頁面標題，編輯器也隱藏標題欄位，讓編輯畫面與前台一致（標題仍可在右側「頁面」設定修改）.
+		$chln_post = is_admin() ? get_post() : null;
+		if ( $chln_post && ( (int) get_option( 'page_on_front' ) === $chln_post->ID || 'page-templates/design.php' === get_page_template_slug( $chln_post ) ) ) {
+			wp_add_inline_style( 'chln-base', '.editor-visual-editor__post-title-wrapper { display: none; }' );
+		}
+	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$scripts = array( 'navigation', 'motion', 'slider', 'lightbox', 'drug-archive' );
+		foreach ( $scripts as $script ) {
+			$file = 'assets/js/' . $script . '.js';
+			wp_enqueue_script(
+				'chln-' . $script,
+				get_theme_file_uri( $file ),
+				array(),
+				chln_asset_version( $file ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
+	}
+);
+
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		// 編輯器腳本以此取得主題內建預設圖的網址（src/shared/image.js）.
+		wp_register_script( 'chln-editor-data', false, array(), CHLN_VERSION, true );
+		wp_add_inline_script(
+			'chln-editor-data',
+			'window.chlnEditor = ' . wp_json_encode(
+				array(
+					'imagesUrl' => trailingslashit( get_theme_file_uri( 'assets/images' ) ),
+				)
+			) . ';'
+		);
+		wp_enqueue_script( 'chln-editor-data' );
+	}
+);
+
+add_action(
+	'wp_head',
+	static function () {
+		// 進場動效（assets/js/motion.js）：在畫面繪製前標記，避免元素先出現再隱藏；偏好減少動態時不啟用.
+		wp_print_inline_script_tag( "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready');}" );
+	},
+	1
+);

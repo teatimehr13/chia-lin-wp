@@ -1,0 +1,147 @@
+/* Footer。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+
+/* Footer（樣板組件 parts/footer.html） */
+
+.site-footer {
+  padding: 0 var(--chln-gutter);
+  background: var(--wp--preset--color--surface);
+}
+
+.site-footer-inner {
+  max-width: var(--chln-wide);
+  margin: 0 auto;
+  padding: 2.5rem 0;
+}
+
+.site-footer-top {
+  padding-bottom: 1.25rem;
+}
+
+.site-logo-footer .site-logo-image {
+  width: 15rem;
+}
+
+.site-footer-middle {
+  display: grid;
+  grid-template-columns: auto 0.5fr 1fr 1fr 1.5fr;
+  align-items: start;
+}
+
+.footer-nav {
+  display: contents;
+}
+
+.footer-title {
+  color: var(--wp--preset--color--black);
+  font-weight: 600;
+}
+
+.footer-list {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-list a,
+.footer-list span {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.625rem;
+}
+
+.footer-list a:hover {
+  text-decoration: underline;
+}
+
+.footer-qr {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: 1rem;
+}
+
+.footer-qr-image {
+  display: block;
+  width: 6.25rem;
+  height: 6.25rem;
+  object-fit: contain;
+}
+
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--wp--preset--color--border);
+  color: var(--wp--preset--color--footnote);
+  font-size: 0.875rem;
+}
+
+.social-icons {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  color: var(--wp--preset--color--black);
+  list-style: none;
+}
+
+.social-icons li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.9375rem;
+  height: 3.68125rem;
+  padding: 0 0.9375rem;
+}
+
+.social-icon {
+  width: auto;
+  height: 0.875rem;
+}
+
+.copyright {
+  align-self: center;
+}
+
+@media (max-width: 991px) {
+  .site-footer-middle {
+    grid-template-columns: auto auto;
+  }
+
+  .footer-spacer {
+    display: none;
+  }
+
+  .footer-qr {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer-top {
+    display: grid;
+    justify-items: center;
+  }
+
+  .site-footer-middle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-qr {
+    justify-content: center;
+    width: 100%;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--wp--preset--color--border);
+  }
+
+  .footer-qr-image {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .site-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .copyright {
+    text-align: center;
+  }
+}

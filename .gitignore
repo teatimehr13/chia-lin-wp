@@ -1,0 +1,19 @@
+# Dependencies, reinstalled from the lock files
+node_modules/
+vendor/
+
+# Build and test output that can be regenerated
+dist/
+*.zip
+parity-out/
+
+# Database dumps and wp-config copies (contain site data and credentials)
+backups/
+
+# Logs and editor / OS clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

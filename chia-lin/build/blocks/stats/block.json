@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "category": "chln",
+  "textdomain": "chia-lin",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "name": "chln/stats",
+  "title": "數據",
+  "icon": "chart-bar",
+  "description": "首頁的數據列（例如年資、品項數），數字可增減、排序。",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "allowedBlocks": [
+    "chln/stat"
+  ],
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# 統一以 LF 換行（主題部署於 Linux）；圖片等二進位檔由 Git 自動判斷。
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary

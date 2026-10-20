@@ -1,0 +1,125 @@
+import { __ } from '@wordpress/i18n';
+import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
+import { PanelBody, TextControl, Notice } from '@wordpress/components';
+import { plainText } from '../../shared/text';
+import { Breadcrumbs, DrugCard, useDrugs } from '../../shared/drug';
+import { preventNavigation } from '../../shared/menu';
+
+// 與 render.php 相同的順序：ACF 欄位 → 標籤欄位；多行欄位的 class 與 render.php 的 $chln_classes 相同。
+const FIELD_CLASSES = {
+	notes: 'drug-field is-multiline',
+	dosage: 'drug-field is-multiline is-long',
+};
+const FIELDS = [
+	[ 'ingredient', 'ingredientField' ],
+	[ 'specification', 'specificationField' ],
+	[ 'nhi_code', 'nhiCodeField' ],
+	[ 'indication', 'indicationField' ],
+	[ 'notes', 'notesField' ],
+	[ 'dosage', 'dosageField' ],
+];
+
+/**
+ * 與 render.php 相同的結構。編輯器以最新上架的藥品預覽；沒填的欄位與前台一樣不顯示。
+ */
+export default function Edit( { attributes, setAttributes } ) {
+	const { relatedHeading, homeLabel, moreLabel, ingredientLabel } = attributes;
+	const { items } = useDrugs( 1, true );
+	const drug = items[ 0 ];
+	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
+
+	const crumbs = [ { label: homeLabel, url: '/' } ];
+	if ( drug?.term ) {
+		if ( drug.term.parent ) {
+			crumbs.push( { label: drug.term.parent, url: '/' } );
+		}
+		crumbs.push( { label: drug.term.name, url: '/' } );
+	}
+	if ( drug ) {
+		crumbs.push( { label: drug.title, url: '' } );
+	}
+
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody title={ __( '固定文字', 'chia-lin' ) }>
+					<Notice status="info" isDismissible={ false }>
+						{ __( '以最新上架的藥品預覽。欄位名稱可直接在畫面上修改；藥品資料請到各藥品的編輯畫面修改。', 'chia-lin' ) }
+					</Notice>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '麵包屑：首頁', 'chia-lin' ) } value={ homeLabel } onChange={ set( 'homeLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '卡片連結文字', 'chia-lin' ) } value={ moreLabel } onChange={ set( 'moreLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '主成分前綴', 'chia-lin' ) } value={ ingredientLabel } onChange={ set( 'ingredientLabel' ) } />
+				</PanelBody>
+			</InspectorControls>
+			<div { ...useBlockProps( { className: 'drug-single' } ) } onClickCapture={ preventNavigation }>
+				<div className="drug-detail">
+					<div className="drug-detail-inner">
+						<Breadcrumbs items={ crumbs } />
+						<div className="drug-detail-grid">
+							<div className="drug-media">
+								<div className="drug-media-main">
+									{ drug?.image && (
+										<a className="drug-media-link" href="/" aria-label={ __( '放大檢視圖片', 'chia-lin' ) }>
+											<img src={ drug.image.src } width={ drug.image.width } height={ drug.image.height } alt="" />
+										</a>
+									) }
+								</div>
+								{ drug?.gallery?.length > 0 && (
+									<ul className="drug-gallery">
+										{ drug.gallery.map( ( image, index ) => (
+											<li key={ index }>
+												<a className="drug-gallery-link" href="/" aria-label={ __( '放大檢視圖片', 'chia-lin' ) }>
+													<img src={ image.src } width={ image.width } height={ image.height } alt="" />
+												</a>
+											</li>
+										) ) }
+									</ul>
+								) }
+							</div>
+							<div className="drug-info">
+								<h1 className="drug-title">{ drug?.title }</h1>
+								<dl className="drug-fields">
+									{ FIELDS.filter( ( [ key ] ) => drug?.fields?.[ key ] ).map( ( [ key, labelKey ] ) => (
+										<div className={ FIELD_CLASSES[ key ] || 'drug-field' } key={ key }>
+											<RichText
+												{ ...plainText }
+												tagName="dt"
+												className="drug-field-label"
+												value={ attributes[ labelKey ] }
+												onChange={ set( labelKey ) }
+												placeholder={ __( '欄位名稱', 'chia-lin' ) }
+											/>
+											<dd className="drug-field-value">{ drug.fields[ key ] }</dd>
+										</div>
+									) ) }
+								</dl>
+							</div>
+						</div>
+					</div>
+				</div>
+				{ drug?.related?.length > 0 && (
+					<section className="drug-related" aria-labelledby="drug-related-title">
+						<div className="drug-related-inner">
+							<RichText
+								{ ...plainText }
+								tagName="h2"
+								className="drug-related-title"
+								id="drug-related-title"
+								value={ relatedHeading }
+								onChange={ set( 'relatedHeading' ) }
+								placeholder={ __( '標題', 'chia-lin' ) }
+							/>
+							<ul className="drug-related-grid">
+								{ drug.related.map( ( item ) => (
+									<li key={ item.id }>
+										<DrugCard drug={ item } moreLabel={ moreLabel } ingredientLabel={ ingredientLabel } />
+									</li>
+								) ) }
+							</ul>
+						</div>
+					</section>
+				) }
+			</div>
+		</>
+	);
+}

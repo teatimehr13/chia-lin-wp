@@ -1,0 +1,15 @@
+# Composer、npm 開發依賴，可由 lock 檔重新安裝
+/vendor/
+/node_modules/
+
+# 打包產物（預設輸出在網站資料夾的 dist/，此處防止以 --out 輸出到主題內）
+/dist/
+*.zip
+
+# 系統與編輯器暫存
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log

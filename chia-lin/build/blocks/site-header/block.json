@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/site-header",
+  "title": "網站 Header",
+  "category": "chln",
+  "icon": "table-row-before",
+  "description": "Logo、主選單與搜尋。Logo 使用「網站 Logo」；選單項目在「外觀 → 選單」的「主選單」位置維護，有子項目的第一層項目為下拉（產品分類）。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "reusable": false,
+    "inserter": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "searchPlaceholder": {
+      "type": "string",
+      "role": "content",
+      "default": "搜尋..."
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

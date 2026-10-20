@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/services",
+  "title": "服務項目",
+  "category": "chln",
+  "icon": "list-view",
+  "description": "首頁的服務項目：眉標、標題、說明與服務清單（可增減、排序，編號自動產生）。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "allowedBlocks": [
+    "chln/service-item"
+  ],
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "role": "content",
+      "default": "our services"
+    },
+    "heading": {
+      "type": "string",
+      "role": "content",
+      "default": "服務項目"
+    },
+    "summary": {
+      "type": "string",
+      "role": "content",
+      "default": "以合規流程與穩定供應為基礎，提供從藥品經銷到產品開發的完整服務。"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

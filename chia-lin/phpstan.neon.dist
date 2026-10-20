@@ -1,0 +1,16 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 5
+    phpVersion: 80000
+    paths:
+        - .
+    # (?) 表示資料夾不存在時略過
+    excludePaths:
+        analyseAndScan:
+            - vendor (?)
+            - node_modules (?)
+            - build (?)
+            - scripts (?)
+            - docs (?)

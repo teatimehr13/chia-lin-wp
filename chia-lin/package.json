@@ -1,0 +1,13 @@
+{
+  "name": "chia-lin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "主題區塊原始碼（src → build）。",
+  "scripts": {
+    "build": "wp-scripts build --webpack-src-dir=src --output-path=build --webpack-copy-php",
+    "start": "wp-scripts start --webpack-src-dir=src --output-path=build --webpack-copy-php"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "36.0.0"
+  }
+}

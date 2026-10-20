@@ -1,0 +1,215 @@
+<?php
+/**
+ * 網站資訊：聯絡資訊（Footer 與聯絡頁共用，只有一個來源）、詢價表單設定與送出處理.
+ *
+ * 聯絡資訊與詢價設定存成網站設定（option），並開放給 REST API，
+ * 區塊在編輯器中以 useEntityProp( 'root', 'site', … ) 讀寫，和網站標題相同：
+ * 在 Footer 或聯絡頁任一處修改，存檔後兩邊同步.
+ *
+ * @package chia-lin
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * 聯絡資訊欄位與預設值.
+ *
+ * @return array<string,string>
+ */
+function chln_contact_defaults() {
+	return array(
+		'phone'   => '02-8511-0508',
+		'fax'     => '02-8511-0506',
+		'email'   => 'chialin50@kimo.com',
+		'address' => '新北市三重區新北大道二段139巷29號',
+	);
+}
+
+/**
+ * 詢價表單設定的預設值.
+ *
+ * @return array<string,string>
+ */
+function chln_inquiry_defaults() {
+	return array(
+		'recipient' => 'itsmehenryleee@gmail.com',
+		'success'   => '已收到您的訊息，我們將於兩個工作日內回覆。',
+	);
+}
+
+add_action(
+	'init',
+	static function () {
+		$string_schema = static function ( $keys ) {
+			return array_fill_keys( $keys, array( 'type' => 'string' ) );
+		};
+		register_setting(
+			'chln',
+			'chln_contact',
+			array(
+				'type'              => 'object',
+				'default'           => chln_contact_defaults(),
+				'sanitize_callback' => static function ( $value ) {
+					$value = wp_parse_args( (array) $value, chln_contact_defaults() );
+					return array(
+						'phone'   => sanitize_text_field( $value['phone'] ),
+						'fax'     => sanitize_text_field( $value['fax'] ),
+						'email'   => sanitize_email( $value['email'] ),
+						'address' => sanitize_text_field( $value['address'] ),
+					);
+				},
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'       => 'object',
+						'properties' => $string_schema( array_keys( chln_contact_defaults() ) ),
+					),
+				),
+			)
+		);
+		register_setting(
+			'chln',
+			'chln_inquiry',
+			array(
+				'type'              => 'object',
+				'default'           => chln_inquiry_defaults(),
+				'sanitize_callback' => static function ( $value ) {
+					$value = wp_parse_args( (array) $value, chln_inquiry_defaults() );
+					return array(
+						'recipient' => sanitize_email( $value['recipient'] ),
+						'success'   => sanitize_text_field( $value['success'] ),
+					);
+				},
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'       => 'object',
+						'properties' => $string_schema( array_keys( chln_inquiry_defaults() ) ),
+					),
+				),
+			)
+		);
+	}
+);
+
+/**
+ * 聯絡資訊.
+ *
+ * @return array<string,string>
+ */
+function chln_contact() {
+	return wp_parse_args( (array) get_option( 'chln_contact', array() ), chln_contact_defaults() );
+}
+
+/**
+ * 詢價表單設定.
+ *
+ * @return array<string,string>
+ */
+function chln_inquiry_settings() {
+	return wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
+}
+
+/**
+ * 電話號碼的 tel: 連結.
+ *
+ * @param string $phone 電話.
+ * @return string
+ */
+function chln_tel_url( $phone ) {
+	$number = preg_replace( '/[^0-9+]/', '', (string) $phone );
+	return $number ? 'tel:' . $number : '';
+}
+
+/**
+ * 詢價表單欄位（name 屬性 => 標籤欄位名稱）.
+ *
+ * @return array<string,string>
+ */
+function chln_inquiry_fields() {
+	return array(
+		'name'    => 'nameLabel',
+		'phone'   => 'phoneLabel',
+		'email'   => 'emailLabel',
+		'message' => 'messageLabel',
+	);
+}
+
+/**
+ * 詢價表單送出：驗證 → 寄通知信 → 觸發 chln_inquiry_submitted（WPCode 片段以此建立詢價紀錄、推播 LINE）→ 導回原頁面.
+ */
+function chln_handle_inquiry() {
+	$back = wp_get_referer();
+	$back = $back ? $back : home_url( '/' );
+	$back = remove_query_arg( 'inquiry', $back );
+
+	$redirect = static function ( $status ) use ( $back ) {
+		wp_safe_redirect( add_query_arg( 'inquiry', $status, $back ) . '#inquiry' );
+		exit;
+	};
+
+	if ( ! isset( $_POST['chln_inquiry_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['chln_inquiry_nonce'] ) ), 'chln_inquiry' ) ) {
+		$redirect( 'error' );
+	}
+	// 防機器人：隱藏欄位有值就當作成功，不寄信.
+	if ( ! empty( $_POST['website'] ) ) {
+		$redirect( 'sent' );
+	}
+
+	$data = array(
+		'name'    => isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '',
+		'phone'   => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
+		'email'   => isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
+		'message' => isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '',
+		'source'  => esc_url_raw( $back ),
+	);
+	if ( '' === $data['name'] || '' === $data['phone'] || ! is_email( $data['email'] ) || '' === $data['message'] ) {
+		$redirect( 'invalid' );
+	}
+
+	$settings = chln_inquiry_settings();
+	if ( is_email( $settings['recipient'] ) ) {
+		wp_mail(
+			$settings['recipient'],
+			/* translators: %s: 詢價者姓名 */
+			sprintf( __( '【新詢價】%s｜嘉林藥品網站', 'chia-lin' ), $data['name'] ),
+			chln_inquiry_email( $data ),
+			array(
+				'Content-Type: text/html; charset=UTF-8',
+				'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>',
+			)
+		);
+	}
+
+	/**
+	 * 詢價表單送出成功後.
+	 *
+	 * @param array $data name、phone、email、message、source（送出頁面網址）.
+	 */
+	do_action( 'chln_inquiry_submitted', $data );
+
+	$redirect( 'sent' );
+}
+add_action( 'admin_post_chln_inquiry', 'chln_handle_inquiry' );
+add_action( 'admin_post_nopriv_chln_inquiry', 'chln_handle_inquiry' );
+
+/**
+ * 通知信內容（沿用原網站 Bricks 表單的信件版面）.
+ *
+ * @param array<string,string> $data 表單資料.
+ * @return string
+ */
+function chln_inquiry_email( $data ) {
+	$row  = static function ( $label, $value ) {
+		return '<tr><td style="width:110px;padding:12px 0;border-bottom:1px solid #eeeeee;color:#777777;font-size:14px;vertical-align:top;">' . esc_html( $label ) . '</td><td style="padding:12px 0;border-bottom:1px solid #eeeeee;color:#111111;font-size:15px;line-height:1.7;vertical-align:top;">' . $value . '</td></tr>';
+	};
+	$rows = $row( __( '姓名', 'chia-lin' ), '<strong>' . esc_html( $data['name'] ) . '</strong>' )
+		. $row( __( '聯絡電話', 'chia-lin' ), esc_html( $data['phone'] ) )
+		. $row( 'Email', '<a href="mailto:' . esc_attr( $data['email'] ) . '" style="color:#2563eb;text-decoration:none;">' . esc_html( $data['email'] ) . '</a>' )
+		. $row( __( '留言內容', 'chia-lin' ), nl2br( esc_html( $data['message'] ) ) );
+
+	return '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;padding:20px 0;font-family:Arial,\'Noto Sans TC\',sans-serif;"><tr><td align="center">'
+		. '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #e5e5e5;border-collapse:collapse;">'
+		. '<tr><td style="background:#f97316;color:#ffffff;padding:18px 22px;font-size:22px;font-weight:700;line-height:1.4;">' . esc_html__( '新詢價通知', 'chia-lin' ) . '</td></tr>'
+		. '<tr><td style="padding:22px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">' . $rows . '</table></td></tr>'
+		. '<tr><td style="padding:16px 22px;background:#fafafa;color:#777777;font-size:13px;line-height:1.6;">' . esc_html__( '此信件由嘉林藥品網站詢價表單自動寄出。', 'chia-lin' ) . '<br>' . esc_html__( '請直接回覆此信，即可回覆客戶。', 'chia-lin' ) . '</td></tr>'
+		. '</table></td></tr></table>';
+}

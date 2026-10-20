@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/drug-archive",
+	"title": "藥品列表",
+	"category": "chln",
+	"icon": "grid-view",
+	"description": "全部產品、藥品分類與搜尋結果的版面：分類側欄、麵包屑、排序、藥品卡片與分頁。內容自動產生，這裡只編輯固定文字。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"multiple": false,
+		"reusable": false,
+		"inserter": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"sidebarTitle": { "type": "string", "role": "content", "default": "產品分類" },
+		"searchPlaceholder": { "type": "string", "role": "content", "default": "尋找產品" },
+		"heading": { "type": "string", "role": "content", "default": "產品介紹" },
+		"searchHeading": { "type": "string", "role": "content", "default": "搜尋：%s" },
+		"sortPlaceholder": { "type": "string", "role": "content", "default": "選擇排序方式" },
+		"sortNewest": { "type": "string", "role": "content", "default": "上架時間 新→舊" },
+		"sortOldest": { "type": "string", "role": "content", "default": "上架時間 舊→新" },
+		"emptyText": { "type": "string", "role": "content", "default": "查無產品資料" },
+		"homeLabel": { "type": "string", "role": "content", "default": "首頁" },
+		"allLabel": { "type": "string", "role": "content", "default": "全部產品" },
+		"searchLabel": { "type": "string", "role": "content", "default": "搜尋結果" },
+		"moreLabel": { "type": "string", "role": "content", "default": "查看詳情" },
+		"ingredientLabel": { "type": "string", "role": "content", "default": "【主成分】" },
+		"prevLabel": { "type": "string", "role": "content", "default": "上一頁" },
+		"nextLabel": { "type": "string", "role": "content", "default": "下一頁" }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

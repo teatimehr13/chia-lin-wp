@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/service-item",
+  "title": "服務",
+  "category": "chln",
+  "icon": "yes",
+  "parent": [
+    "chln/services"
+  ],
+  "description": "服務項目中的一項：名稱與說明，編號依順序自動產生。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "role": "content",
+      "default": "服務名稱"
+    },
+    "summary": {
+      "type": "string",
+      "role": "content",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

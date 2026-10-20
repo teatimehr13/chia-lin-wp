@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/drug-single",
+	"title": "藥品內頁",
+	"category": "chln",
+	"icon": "media-document",
+	"description": "藥品內頁的版面：麵包屑、圖片與相簿、產品資訊（ACF 欄位，沒填的不顯示）與相關產品。內容自動產生，這裡只編輯固定文字。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"multiple": false,
+		"reusable": false,
+		"inserter": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"ingredientField": { "type": "string", "role": "content", "default": "主成分" },
+		"specificationField": { "type": "string", "role": "content", "default": "規格" },
+		"nhiCodeField": { "type": "string", "role": "content", "default": "健保碼" },
+		"indicationField": { "type": "string", "role": "content", "default": "適應症" },
+		"notesField": { "type": "string", "role": "content", "default": "其他" },
+		"dosageField": { "type": "string", "role": "content", "default": "詳細介紹" },
+		"relatedHeading": { "type": "string", "role": "content", "default": "相關產品" },
+		"homeLabel": { "type": "string", "role": "content", "default": "首頁" },
+		"moreLabel": { "type": "string", "role": "content", "default": "查看詳情" },
+		"ingredientLabel": { "type": "string", "role": "content", "default": "【主成分】" }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

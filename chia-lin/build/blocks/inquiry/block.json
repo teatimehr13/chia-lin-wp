@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/inquiry",
+  "title": "詢價表單與地圖",
+  "category": "chln",
+  "icon": "email",
+  "description": "詢價表單（姓名、電話、Email、留言）與 Google 地圖。送出後寄通知信，並建立詢價紀錄、推播 LINE。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "multiple": false,
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "nameLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "姓名"
+    },
+    "phoneLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "聯絡電話"
+    },
+    "emailLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "Email"
+    },
+    "messageLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "留言及問題"
+    },
+    "submitLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "送出"
+    },
+    "invalidMessage": {
+      "type": "string",
+      "role": "content",
+      "default": "請完整填寫所有欄位，並確認 Email 格式正確。"
+    },
+    "errorMessage": {
+      "type": "string",
+      "role": "content",
+      "default": "送出失敗，請重新整理頁面後再試一次。"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/site-footer",
+	"title": "網站 Footer",
+	"category": "chln",
+	"icon": "table-row-after",
+	"description": "Logo、聯絡資訊、頁尾連結、QR code 與版權文字。Logo 使用「網站 Logo」；聯絡資訊與聯絡頁共用；連結在「外觀 → 選單」的「Footer 選單」位置維護：第一層為群組標題，第二層為連結。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"inserter": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"contactTitle": {
+			"type": "string",
+			"role": "content",
+			"default": "聯絡資訊"
+		},
+		"qrCode": {
+			"type": "object",
+			"role": "content",
+			"default": {
+				"id": 0,
+				"alt": "嘉林藥品 QR code",
+				"fallback": "qr-code.webp"
+			}
+		},
+		"qrLine": {
+			"type": "object",
+			"role": "content",
+			"default": {
+				"id": 0,
+				"alt": "嘉林藥品 LINE 官方帳號 QR code",
+				"fallback": "qr-line.webp"
+			}
+		},
+		"copyright": {
+			"type": "string",
+			"role": "content",
+			"default": "Copyright © 嘉林藥品有限公司 All Rights Reserved."
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

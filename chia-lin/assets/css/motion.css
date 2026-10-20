@@ -1,0 +1,313 @@
+/* 動效：進場淡入、圖片放大、按鈕箭頭、減少動態偏好。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+
+/* 動效：只處理動畫狀態（進場：標題擦出、內容浮入；圖片放大、按鈕箭頭） */
+/* <html class="motion-ready"> 才隱藏尚未進場的元素（assets/js/motion.js） */
+
+/*
+ * 進場：[data-motion] 進入畫面時加上 is-visible（assets/js/motion.js），其中的元素依序出現：
+ * - 標題：由左往右擦出（clip-path）
+ * - 說明：標題擦到一半時淡入
+ * - 眉標、按鈕、圖片、清單與卡片：往上浮入＋淡入
+ * 尚未進場前隱藏；進場後用 animation（fill-mode: backwards）播放，播完不殘留樣式，不影響滑過效果的 transition。
+ * 延遲以 --d 指定。
+ */
+
+.motion-ready [data-motion]:not(.is-visible) :is(.section-title, .hero-title, .cta-title) {
+  clip-path: inset(-20% 100% -20% 0);
+}
+
+.motion-ready [data-motion].is-visible :is(.section-title, .hero-title, .cta-title) {
+  animation: chln-wipe 1.2s cubic-bezier(0.86, 0, 0.07, 1) var(--d, 0.1s) backwards;
+}
+
+.motion-ready [data-motion]:not(.is-visible) :is(
+  .section-eyebrow,
+  .recent-products-actions,
+  .hero-badges,
+  .cta-content .button,
+  .about-image,
+  .service-item,
+  .product-slider-slide
+),
+.motion-ready :is(.stat, .about-map)[data-motion]:not(.is-visible),
+.motion-ready [data-motion]:not(.is-visible) :is(
+  .about-summary,
+  .services-summary,
+  .recent-products-summary,
+  .hero-summary,
+  .cta-summary
+) {
+  opacity: 0;
+}
+
+.motion-ready [data-motion].is-visible :is(
+  .about-summary,
+  .services-summary,
+  .recent-products-summary,
+  .hero-summary,
+  .cta-summary
+) {
+  animation: chln-fade 0.8s ease-out var(--d, 0s) backwards;
+}
+
+.motion-ready [data-motion].is-visible :is(
+  .section-eyebrow,
+  .recent-products-actions,
+  .hero-badges,
+  .cta-content .button,
+  .about-image,
+  .service-item,
+  .product-slider-slide
+),
+.motion-ready :is(.stat, .about-map)[data-motion].is-visible {
+  animation: chln-rise 0.6s ease-out var(--d, 0s) backwards;
+}
+
+/* 各區的出現順序：眉標 → 標題擦出 → 說明淡入 → 按鈕 → 圖片／清單 */
+.section-eyebrow {
+  --d: 0s;
+}
+
+.section-title,
+.cta-title {
+  --d: 0.1s;
+}
+
+:is(.about-summary, .services-summary, .recent-products-summary, .cta-summary) {
+  --d: 0.6s;
+}
+
+:is(.recent-products-actions, .cta-content .button) {
+  --d: 1s;
+}
+
+/* 主視覺：標題較慢；說明、標章接在後面 */
+.motion-ready [data-motion].is-visible .hero-title {
+  animation-duration: 1.6s;
+  --d: 0.2s;
+}
+
+.hero-summary {
+  --d: 0.9s;
+}
+
+.hero-badges {
+  --d: 2.1s;
+}
+
+/* 數據：主視覺說明快淡入完成時（約 1.5 秒）白色卡片浮入，到位後三格文字一起淡入 */
+.motion-ready .stats:not(:has(.stat.is-visible)) .stats-list {
+  opacity: 0;
+}
+
+.motion-ready .stats:has(.stat.is-visible) .stats-list {
+  animation: chln-rise 0.6s ease-out 1.5s backwards;
+}
+
+.motion-ready .stat[data-motion].is-visible {
+  animation-name: chln-fade;
+  animation-duration: 0.8s;
+}
+
+.stat {
+  --d: 2.1s;
+}
+
+/* 關於嘉林：說明快淡入完成時（約 1 秒）地圖浮入，接著照片，動作較慢；地圖到位後才畫連線 */
+.motion-ready .about-map[data-motion].is-visible,
+.motion-ready [data-motion].is-visible .about-image {
+  animation-duration: 1s;
+}
+
+.about-map {
+  --d: 1s;
+}
+
+.about-image {
+  --d: 1.5s;
+}
+
+/* 服務清單：左側文字（說明約 1.4 秒淡入完成）之後，一列一列 */
+.service-item:nth-child(1) {
+  --d: 1.4s;
+}
+
+.service-item:nth-child(2) {
+  --d: 1.52s;
+}
+
+.service-item:nth-child(3) {
+  --d: 1.64s;
+}
+
+.service-item:nth-child(n + 4) {
+  --d: 1.76s;
+}
+
+/* 產品卡片：上方文字（說明約 1.4 秒淡入完成）之後，一張一張 */
+.product-slider-slide:nth-child(1) {
+  --d: 1.4s;
+}
+
+.product-slider-slide:nth-child(2) {
+  --d: 1.52s;
+}
+
+.product-slider-slide:nth-child(3) {
+  --d: 1.64s;
+}
+
+.product-slider-slide:nth-child(4) {
+  --d: 1.76s;
+}
+
+.product-slider-slide:nth-child(n + 5) {
+  --d: 1.88s;
+}
+
+@keyframes chln-wipe {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+@keyframes chln-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes chln-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 視差位移要跟得上滑鼠又不生硬：較短的 ease-out */
+.cta-image {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-slider-arrow {
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.4s ease;
+}
+
+.service-row,
+.service-row::before {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.button-light,
+.nav-trigger-icon,
+.drug-nav-icon,
+.drug-media-link img {
+  transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.drug-card-media:hover img,
+.drug-card:has(.drug-card-link:hover) .drug-card-media img {
+  transform: scale(1.1);
+}
+
+.drug-media-main:hover img {
+  transform: scale(1.04);
+}
+
+.arrow-link:hover::before {
+  animation: chln-line-expand 2s ease infinite;
+}
+
+.arrow-link:hover::after {
+  animation: chln-arrow-appear 2s ease infinite;
+}
+
+/* 關於嘉林背景：進場時依序畫出總部到據點的連線，據點持續擴散光圈 */
+.motion-ready .about-map:not(.is-visible) .about-map-route {
+  stroke-dashoffset: 1;
+}
+
+.motion-ready .about-map.is-visible .about-map-route {
+  animation: chln-route-draw 1.2s ease-out 1.8s both;
+}
+
+.motion-ready .about-map.is-visible .about-map-route + .about-map-route {
+  animation-delay: 2.3s;
+}
+
+.motion-ready .about-map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chln-pin-pulse 1.8s ease-out infinite;
+}
+
+@keyframes chln-route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chln-pin-pulse {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+
+@keyframes chln-line-expand {
+  0% {
+    transform: scaleX(0);
+  }
+
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes chln-arrow-appear {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .primary-nav,
+  .nav-scrim {
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

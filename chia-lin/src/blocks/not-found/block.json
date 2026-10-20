@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/not-found",
+	"title": "找不到頁面",
+	"category": "chln",
+	"icon": "warning",
+	"description": "404 頁面：標題與搜尋框。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"multiple": false,
+		"reusable": false,
+		"inserter": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"heading": { "type": "string", "role": "content", "default": "哎呀，該頁面不存在了" },
+		"searchPlaceholder": { "type": "string", "role": "content", "default": "搜尋..." }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

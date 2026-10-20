@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/hero",
+	"title": "主視覺",
+	"category": "chln",
+	"icon": "cover-image",
+	"description": "首頁最上方的主視覺：標題、說明、背景圖與認證標章（標章可增減）。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"align": [
+			"full"
+		],
+		"reusable": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"heading": {
+			"type": "string",
+			"role": "content",
+			"default": "穩定供應，<br>成就長期信賴。"
+		},
+		"summary": {
+			"type": "string",
+			"role": "content",
+			"default": "結合台灣藥廠與生技公司產品的專業代理商，服務醫院、診所與藥局，並持續開拓自有學名藥證之藥品開發。"
+		},
+		"image": {
+			"type": "object",
+			"role": "content",
+			"default": {
+				"id": 0,
+				"alt": "",
+				"fallback": "hero.webp"
+			}
+		}
+	},
+	"allowedBlocks": [
+		"chln/hero-badge"
+	],
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

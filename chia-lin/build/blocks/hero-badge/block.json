@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/hero-badge",
+  "title": "主視覺標章",
+  "category": "chln",
+  "icon": "yes-alt",
+  "description": "主視覺中的認證標章（文字加勾選圖示）。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "role": "content",
+      "default": "標章文字"
+    }
+  },
+  "parent": [
+    "chln/hero"
+  ],
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

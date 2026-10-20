@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/about",
+  "title": "關於嘉林",
+  "category": "chln",
+  "icon": "id",
+  "description": "首頁的關於我們：眉標、標題、內文、據點地圖與一張主圖。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "role": "content",
+      "default": "About Chia-Lin"
+    },
+    "heading": {
+      "type": "string",
+      "role": "content",
+      "default": "深耕全台醫藥通路，<br>專業藥品供應商。"
+    },
+    "summary": {
+      "type": "string",
+      "role": "content",
+      "default": "嘉林藥品成立於民國91年，擁有二十餘年藥品運銷經驗，並通過 GDP 優良運銷規範認證。<br>近年更與台灣符合 PIC/S 規範的藥廠合作，投入自有學名藥的開發與委託生產，持續拓展產品布局。"
+    },
+    "imageMain": {
+      "type": "object",
+      "role": "content",
+      "default": {
+        "id": 0,
+        "alt": "生產線上的藥瓶",
+        "fallback": "about-main.webp"
+      }
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

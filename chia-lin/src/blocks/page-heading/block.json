@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/page-heading",
+	"title": "頁面標題",
+	"category": "chln",
+	"icon": "heading",
+	"description": "內頁最上方的英文眉標、頁面標題（h1）與分隔線。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"reusable": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"eyebrow": { "type": "string", "role": "content", "default": "contact us" },
+		"heading": { "type": "string", "role": "content", "default": "聯絡我們" }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

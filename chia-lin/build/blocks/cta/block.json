@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/cta",
+  "title": "行動呼籲",
+  "category": "chln",
+  "icon": "megaphone",
+  "description": "背景圖上的標題、說明與聯絡按鈕。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "heading": {
+      "type": "string",
+      "role": "content",
+      "default": "需要哪一項品項，<br> 直接告訴我們。"
+    },
+    "summary": {
+      "type": "string",
+      "role": "content",
+      "default": "藥品採購、通路合作或代工需求，提供品名或主成分即可，我們將於兩個工作日內回覆。"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "聯絡我們"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "role": "content",
+      "default": "/contact/"
+    },
+    "image": {
+      "type": "object",
+      "role": "content",
+      "default": {
+        "id": 0,
+        "alt": "",
+        "fallback": "cta.webp"
+      }
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

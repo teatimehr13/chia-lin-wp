@@ -1,0 +1,51 @@
+{
+    "name": "local/chia-lin",
+    "description": "WordPress 主題的開發工具設定（正式站不需要 vendor）。",
+    "type": "wordpress-theme",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
+        "phpstan/phpstan": "^2.3",
+        "squizlabs/php_codesniffer": "^3.13",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.4"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "8.0.30"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "@php scripts/lint.php",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf",
+        "phpstan": "phpstan analyse --no-progress",
+        "theme-check": "python C:/Users/a5432/dev-tools/theme-check.py .",
+        "check": [
+            "@lint",
+            "@phpcs",
+            "@phpstan",
+            "@theme-check"
+        ],
+        "build": "python scripts/build.py"
+    },
+    "scripts-descriptions": {
+        "lint": "以 php -l 檢查所有主題 PHP 語法",
+        "phpcs": "WordPress Coding Standards 與 PHP 相容性檢查",
+        "phpcbf": "自動修正 phpcs 可修正的格式問題",
+        "phpstan": "靜態分析",
+        "theme-check": "主題規範靜態檢查（dev-tools/theme-check.py）",
+        "check": "依序執行 lint、phpcs、phpstan、theme-check",
+        "build": "有 package.json 時先 npm run build，再依允許清單打包主題 ZIP"
+    }
+}

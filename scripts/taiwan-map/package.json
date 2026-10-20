@@ -1,0 +1,13 @@
+{
+  "name": "chln-taiwan-map",
+  "private": true,
+  "description": "產生首頁「關於嘉林」背景的點陣台灣（chia-lin/assets/images/taiwan-dots.svg）。",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "category": "chln",
+  "textdomain": "chia-lin",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "name": "chln/stat",
+  "title": "數據項目",
+  "icon": "chart-line",
+  "parent": [
+    "chln/stats"
+  ],
+  "description": "一個數字與說明。可設為自動顯示藥品數量。",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "value": {
+      "type": "string",
+      "role": "content",
+      "default": "10"
+    },
+    "label": {
+      "type": "string",
+      "role": "content",
+      "default": "說明"
+    },
+    "autoCount": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

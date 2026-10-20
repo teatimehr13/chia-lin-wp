@@ -1,0 +1,105 @@
+{
+  "breakpoints": [
+    991,
+    767,
+    478
+  ],
+  "imageMaxKB": 300,
+  "parity": {
+    "css": ".motion-ready [data-motion] { opacity: 1 !important; transition: none !important; } *, *::before, *::after { transition: none !important; animation: none !important; }",
+    "targets": [
+      {
+        "name": "home",
+        "edit": "/wp-admin/post.php?post=447&action=edit",
+        "front": "/",
+        "ready": ".hero-title",
+        "header": ".hero",
+        "sections": [
+          ".hero",
+          ".stats",
+          ".recent-products",
+          ".about",
+          ".services",
+          ".cta"
+        ],
+        "ignoreRules": []
+      },
+      {
+        "name": "page-contact",
+        "edit": "/wp-admin/post.php?post=555&action=edit",
+        "front": "/contact/",
+        "ready": ".page-heading-title",
+        "header": ".page-heading",
+        "sections": [
+          ".page-heading",
+          ".contact-info",
+          ".inquiry"
+        ],
+        "ignoreRules": []
+      },
+      {
+        "name": "header",
+        "edit": "/wp-admin/site-editor.php?canvas=edit&p=%2Fwp_template_part%2Fchia-lin%2F%2Fheader",
+        "front": "/drug/%e5%be%b7%e5%9c%8b-%e9%81%94%e7%88%bed3vitamin-c-1000mg%e7%99%bc%e6%b3%a1%e9%8c%a0/",
+        "ready": ".site-header",
+        "header": ".site-header",
+        "sections": [
+          ".site-header"
+        ]
+      },
+      {
+        "name": "footer",
+        "edit": "/wp-admin/site-editor.php?canvas=edit&p=%2Fwp_template_part%2Fchia-lin%2F%2Ffooter",
+        "front": "/",
+        "ready": ".site-footer",
+        "header": ".site-footer",
+        "sections": [
+          ".site-footer"
+        ]
+      },
+      {
+        "name": "drug-archive",
+        "edit": "/wp-admin/site-editor.php?canvas=edit&p=%2Fwp_template_part%2Fchia-lin%2F%2Fdrug-archive",
+        "front": "/products/",
+        "ready": ".drug-card",
+        "header": ".drug-archive",
+        "sections": [
+          ".drug-archive"
+        ]
+      },
+      {
+        "name": "drug-single",
+        "edit": "/wp-admin/site-editor.php?canvas=edit&p=%2Fwp_template_part%2Fchia-lin%2F%2Fdrug-single",
+        "front": "/drug/%e5%be%b7%e5%9c%8b-%e9%81%94%e7%88%bed3vitamin-c-1000mg%e7%99%bc%e6%b3%a1%e9%8c%a0/",
+        "ready": ".drug-related",
+        "header": ".drug-detail",
+        "sections": [
+          ".drug-detail",
+          ".drug-related"
+        ]
+      },
+      {
+        "name": "not-found",
+        "edit": "/wp-admin/site-editor.php?canvas=edit&p=%2Fwp_template_part%2Fchia-lin%2F%2Fnot-found",
+        "front": "/zzz-not-found/",
+        "ready": ".not-found-title",
+        "header": ".not-found",
+        "sections": [
+          ".not-found"
+        ]
+      }
+    ]
+  },
+  "ignore": [
+    {
+      "rule": "css-sections",
+      "path": "assets/css/base.css",
+      "reason": "CSS 依區域分檔；唯一的 @media（767px 以下 gutter 變數）就在「設計尺寸」區段內，不是跨區段合併"
+    },
+    {
+      "rule": "css-sections",
+      "path": "assets/css/header.css",
+      "reason": "CSS 依區域分檔；header.css 只有 Header 一個區段，唯一的 @media（991px 以下 offcanvas）就是該區段的 RWD"
+    }
+  ]
+}

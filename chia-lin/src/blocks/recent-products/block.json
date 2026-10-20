@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chln/recent-products",
+	"title": "最新品項",
+	"category": "chln",
+	"icon": "products",
+	"description": "首頁的近期品項：標題列（說明、輪播切換、按鈕），加上最新上架藥品的輪播（篇數可調）。",
+	"textdomain": "chia-lin",
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"reusable": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"eyebrow": { "type": "string", "role": "content", "default": "products" },
+		"heading": { "type": "string", "role": "content", "default": "最新品項" },
+		"summary": { "type": "string", "role": "content", "default": "完整主成分、含量與仿單資訊請進入產品頁。" },
+		"ctaLabel": { "type": "string", "role": "content", "default": "查看全部產品" },
+		"ctaUrl": { "type": "string", "role": "content", "default": "/products/" },
+		"postsToShow": { "type": "number", "default": 8 }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
