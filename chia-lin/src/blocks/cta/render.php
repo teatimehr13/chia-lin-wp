@@ -26,7 +26,7 @@ $chln_url   = chln_url( $attributes['ctaUrl'] );
 				<a class="cta-cover" href="<?php echo esc_url( $chln_url ); ?>" tabindex="-1" aria-hidden="true"></a>
 			<?php endif; ?>
 			<div class="cta-content">
-				<h2 class="cta-title has-en-font-family" id="cta-title"><?php echo chln_text( $attributes['heading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
+				<h2 class="cta-title" id="cta-title"><?php echo chln_text( $attributes['heading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 				<?php if ( chln_has_text( $attributes['summary'] ) ) : ?>
 					<p class="cta-summary"><?php echo chln_text( $attributes['summary'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<?php endif; ?>

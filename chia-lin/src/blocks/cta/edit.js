@@ -33,7 +33,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							<RichText
 								{ ...plainText }
 								tagName="h2"
-								className="cta-title has-en-font-family"
+								className="cta-title"
 								id="cta-title"
 								value={ heading }
 								onChange={ ( value ) => setAttributes( { heading: value } ) }
