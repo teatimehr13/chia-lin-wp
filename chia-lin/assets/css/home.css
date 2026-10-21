@@ -241,7 +241,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 4rem;
+  margin-bottom: var(--chln-space-16);
 }
 
 .recent-products-actions {
@@ -540,7 +540,7 @@
 
 .service-title {
   padding-left: 0.5rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .service-summary {
