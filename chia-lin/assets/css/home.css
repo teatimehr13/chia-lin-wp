@@ -204,7 +204,7 @@
   }
 }
 
-/* 首頁：最新品項（標題列＋輪播；輪播左對齊內容寬、往右延伸到畫面邊緣）
+/* 首頁：最新品項（標題列＋輪播；輪播左右都延伸到畫面邊緣，第一張與停下來的位置對齊內容寬左緣）
    每張卡寬 --slide：992px 以上一個內容寬放 3.9 張、991px 以下 2.3 張、478px 以下 0.8 張 */
 
 .recent-products {
@@ -275,10 +275,13 @@
 .product-slider-track {
   display: flex;
   gap: var(--slide-gap);
-  /* 往右延伸到畫面邊緣 */
-  margin: 0 calc(50% - 50vw) -1rem 0;
-  /* 留空間給卡片陰影，避免被捲動區裁切 */
-  padding: 0 0 3rem;
+  /* 左右延伸到畫面邊緣；左側內距讓第一張對齊內容寬左緣，scroll-padding 讓每次停下的那張也對齊這條線
+     （100cqi = 內容寬，見 .recent-products-inner 的 container-type） */
+  --bleed: calc(50vw - 50cqi);
+  margin: 0 calc(var(--bleed) * -1) -1rem;
+  /* 下方留空間給卡片陰影，避免被捲動區裁切 */
+  padding: 0 0 3rem var(--bleed);
+  scroll-padding-left: var(--bleed);
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x mandatory;

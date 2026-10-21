@@ -1,6 +1,8 @@
 /**
  * 最新品項輪播：[data-slider-track] 是可橫向捲動的清單（觸控可直接滑動，滑鼠可拖曳），
  * 箭頭一次移動一張；到頭、到尾時停用對應的箭頭。一次顯示幾張由 CSS 依寬度決定。
+ * 自動播放：每 3 秒往下一張，到最後一張後回到第一張；滑鼠移入、鍵盤焦點在內、拖曳或觸控中、
+ * 不在畫面上、分頁隱藏時暫停；使用者操作後重新計時；偏好減少動態時不自動播放。
  */
 (() => {
   'use strict';
@@ -130,5 +132,63 @@
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+
+    // 自動播放
+    const DELAY = 3000;
+    let timer = 0;
+    let hovering = false;
+    let focused = false;
+    let touching = false;
+    let visible = false;
+    const paused = () => reduce.matches || hovering || focused || touching || drag || !visible || document.hidden;
+    const schedule = () => {
+      clearTimeout(timer);
+      if (paused()) return;
+      timer = setTimeout(() => {
+        if (paused()) return;
+        if (track.scrollLeft >= maxLeft() - 1) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          move(1);
+        }
+        schedule();
+      }, DELAY);
+    };
+    slider.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = true;
+      schedule();
+    });
+    slider.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = false;
+      schedule();
+    });
+    slider.addEventListener('focusin', () => {
+      focused = true;
+      schedule();
+    });
+    slider.addEventListener('focusout', (event) => {
+      if (slider.contains(event.relatedTarget)) return;
+      focused = false;
+      schedule();
+    });
+    track.addEventListener('touchstart', () => {
+      touching = true;
+      schedule();
+    }, { passive: true });
+    track.addEventListener('touchend', () => {
+      touching = false;
+      schedule();
+    }, { passive: true });
+    // 點箭頭、拖曳放開後從頭計時
+    [prev, next].forEach((button) => button.addEventListener('click', schedule));
+    track.addEventListener('pointerup', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    reduce.addEventListener('change', schedule);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.3 }).observe(track);
   });
 })();
