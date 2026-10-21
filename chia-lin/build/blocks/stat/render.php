@@ -14,6 +14,6 @@ $chln_value = ! empty( $attributes['autoCount'] )
 	: chln_text( $attributes['value'] );
 ?>
 <li <?php echo get_block_wrapper_attributes( array( 'class' => 'stat' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-motion>
-	<p class="stat-value"><?php echo $chln_value; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+	<p class="stat-value has-en-font-family"><?php echo $chln_value; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	<p class="stat-label"><?php echo chln_text( $attributes['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 </li>

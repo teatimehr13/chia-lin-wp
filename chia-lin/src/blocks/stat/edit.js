@@ -24,12 +24,12 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<li { ...useBlockProps( { className: 'stat' } ) } data-motion>
 				{ autoCount ? (
-					<p className="stat-value">{ `${ total.toLocaleString() }+` }</p>
+					<p className="stat-value has-en-font-family">{ `${ total.toLocaleString() }+` }</p>
 				) : (
 					<RichText
 						{ ...plainText }
 						tagName="p"
-						className="stat-value"
+						className="stat-value has-en-font-family"
 						value={ value }
 						onChange={ ( next ) => setAttributes( { value: next } ) }
 						placeholder={ __( '數字', 'chia-lin' ) }
