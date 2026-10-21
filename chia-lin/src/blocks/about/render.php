@@ -1,8 +1,8 @@
 <?php
 /**
- * 關於嘉林：區段標題組、內文、據點地圖（點陣台灣＋總部到中、南部的連線）、主圖.
+ * 關於嘉林：區段標題組、內文、據點地圖（漸層台灣剪影＋總部到中、南部的連線）、主圖.
  *
- * 點陣圖由 scripts/taiwan-map/build.mjs 產生；連線、據點與標籤位置與該圖同一座標系（viewBox -1 -1 37.47 72），
+ * 地圖由 scripts/taiwan-map/build.mjs 產生；連線、據點與標籤位置與該圖同一座標系（viewBox -1 -1 37.47 72），
  * 改據點時重跑腳本並同步 edit.js 與 home.css 的標籤位置.
  *
  * @package chia-lin
@@ -32,7 +32,7 @@ $chln_main = chln_image(
 			</div>
 			<div class="about-visual">
 				<div class="about-map" role="img" aria-label="<?php esc_attr_e( '嘉林藥品據點：三重總部、台中、高雄', 'chia-lin' ); ?>" data-motion>
-					<img class="about-map-dots" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/taiwan-dots.svg' ) ); ?>" alt="" width="375" height="720" loading="lazy" decoding="async">
+					<img class="about-map-shape" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/taiwan-map.svg' ) ); ?>" alt="" width="375" height="720" loading="lazy" decoding="async">
 					<svg class="about-map-routes" viewBox="-1 -1 37.47 72" aria-hidden="true" focusable="false">
 						<defs>
 							<linearGradient id="chln-route-1" gradientUnits="userSpaceOnUse" x1="27.04" y1="4.55" x2="11.47" y2="23.78">

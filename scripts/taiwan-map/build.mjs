@@ -1,19 +1,21 @@
 /**
- * 點陣台灣產生器：world-atlas 1:10m 國界 → 台灣本島輪廓 → 細點圖樣裁成台灣形狀 → 靜態 SVG。
+ * 台灣地圖產生器：world-atlas 1:10m 國界 → 台灣本島輪廓 → 淡藍到淡灰的漸層剪影＋細邊 → 靜態 SVG。
  * 用法：npm install && npm run build
- * 產出 chia-lin/assets/images/taiwan-dots.svg，並印出據點在同一座標系的位置
+ * 產出 chia-lin/assets/images/taiwan-map.svg，並印出據點在同一座標系的位置
  * （對應 src/blocks/about/render.php、edit.js 的連線座標與 home.css 的標籤位置）。
  *
  * 座標系固定（viewBox -1 -1 37.47 72，1 單位 = 原 50m 輪廓南北範圍的 1/70），
- * 換輪廓精度或點的疏密都不會移動據點。
+ * 換輪廓精度不會移動據點。
  */
 import fs from 'fs';
 import { feature } from 'topojson-client';
 
-const DOT_GAP = 0.5; // 點距（座標單位）；越小越密
-const DOT_RADIUS = 0.11; // 點半徑；與點距約 1:4.5，看起來是一片材質而非一顆顆圓點
-const COLOR = '#1e2a38'; // theme.json heading（以 CSS 透明度調成冷灰）
-const OUT = new URL('../../chia-lin/assets/images/taiwan-dots.svg', import.meta.url);
+// 漸層由北往南、略往右下：北端（總部）帶一點藍，南端接近白底
+const FILL_TOP = '#e9eef6';
+const FILL_BOTTOM = '#f7f8fa';
+const STROKE = '#d5dbe3';
+const STROKE_WIDTH = 0.1; // 座標單位
+const OUT = new URL('../../chia-lin/assets/images/taiwan-map.svg', import.meta.url);
 
 // 固定座標系（原 50m 台灣本島外框，70 列）
 const LNG_MIN = 120.07380073800738;
@@ -42,13 +44,11 @@ const points = ring.map(([lng, lat]) => project(lat, lng));
 const outline = 'M' + points.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join('L') + 'Z';
 const bottom = Math.max(...points.map((p) => p.y));
 
-// 錯位點陣：每個圖樣單元一列一般、一列位移半格
-const g = DOT_GAP;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" fill="${COLOR}">`
-  + `<defs><pattern id="d" width="${g}" height="${g * 2}" patternUnits="userSpaceOnUse">`
-  + `<circle cx="${g / 2}" cy="${g / 2}" r="${DOT_RADIUS}"/><circle cx="0" cy="${g * 1.5}" r="${DOT_RADIUS}"/><circle cx="${g}" cy="${g * 1.5}" r="${DOT_RADIUS}"/>`
-  + `</pattern><clipPath id="t"><path d="${outline}"/></clipPath></defs>`
-  + `<rect x="-1" y="-1" width="37.47" height="72" fill="url(#d)" clip-path="url(#t)"/></svg>\n`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}">`
+  + `<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">`
+  + `<stop offset="0" stop-color="${FILL_TOP}"/><stop offset="1" stop-color="${FILL_BOTTOM}"/>`
+  + `</linearGradient></defs>`
+  + `<path d="${outline}" fill="url(#g)" stroke="${STROKE}" stroke-width="${STROKE_WIDTH}" stroke-linejoin="round"/></svg>\n`;
 fs.writeFileSync(OUT, svg);
 
 console.log(`${points.length} outline points, ${svg.length} bytes, viewBox="${VIEWBOX}"`);

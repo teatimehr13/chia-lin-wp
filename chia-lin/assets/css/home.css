@@ -388,27 +388,19 @@
   margin-top: -1.5rem;
 }
 
-/* 據點地圖：點陣台灣＋總部到中、南部的連線；座標系見 render.php */
+/* 據點地圖：漸層台灣剪影＋總部到中、南部的連線；座標系見 render.php */
 .about-map {
   --chln-map-line: color-mix(in srgb, var(--wp--preset--color--primary) 75%, var(--wp--preset--color--white));
   position: relative;
   aspect-ratio: 37.47 / 72;
 }
 
-.about-map-dots,
+.about-map-shape,
 .about-map-routes {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-/* 點陣用冷灰，藍色只留給據點與連線 */
-.about-map-dots {
-  opacity: 0.3;
-  /* 南端淡出（北端有總部，不淡） */
-  -webkit-mask-image: linear-gradient(to bottom, var(--wp--preset--color--black) 88%, transparent 98%);
-  mask-image: linear-gradient(to bottom, var(--wp--preset--color--black) 88%, transparent 98%);
 }
 
 /* 連線：往台中往西拱、往高雄經島中央，呈扇形展開；兩端漸層淡出（stroke 指向 render.php 的 linearGradient） */

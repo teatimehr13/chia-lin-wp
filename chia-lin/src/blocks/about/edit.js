@@ -39,7 +39,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						</div>
 						<div className="about-visual">
 							<div className="about-map" role="img" aria-label={ __( '嘉林藥品據點：三重總部、台中、高雄', 'chia-lin' ) } data-motion>
-								<img className="about-map-dots" src={ fallbackUrl( 'taiwan-dots.svg' ) } alt="" width="375" height="720" />
+								<img className="about-map-shape" src={ fallbackUrl( 'taiwan-map.svg' ) } alt="" width="375" height="720" />
 								<svg className="about-map-routes" viewBox="-1 -1 37.47 72" aria-hidden="true" focusable="false">
 									<defs>
 										<linearGradient id="chln-route-1" gradientUnits="userSpaceOnUse" x1="27.04" y1="4.55" x2="11.47" y2="23.78">
