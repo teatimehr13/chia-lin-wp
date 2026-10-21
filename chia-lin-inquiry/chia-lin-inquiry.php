@@ -34,7 +34,7 @@ function chln_inquiry_statuses() {
 /**
  * 主題詢價表單送出後：建立詢價紀錄並推播 LINE.
  *
- * @param array $data name、phone、email、message、source（送出頁面網址）.
+ * @param array $data name、phone、email、message、drug（詢問品項，從產品頁進來時才有）、source（送出頁面網址）.
  */
 function chln_inquiry_record( $data ) {
 	$data    = wp_parse_args(
@@ -44,6 +44,7 @@ function chln_inquiry_record( $data ) {
 			'phone'   => '',
 			'email'   => '',
 			'message' => '',
+			'drug'    => '',
 			'source'  => '',
 		)
 	);
@@ -51,7 +52,8 @@ function chln_inquiry_record( $data ) {
 	$email   = sanitize_email( $data['email'] );
 	$phone   = sanitize_text_field( $data['phone'] );
 	$message = sanitize_textarea_field( $data['message'] );
-	$drug    = '未指定品項';
+	$drug    = sanitize_text_field( $data['drug'] );
+	$drug    = '' !== $drug ? $drug : '未指定品項';
 
 	$post_id = wp_insert_post(
 		array(

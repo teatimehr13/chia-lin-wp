@@ -67,6 +67,16 @@
       "type": "string",
       "role": "content",
       "default": "【主成分】"
+    },
+    "inquiryLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "詢問此產品"
+    },
+    "inquiryUrl": {
+      "type": "string",
+      "role": "content",
+      "default": "/contact/"
     }
   },
   "editorScript": "file:./index.js",

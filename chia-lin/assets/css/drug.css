@@ -323,21 +323,21 @@ a.page-numbers:hover {
   font-size: var(--chln-fs-h3);
 }
 
+/* 規格：桌機為「欄位名稱｜內容」兩欄表格，每列上方一條細線；767px 以下名稱在上、內容在下 */
 .drug-fields {
-  margin: 0;
+  margin: 1.5rem 0 0;
+  border-bottom: 1px solid var(--wp--preset--color--border);
 }
 
 .drug-field {
-  padding-block: 0.5rem;
-  border-bottom: 1px solid var(--wp--preset--color--border-light);
-}
-
-.drug-field:last-child {
-  border-bottom: 0;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--wp--preset--color--border);
 }
 
 .drug-field-label {
-  margin-bottom: 0.25rem;
   color: var(--chln-muted);
   letter-spacing: 0.05em;
 }
@@ -352,6 +352,18 @@ a.page-numbers:hover {
 
 .drug-field.is-long .drug-field-value {
   line-height: 1.75;
+}
+
+/* 詢價按鈕：連到詢價表單並帶入這個產品 */
+.drug-inquiry {
+  margin-top: 2rem;
+}
+
+@media (max-width: 767px) {
+  .drug-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
 }
 
 .drug-related {

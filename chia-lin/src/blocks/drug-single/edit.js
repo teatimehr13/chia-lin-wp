@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
+import { useBlockProps, RichText, InspectorControls, URLInput } from '@wordpress/block-editor';
 import { PanelBody, TextControl, Notice } from '@wordpress/components';
 import { plainText } from '../../shared/text';
 import { Breadcrumbs, DrugCard, useDrugs } from '../../shared/drug';
@@ -23,7 +23,7 @@ const FIELDS = [
  * 與 render.php 相同的結構。編輯器以最新上架的藥品預覽；沒填的欄位與前台一樣不顯示。
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { relatedHeading, homeLabel, ingredientLabel } = attributes;
+	const { relatedHeading, homeLabel, ingredientLabel, inquiryLabel, inquiryUrl } = attributes;
 	const { items } = useDrugs( 1, true );
 	const drug = items[ 0 ];
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
@@ -48,6 +48,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					</Notice>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '麵包屑：首頁', 'chia-lin' ) } value={ homeLabel } onChange={ set( 'homeLabel' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '主成分前綴', 'chia-lin' ) } value={ ingredientLabel } onChange={ set( 'ingredientLabel' ) } />
+				</PanelBody>
+				<PanelBody title={ __( '詢價按鈕', 'chia-lin' ) }>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '按鈕文字', 'chia-lin' ) } help={ __( '留空時不顯示按鈕。', 'chia-lin' ) } value={ inquiryLabel } onChange={ set( 'inquiryLabel' ) } />
+					<URLInput __nextHasNoMarginBottom label={ __( '詢價表單頁面', 'chia-lin' ) } value={ inquiryUrl } onChange={ set( 'inquiryUrl' ) } />
 				</PanelBody>
 			</InspectorControls>
 			<div { ...useBlockProps( { className: 'drug-single' } ) } onClickCapture={ preventNavigation }>
@@ -92,6 +96,11 @@ export default function Edit( { attributes, setAttributes } ) {
 										</div>
 									) ) }
 								</dl>
+								{ inquiryLabel && (
+									<a className="button arrow-link drug-inquiry" href="/">
+										{ inquiryLabel }
+									</a>
+								) }
 							</div>
 						</div>
 					</div>

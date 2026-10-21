@@ -17,6 +17,7 @@
 	},
 	"attributes": {
 		"align": { "type": "string", "default": "full" },
+		"drugLabel": { "type": "string", "role": "content", "default": "詢問品項" },
 		"nameLabel": { "type": "string", "role": "content", "default": "姓名" },
 		"phoneLabel": { "type": "string", "role": "content", "default": "聯絡電話" },
 		"emailLabel": { "type": "string", "role": "content", "default": "Email" },

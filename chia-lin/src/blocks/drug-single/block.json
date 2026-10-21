@@ -26,7 +26,9 @@
 		"dosageField": { "type": "string", "role": "content", "default": "詳細介紹" },
 		"relatedHeading": { "type": "string", "role": "content", "default": "相關產品" },
 		"homeLabel": { "type": "string", "role": "content", "default": "首頁" },
-		"ingredientLabel": { "type": "string", "role": "content", "default": "【主成分】" }
+		"ingredientLabel": { "type": "string", "role": "content", "default": "【主成分】" },
+		"inquiryLabel": { "type": "string", "role": "content", "default": "詢問此產品" },
+		"inquiryUrl": { "type": "string", "role": "content", "default": "/contact/" }
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"

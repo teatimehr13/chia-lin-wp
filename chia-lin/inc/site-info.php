@@ -159,8 +159,14 @@ function chln_handle_inquiry() {
 		'phone'   => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
 		'email'   => isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
 		'message' => isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '',
+		'drug'    => '',
 		'source'  => esc_url_raw( $back ),
 	);
+	// 從產品頁進來的詢價：只接受已發布的藥品 ID，品項名稱一律由伺服器取得.
+	$drug_id = isset( $_POST['drug_id'] ) ? absint( $_POST['drug_id'] ) : 0;
+	if ( $drug_id && 'drug' === get_post_type( $drug_id ) && 'publish' === get_post_status( $drug_id ) ) {
+		$data['drug'] = get_the_title( $drug_id );
+	}
 	if ( '' === $data['name'] || '' === $data['phone'] || ! is_email( $data['email'] ) || '' === $data['message'] ) {
 		$redirect( 'invalid' );
 	}
@@ -182,7 +188,7 @@ function chln_handle_inquiry() {
 	/**
 	 * 詢價表單送出成功後.
 	 *
-	 * @param array $data name、phone、email、message、source（送出頁面網址）.
+	 * @param array $data name、phone、email、message、drug（詢問品項，沒有時為空字串）、source（送出頁面網址）.
 	 */
 	do_action( 'chln_inquiry_submitted', $data );
 
@@ -201,7 +207,8 @@ function chln_inquiry_email( $data ) {
 	$row  = static function ( $label, $value ) {
 		return '<tr><td style="width:110px;padding:12px 0;border-bottom:1px solid #eeeeee;color:#777777;font-size:14px;vertical-align:top;">' . esc_html( $label ) . '</td><td style="padding:12px 0;border-bottom:1px solid #eeeeee;color:#111111;font-size:15px;line-height:1.7;vertical-align:top;">' . $value . '</td></tr>';
 	};
-	$rows = $row( __( '姓名', 'chia-lin' ), '<strong>' . esc_html( $data['name'] ) . '</strong>' )
+	$rows = ( empty( $data['drug'] ) ? '' : $row( __( '詢問品項', 'chia-lin' ), '<strong>' . esc_html( $data['drug'] ) . '</strong>' ) )
+		. $row( __( '姓名', 'chia-lin' ), '<strong>' . esc_html( $data['name'] ) . '</strong>' )
 		. $row( __( '聯絡電話', 'chia-lin' ), esc_html( $data['phone'] ) )
 		. $row( 'Email', '<a href="mailto:' . esc_attr( $data['email'] ) . '" style="color:#2563eb;text-decoration:none;">' . esc_html( $data['email'] ) . '</a>' )
 		. $row( __( '留言內容', 'chia-lin' ), nl2br( esc_html( $data['message'] ) ) );

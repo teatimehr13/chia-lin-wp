@@ -124,6 +124,30 @@
   flex-direction: column;
 }
 
+/* 從產品頁進來時，表單上方顯示詢問的品項 */
+.inquiry-drug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0.875rem 1rem;
+  border-left: 2px solid var(--wp--preset--color--primary);
+  background: var(--wp--preset--color--surface);
+}
+
+.inquiry-drug-label {
+  color: var(--chln-muted);
+}
+
+.inquiry-drug-name {
+  color: var(--wp--preset--color--heading);
+  font-weight: 500;
+}
+
+.inquiry-drug-name:hover {
+  color: var(--wp--preset--color--primary);
+}
+
 .inquiry-field {
   display: flex;
   flex-direction: column;

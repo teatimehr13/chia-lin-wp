@@ -24,6 +24,9 @@ $chln_gallery = chln_drug_gallery_ids( $chln_id );
 $chln_related = chln_drug_related_ids( $chln_id );
 $chln_ing     = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 $chln_title   = get_the_title( $chln_id );
+// 詢價按鈕：帶產品 ID 到詢價表單（src/blocks/inquiry/render.php 讀取 ?product= 顯示品項並隨表單送出；不用 ?drug=，那是藥品文章類型的網址參數）.
+$chln_inquiry = chln_url( $attributes['inquiryUrl'] );
+$chln_inquiry = $chln_inquiry ? add_query_arg( 'product', $chln_id, $chln_inquiry ) . '#inquiry' : '';
 // 多行欄位保留換行；詳細介紹的行高較寬.
 $chln_classes = array(
 	'notes'  => 'drug-field is-multiline',
@@ -88,6 +91,9 @@ $chln_zoom = static function ( $id, $css_class, $size, $first ) use ( $chln_titl
 							<?php endif; ?>
 						<?php endforeach; ?>
 					</dl>
+					<?php if ( $chln_inquiry && chln_has_text( $attributes['inquiryLabel'] ) ) : ?>
+						<a class="button arrow-link drug-inquiry" href="<?php echo esc_url( $chln_inquiry ); ?>"><?php echo chln_text( $attributes['inquiryLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>

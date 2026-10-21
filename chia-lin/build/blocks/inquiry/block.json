@@ -22,6 +22,11 @@
       "type": "string",
       "default": "full"
     },
+    "drugLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "詢問品項"
+    },
     "nameLabel": {
       "type": "string",
       "role": "content",
