@@ -28,7 +28,7 @@
 
 .site-header-inner {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   max-width: var(--chln-wide);
   height: 5rem;
@@ -133,9 +133,54 @@
   width: 11.5rem;
 }
 
+/* 詢價清單：圖示＋件數（assets/js/inquiry.js；清單是空的時候 hidden） */
+.header-inquiry {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: 0.75rem;
+  color: var(--wp--preset--color--heading);
+}
+
+.header-inquiry[hidden] {
+  display: none;
+}
+
+.header-inquiry:hover {
+  color: var(--wp--preset--color--primary);
+}
+
+.header-inquiry-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.header-inquiry-count {
+  position: absolute;
+  top: 0.125rem;
+  right: 0;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  border-radius: 62.5rem;
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--white);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
 @media (max-width: 991px) {
   .site-header-inner {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .header-inquiry {
+    margin: 0 0.5rem 0 0;
   }
 
   .search-form-header {

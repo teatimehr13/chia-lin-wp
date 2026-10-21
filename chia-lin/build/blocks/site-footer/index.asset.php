@@ -10,5 +10,5 @@
 		'wp-html-entities',
 		'wp-i18n'
 	),
-	'version' => '4d37cd8555e07359f0a8'
+	'version' => 'e3820000b49d308ccb03'
 );

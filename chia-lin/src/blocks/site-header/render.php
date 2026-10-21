@@ -14,6 +14,9 @@ defined( 'ABSPATH' ) || exit;
 $chln_open        = __( '開啟主選單', 'chia-lin' );
 $chln_close       = __( '關閉主選單', 'chia-lin' );
 $chln_placeholder = wp_strip_all_tags( (string) $attributes['searchPlaceholder'] );
+// 詢價清單（assets/js/inquiry.js 顯示件數；清單是空的時候不顯示）.
+$chln_inquiry     = chln_url( $attributes['inquiryUrl'] );
+$chln_inquiry_lbl = wp_strip_all_tags( (string) $attributes['inquiryLabel'] );
 $chln_wrapper     = get_block_wrapper_attributes(
 	array(
 		'class'            => 'site-header',
@@ -54,6 +57,9 @@ $chln_menu        = wp_nav_menu(
 			</div>
 		</nav>
 		<?php echo chln_search_form( 'search-form search-form-header', $chln_placeholder ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php if ( $chln_inquiry ) : ?>
+			<a class="header-inquiry" href="<?php echo esc_url( $chln_inquiry . '#inquiry' ); ?>" data-inquiry-link data-label="<?php echo esc_attr( $chln_inquiry_lbl ); ?>" aria-label="<?php echo esc_attr( $chln_inquiry_lbl ); ?>" hidden><?php echo chln_icon( 'inquiry', 'header-inquiry-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="header-inquiry-count" data-inquiry-count>0</span></a>
+		<?php endif; ?>
 		<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="<?php echo esc_attr( $chln_open ); ?>" data-label-open="<?php echo esc_attr( $chln_open ); ?>" data-label-close="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<button class="nav-scrim" type="button" data-nav-scrim tabindex="-1" aria-label="<?php echo esc_attr( $chln_close ); ?>"></button>
 	</div>

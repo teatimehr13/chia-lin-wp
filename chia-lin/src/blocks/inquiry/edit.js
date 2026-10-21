@@ -6,10 +6,11 @@ import { useContact, useInquirySettings } from '../../shared/site';
 
 // 與 chln_inquiry_fields() 相同的順序。
 const FIELDS = [
-	{ name: 'name', labelKey: 'nameLabel', type: 'text' },
-	{ name: 'phone', labelKey: 'phoneLabel', type: 'tel' },
-	{ name: 'email', labelKey: 'emailLabel', type: 'email' },
-	{ name: 'message', labelKey: 'messageLabel', type: 'textarea' },
+	{ name: 'company', labelKey: 'companyLabel', type: 'text', required: false },
+	{ name: 'name', labelKey: 'nameLabel', type: 'text', required: true },
+	{ name: 'phone', labelKey: 'phoneLabel', type: 'tel', required: true },
+	{ name: 'email', labelKey: 'emailLabel', type: 'email', required: true },
+	{ name: 'message', labelKey: 'messageLabel', type: 'textarea', required: true },
 ];
 
 /**
@@ -23,6 +24,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
+				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '數量欄位名稱', 'chia-lin' ) } value={ attributes.qtyLabel } onChange={ ( value ) => setAttributes( { qtyLabel: value } ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '移除按鈕文字', 'chia-lin' ) } value={ attributes.removeLabel } onChange={ ( value ) => setAttributes( { removeLabel: value } ) } />
+				</PanelBody>
 				<PanelBody title={ __( '送出後', 'chia-lin' ) }>
 					<TextControl
 						__nextHasNoMarginBottom
@@ -64,6 +69,17 @@ export default function Edit( { attributes, setAttributes } ) {
 			<section { ...useBlockProps( { className: 'inquiry' } ) } id="inquiry" aria-label={ __( '詢價表單', 'chia-lin' ) }>
 				<div className="inquiry-inner">
 					<form className="inquiry-form" onSubmit={ ( event ) => event.preventDefault() }>
+						<div className="inquiry-items">
+							<RichText
+								{ ...plainText }
+								tagName="p"
+								className="inquiry-items-title"
+								value={ attributes.itemsLabel }
+								onChange={ ( value ) => setAttributes( { itemsLabel: value } ) }
+								placeholder={ __( '清單標題', 'chia-lin' ) }
+							/>
+							<p className="inquiry-items-note">{ __( '（前台依訪客加入的產品列出，清單是空的時候不顯示）', 'chia-lin' ) }</p>
+						</div>
 						{ FIELDS.map( ( field ) => (
 							<div className="inquiry-field" key={ field.name }>
 								<label className="inquiry-label" htmlFor={ `inquiry-${ field.name }` }>
@@ -74,9 +90,11 @@ export default function Edit( { attributes, setAttributes } ) {
 										onChange={ ( value ) => setAttributes( { [ field.labelKey ]: value } ) }
 										placeholder={ __( '欄位名稱', 'chia-lin' ) }
 									/>
-									<span className="inquiry-required" aria-hidden="true">
-										*
-									</span>
+									{ field.required && (
+										<span className="inquiry-required" aria-hidden="true">
+											*
+										</span>
+									) }
 								</label>
 								{ field.type === 'textarea' ? (
 									<textarea className="inquiry-input inquiry-textarea" id={ `inquiry-${ field.name }` } readOnly></textarea>

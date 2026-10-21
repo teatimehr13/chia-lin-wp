@@ -22,10 +22,25 @@
       "type": "string",
       "default": "full"
     },
-    "drugLabel": {
+    "itemsLabel": {
       "type": "string",
       "role": "content",
-      "default": "詢問品項"
+      "default": "詢價品項"
+    },
+    "qtyLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "數量"
+    },
+    "removeLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "移除"
+    },
+    "companyLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "單位名稱"
     },
     "nameLabel": {
       "type": "string",

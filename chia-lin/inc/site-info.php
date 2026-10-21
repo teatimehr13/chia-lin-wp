@@ -120,16 +120,17 @@ function chln_tel_url( $phone ) {
 }
 
 /**
- * 詢價表單欄位（name 屬性 => 標籤欄位名稱）.
+ * 詢價表單欄位（name 屬性 => [ 標籤欄位名稱, 是否必填 ]），依表單順序；單位名稱選填.
  *
- * @return array<string,string>
+ * @return array<string,array{0:string,1:bool}>
  */
 function chln_inquiry_fields() {
 	return array(
-		'name'    => 'nameLabel',
-		'phone'   => 'phoneLabel',
-		'email'   => 'emailLabel',
-		'message' => 'messageLabel',
+		'company' => array( 'companyLabel', false ),
+		'name'    => array( 'nameLabel', true ),
+		'phone'   => array( 'phoneLabel', true ),
+		'email'   => array( 'emailLabel', true ),
+		'message' => array( 'messageLabel', true ),
 	);
 }
 
@@ -155,18 +156,40 @@ function chln_handle_inquiry() {
 	}
 
 	$data = array(
+		'company' => isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '',
 		'name'    => isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '',
 		'phone'   => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
 		'email'   => isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
 		'message' => isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '',
+		'items'   => array(),
 		'drug'    => '',
 		'source'  => esc_url_raw( $back ),
 	);
-	// 從產品頁進來的詢價：只接受已發布的藥品 ID，品項名稱一律由伺服器取得.
-	$drug_id = isset( $_POST['drug_id'] ) ? absint( $_POST['drug_id'] ) : 0;
-	if ( $drug_id && 'drug' === get_post_type( $drug_id ) && 'publish' === get_post_status( $drug_id ) ) {
-		$data['drug'] = get_the_title( $drug_id );
+	// 詢價清單（assets/js/inquiry.js 送出 items[產品 ID]=數量）：只接受已發布的藥品，名稱一律由伺服器取得，
+	// 數量 1–9999，最多 50 項.
+	$items = isset( $_POST['items'] ) && is_array( $_POST['items'] ) ? wp_unslash( $_POST['items'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 下方逐項以 absint 處理.
+	foreach ( $items as $drug_id => $qty ) {
+		$drug_id = absint( $drug_id );
+		if ( ! $drug_id || 'drug' !== get_post_type( $drug_id ) || 'publish' !== get_post_status( $drug_id ) ) {
+			continue;
+		}
+		$data['items'][] = array(
+			'title' => get_the_title( $drug_id ),
+			'qty'   => min( 9999, max( 1, absint( $qty ) ) ),
+		);
+		if ( count( $data['items'] ) >= 50 ) {
+			break;
+		}
 	}
+	$data['drug'] = implode(
+		'、',
+		array_map(
+			static function ( $item ) {
+				return $item['title'] . ' × ' . $item['qty'];
+			},
+			$data['items']
+		)
+	);
 	if ( '' === $data['name'] || '' === $data['phone'] || ! is_email( $data['email'] ) || '' === $data['message'] ) {
 		$redirect( 'invalid' );
 	}
@@ -188,7 +211,8 @@ function chln_handle_inquiry() {
 	/**
 	 * 詢價表單送出成功後.
 	 *
-	 * @param array $data name、phone、email、message、drug（詢問品項，沒有時為空字串）、source（送出頁面網址）.
+	 * @param array $data company（單位名稱，選填）、name、phone、email、message、
+	 *                    items（詢價清單：title、qty）、drug（清單的一行文字「名稱 × 數量、…」，沒有時為空字串）、source（送出頁面網址）.
 	 */
 	do_action( 'chln_inquiry_submitted', $data );
 
@@ -207,7 +231,14 @@ function chln_inquiry_email( $data ) {
 	$row  = static function ( $label, $value ) {
 		return '<tr><td style="width:110px;padding:12px 0;border-bottom:1px solid #eeeeee;color:#777777;font-size:14px;vertical-align:top;">' . esc_html( $label ) . '</td><td style="padding:12px 0;border-bottom:1px solid #eeeeee;color:#111111;font-size:15px;line-height:1.7;vertical-align:top;">' . $value . '</td></tr>';
 	};
-	$rows = ( empty( $data['drug'] ) ? '' : $row( __( '詢問品項', 'chia-lin' ), '<strong>' . esc_html( $data['drug'] ) . '</strong>' ) )
+	$items = array_map(
+		static function ( $item ) {
+			return esc_html( $item['title'] ) . '　×　<strong>' . esc_html( (string) $item['qty'] ) . '</strong>';
+		},
+		(array) ( $data['items'] ?? array() )
+	);
+	$rows  = ( $items ? $row( __( '詢價品項', 'chia-lin' ), implode( '<br>', $items ) ) : '' )
+		. ( empty( $data['company'] ) ? '' : $row( __( '單位名稱', 'chia-lin' ), esc_html( $data['company'] ) ) )
 		. $row( __( '姓名', 'chia-lin' ), '<strong>' . esc_html( $data['name'] ) . '</strong>' )
 		. $row( __( '聯絡電話', 'chia-lin' ), esc_html( $data['phone'] ) )
 		. $row( 'Email', '<a href="mailto:' . esc_attr( $data['email'] ) . '" style="color:#2563eb;text-decoration:none;">' . esc_html( $data['email'] ) . '</a>' )

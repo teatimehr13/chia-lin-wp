@@ -130,7 +130,7 @@ function chln_inquiry_line_row( $label, $value ) {
 /**
  * 新詢價通知卡片（與原 WPCode 片段相同的版面）.
  *
- * @param array $data drug、name、email、phone、message.
+ * @param array $data drug、company、name、email、phone、message.
  */
 function chln_inquiry_line_card( $data ) {
 	$message = chln_inquiry_line_clean( $data['message'] ?? '', 50 );
@@ -175,7 +175,8 @@ function chln_inquiry_line_card( $data ) {
 					'type'   => 'separator',
 					'margin' => 'md',
 				),
-				chln_inquiry_line_row( '品項', chln_inquiry_line_clean( $data['drug'] ?? '未指定品項', 80 ) ),
+				chln_inquiry_line_row( '品項', chln_inquiry_line_clean( $data['drug'] ?? '未指定品項', 200 ) ),
+				chln_inquiry_line_row( '單位', chln_inquiry_line_clean( $data['company'] ?? '', 80 ) ),
 				chln_inquiry_line_row( '客戶', chln_inquiry_line_clean( $data['name'] ?? '未具名', 80 ) ),
 				chln_inquiry_line_row( 'Email', chln_inquiry_line_clean( $data['email'] ?? '未留', 120 ) ),
 				chln_inquiry_line_row( '電話', chln_inquiry_line_clean( $data['phone'] ?? '未留', 40 ) ),

@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import { useBlockProps, InspectorControls, URLInput } from '@wordpress/block-editor';
 import { PanelBody, TextControl, Notice } from '@wordpress/components';
 import { useMenuTree, preventNavigation } from '../../shared/menu';
 import { SiteLogo, SearchForm } from '../../shared/site';
@@ -65,7 +65,7 @@ function PrimaryMenu( { items, isOpen } ) {
 }
 
 export default function Edit( { attributes, setAttributes, isSelected } ) {
-	const { searchPlaceholder } = attributes;
+	const { searchPlaceholder, inquiryLabel, inquiryUrl } = attributes;
 	const items = useMenuTree( 'primary' );
 	const blockProps = useBlockProps( {
 		className: 'site-header',
@@ -89,6 +89,13 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						{ __( 'Logo 使用「網站 Logo」；選單項目請在「外觀 → 選單」的「主選單」位置維護。', 'chia-lin' ) }
 					</Notice>
 				</PanelBody>
+				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
+					<Notice status="info" isDismissible={ false }>
+						{ __( '前台在詢價清單有產品時才顯示圖示與件數（編輯器固定顯示以便預覽）。', 'chia-lin' ) }
+					</Notice>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '名稱（給讀屏軟體）', 'chia-lin' ) } value={ inquiryLabel } onChange={ ( value ) => setAttributes( { inquiryLabel: value } ) } />
+					<URLInput __nextHasNoMarginBottom label={ __( '詢價表單頁面', 'chia-lin' ) } value={ inquiryUrl } onChange={ ( value ) => setAttributes( { inquiryUrl: value } ) } />
+				</PanelBody>
 			</InspectorControls>
 			<header { ...blockProps } onClickCapture={ preventNavigation }>
 				<div className="site-header-inner">
@@ -103,6 +110,10 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						</div>
 					</nav>
 					<SearchForm className="search-form search-form-header" placeholder={ searchPlaceholder } />
+					<a className="header-inquiry" href="/" aria-label={ inquiryLabel }>
+						<Icon name="inquiry" className="header-inquiry-icon" />
+						<span className="header-inquiry-count">0</span>
+					</a>
 					<button className="nav-toggle" type="button" data-nav-toggle aria-expanded={ isSelected } aria-label={ __( '開啟主選單', 'chia-lin' ) }>
 						<Icon name="menu" />
 					</button>

@@ -71,7 +71,17 @@
     "inquiryLabel": {
       "type": "string",
       "role": "content",
-      "default": "詢問此產品"
+      "default": "加入詢價"
+    },
+    "inquiryAddedLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "已加入詢價清單"
+    },
+    "inquiryGoLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "前往詢價"
     },
     "inquiryUrl": {
       "type": "string",

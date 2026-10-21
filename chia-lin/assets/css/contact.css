@@ -124,28 +124,109 @@
   flex-direction: column;
 }
 
-/* 從產品頁進來時，表單上方顯示詢問的品項 */
-.inquiry-drug {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin: 0 0 1.25rem;
-  padding: 0.875rem 1rem;
-  border-left: 2px solid var(--wp--preset--color--primary);
-  background: var(--wp--preset--color--surface);
+/* 詢價清單（assets/js/inquiry.js）：產品圖｜名稱｜數量｜移除，每列一條細線 */
+.inquiry-items {
+  margin-bottom: 1.75rem;
 }
 
-.inquiry-drug-label {
-  color: var(--chln-muted);
+.inquiry-items[hidden] {
+  display: none;
 }
 
-.inquiry-drug-name {
-  color: var(--wp--preset--color--heading);
+.inquiry-items-title {
+  margin: 0 0 0.5rem;
   font-weight: 500;
 }
 
-.inquiry-drug-name:hover {
+.inquiry-items-note {
+  margin: 0;
+  color: var(--chln-muted);
+  font-size: var(--chln-fs-s);
+}
+
+.inquiry-items-list {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--wp--preset--color--border);
+  list-style: none;
+}
+
+.inquiry-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--wp--preset--color--border);
+}
+
+.inquiry-item-image {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.125rem;
+  background: var(--wp--preset--color--surface);
+  object-fit: contain;
+}
+
+.inquiry-item-name {
+  color: var(--wp--preset--color--heading);
+  overflow-wrap: anywhere;
+}
+
+a.inquiry-item-name:hover {
   color: var(--wp--preset--color--primary);
+}
+
+.inquiry-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--chln-muted);
+  font-size: var(--chln-fs-s);
+}
+
+.inquiry-item-qty input {
+  width: 4.5rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--wp--preset--color--border);
+  color: var(--wp--preset--color--heading);
+  font-size: var(--chln-fs-s);
+}
+
+.inquiry-item-remove {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--chln-muted);
+  font-size: var(--chln-fs-s);
+  cursor: pointer;
+}
+
+.inquiry-item-remove:hover {
+  color: var(--wp--preset--color--primary);
+}
+
+@media (max-width: 478px) {
+  .inquiry-item {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .inquiry-item-image {
+    grid-row: span 2;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .inquiry-item-qty {
+    grid-column: 2;
+  }
+
+  .inquiry-item-remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
 }
 
 .inquiry-field {

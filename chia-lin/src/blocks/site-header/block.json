@@ -20,6 +20,16 @@
 			"type": "string",
 			"role": "content",
 			"default": "搜尋..."
+		},
+		"inquiryLabel": {
+			"type": "string",
+			"role": "content",
+			"default": "詢價清單"
+		},
+		"inquiryUrl": {
+			"type": "string",
+			"role": "content",
+			"default": "/contact/"
 		}
 	},
 	"editorScript": "file:./index.js",

@@ -14,6 +14,7 @@ add_filter(
 			'cb'             => $columns['cb'],
 			'title'          => '標題',
 			'inquiry_drug'   => '品項',
+			'inquiry_company' => '單位',
 			'inquiry_name'   => '客戶',
 			'inquiry_email'  => 'Email',
 			'inquiry_phone'  => '電話',
@@ -37,6 +38,7 @@ add_action(
 				echo '<span class="chln-inquiry-status" data-status="' . esc_attr( $status ) . '">' . esc_html( $status ) . '</span>';
 				break;
 			case 'inquiry_drug':
+			case 'inquiry_company':
 			case 'inquiry_name':
 			case 'inquiry_phone':
 			case 'inquiry_time':
@@ -83,6 +85,10 @@ function chln_inquiry_render_metabox( $post ) {
 		<tr>
 			<th><label for="chln_inquiry_drug">品項</label></th>
 			<td><input type="text" id="chln_inquiry_drug" name="chln_inquiry_drug" value="<?php echo esc_attr( $meta( 'inquiry_drug' ) ); ?>" class="regular-text"></td>
+		</tr>
+		<tr>
+			<th><label for="chln_inquiry_company">單位</label></th>
+			<td><input type="text" id="chln_inquiry_company" name="chln_inquiry_company" value="<?php echo esc_attr( $meta( 'inquiry_company' ) ); ?>" class="regular-text"></td>
 		</tr>
 		<tr>
 			<th><label for="chln_inquiry_name">客戶</label></th>
@@ -148,6 +154,7 @@ function chln_inquiry_save( $post_id ) {
 	}
 	$fields = array(
 		'drug'    => 'sanitize_text_field',
+		'company' => 'sanitize_text_field',
 		'name'    => 'sanitize_text_field',
 		'email'   => 'sanitize_email',
 		'phone'   => 'sanitize_text_field',

@@ -17,7 +17,10 @@
 	},
 	"attributes": {
 		"align": { "type": "string", "default": "full" },
-		"drugLabel": { "type": "string", "role": "content", "default": "詢問品項" },
+		"itemsLabel": { "type": "string", "role": "content", "default": "詢價品項" },
+		"qtyLabel": { "type": "string", "role": "content", "default": "數量" },
+		"removeLabel": { "type": "string", "role": "content", "default": "移除" },
+		"companyLabel": { "type": "string", "role": "content", "default": "單位名稱" },
 		"nameLabel": { "type": "string", "role": "content", "default": "姓名" },
 		"phoneLabel": { "type": "string", "role": "content", "default": "聯絡電話" },
 		"emailLabel": { "type": "string", "role": "content", "default": "Email" },
