@@ -46,7 +46,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				</PanelBody>
 			</InspectorControls>
 			<section { ...useBlockProps( { className: 'recent-products' } ) } id="products" aria-labelledby="products-title">
-				<div className="recent-products-inner" data-slider data-motion>
+				<div className="recent-products-inner" data-motion>
 					<div className="recent-products-head">
 						<div className="recent-products-intro">
 							<SectionIntro eyebrow={ eyebrow } heading={ heading } id="products-title" onChange={ setAttributes } isSelected={ isSelected } />
@@ -74,13 +74,15 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							) }
 						</div>
 					</div>
-					<ul className="product-slider-track" data-slider-track>
-						{ items.map( ( drug ) => (
-							<li className="product-slider-slide" key={ drug.id }>
-								<DrugCard drug={ drug } ingredientLabel={ ingredientLabel } />
-							</li>
-						) ) }
-					</ul>
+					<div className="product-slider">
+						<ul className="product-slider-track">
+							{ items.map( ( drug ) => (
+								<li className="product-slider-slide" key={ drug.id }>
+									<DrugCard drug={ drug } ingredientLabel={ ingredientLabel } />
+								</li>
+							) ) }
+						</ul>
+					</div>
 				</div>
 			</section>
 		</>

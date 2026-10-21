@@ -216,7 +216,7 @@
 
 }
 
-/* 首頁：最新品項（標題列＋輪播；輪播左右都延伸到畫面邊緣，第一張與停下來的位置對齊內容寬左緣）
+/* 首頁：最新品項（標題列＋輪播；輪播左右都延伸到畫面邊緣）
    每張卡寬 --slide：992px 以上一個內容寬放 3.9 張、991px 以下 2.3 張、478px 以下 0.8 張 */
 
 .recent-products {
@@ -248,49 +248,32 @@
   flex-shrink: 0;
 }
 
+/* 輪播（Swiper，assets/js/slider.js；參考 FirstTrade 的 HOT ITEMS）：左右延伸到畫面邊緣，
+   768px 以上第一張與每次停下的那張對齊內容寬左緣（容器左內距），767px 以下置中。
+   卡片間距用左右各半的外距（Swiper 以 slidesPerView: 'auto' 量卡片含外距的寬度，置中時才會左右對稱），
+   容器左內距扣掉半個間距，讓卡片本身對齊內容寬左緣 */
+.product-slider {
+  /* 100cqi = 內容寬，見 .recent-products-inner 的 container-type */
+  --bleed: calc(50vw - 50cqi);
+  position: relative;
+  margin-inline: calc(var(--bleed) * -1);
+  padding-left: calc(var(--bleed) - var(--slide-gap) / 2);
+  overflow: hidden;
+}
+
 .product-slider-track {
   display: flex;
-  gap: var(--slide-gap);
-  /* 左右延伸到畫面邊緣；左側內距讓第一張對齊內容寬左緣，scroll-padding 讓每次停下的那張也對齊這條線
-     （100cqi = 內容寬，見 .recent-products-inner 的 container-type） */
-  --bleed: calc(50vw - 50cqi);
-  margin: 0 calc(var(--bleed) * -1) -1rem;
-  /* 下方留空間給卡片陰影，避免被捲動區裁切 */
-  scroll-padding-left: var(--bleed);
-  overflow-x: auto;
+  box-sizing: content-box;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.product-slider-track::-webkit-scrollbar {
-  display: none;
-}
-
-/* 滑鼠拖曳（assets/js/slider.js）：可拖的提示游標；拖曳與回彈對齊中暫停 scroll-snap、不選取文字 */
-@media (pointer: fine) {
-  .product-slider-track {
-    cursor: grab;
-  }
-}
-
-.product-slider-track.is-dragging,
-.product-slider-track.is-settling {
-  scroll-snap-type: none;
-}
-
-.product-slider-track.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-
-.product-slider-track.is-dragging a {
-  cursor: grabbing;
+  transition-property: transform;
 }
 
 .product-slider-slide {
-  flex: 0 0 var(--slide);
-  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: var(--slide);
+  margin-inline: calc(var(--slide-gap) / 2);
 }
 
 @media (max-width: 991px) {
@@ -302,6 +285,10 @@
 @media (max-width: 767px) {
   .recent-products-inner {
     padding-bottom: var(--chln-section-space);
+  }
+
+  .product-slider {
+    padding-left: 0;
   }
 
   .recent-products-head {

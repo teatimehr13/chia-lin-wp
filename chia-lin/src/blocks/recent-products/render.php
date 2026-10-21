@@ -24,7 +24,7 @@ $chln_url = chln_url( $attributes['ctaUrl'] );
 $chln_ing = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'recent-products' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="products" aria-labelledby="products-title">
-	<div class="recent-products-inner" data-slider data-motion>
+	<div class="recent-products-inner" data-motion>
 		<div class="recent-products-head">
 			<div class="recent-products-intro">
 				<?php echo chln_section_intro( $attributes['eyebrow'], $attributes['heading'], 'products-title' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -38,10 +38,12 @@ $chln_ing = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 				</div>
 			<?php endif; ?>
 		</div>
-		<ul class="product-slider-track" data-slider-track>
-			<?php foreach ( $chln_ids as $chln_id ) : ?>
-				<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
-			<?php endforeach; ?>
-		</ul>
+		<div class="product-slider" data-slider>
+			<ul class="product-slider-track">
+				<?php foreach ( $chln_ids as $chln_id ) : ?>
+					<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
 	</div>
 </section>
