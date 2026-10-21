@@ -18,6 +18,14 @@
   top: var(--wp-admin--admin-bar--height, 0);
 }
 
+/* 例外斷點 600px：WordPress 管理列在 600px 以下會跟著頁面捲走（不固定），Header 不必再讓出它的高度，
+   否則捲動後頂端會空一條。只影響登入時的畫面，與版面斷點（991 / 767 / 478）無關 */
+@media (max-width: 600px) {
+  .admin-bar .site-header {
+    top: 0;
+  }
+}
+
 .site-header-inner {
   display: grid;
   grid-template-columns: auto 1fr auto;
