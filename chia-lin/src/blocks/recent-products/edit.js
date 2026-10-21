@@ -4,7 +4,6 @@ import { PanelBody, BaseControl, RangeControl } from '@wordpress/components';
 import { plainText } from '../../shared/text';
 import { SectionIntro } from '../../shared/site';
 import { DrugCard, useDrugs } from '../../shared/drug';
-import { Icon } from '../../shared/icons';
 
 /**
  * 與 render.php 相同的結構。輪播在編輯器不捲動，顯示前幾張（與前台初始畫面相同）。
@@ -56,16 +55,6 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							) }
 						</div>
 						<div className="recent-products-actions">
-							<div className="product-slider-arrows">
-								<button className="product-slider-arrow" type="button" disabled>
-									<Icon name="arrow-back" />
-									{ __( '上一個', 'chia-lin' ) }
-								</button>
-								<button className="product-slider-arrow" type="button">
-									{ __( '下一個', 'chia-lin' ) }
-									<Icon name="arrow-forward" />
-								</button>
-							</div>
 							{ ( ( ctaLabel && ctaUrl ) || isSelected ) && (
 								<RichText
 									{ ...plainText }

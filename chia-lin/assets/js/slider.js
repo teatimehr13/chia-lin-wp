@@ -1,19 +1,17 @@
 /**
- * 最新品項輪播：[data-slider-track] 是可橫向捲動的清單（觸控可直接滑動，滑鼠可拖曳），
- * 箭頭一次移動一張；一次顯示幾張由 CSS 依寬度決定。
+ * 最新品項輪播：[data-slider-track] 是可橫向捲動的清單（觸控可直接滑動，滑鼠可拖曳），沒有箭頭按鈕；
+ * 一次顯示幾張由 CSS 依寬度決定。
  * 無縫循環：在原本的卡片後面接一份複製（aria-hidden、不可 Tab），捲進複製區後停下時，無聲跳回對應的原本位置；
- * 在第一張往回時先跳到複製區再往回捲。卡片不夠填滿一個畫面寬時不循環，改為到頭、到尾停用箭頭。
- * 自動播放：每 3 秒往下一張；滑鼠停在卡片列上、鍵盤焦點在內、拖曳或觸控中、
- * 不在畫面上、分頁隱藏時暫停；使用者操作後重新計時；偏好減少動態時不自動播放。
+ * 在第一張往回拖、往回滑時先跳到複製區。卡片不夠填滿一個畫面寬時不循環。
+ * 自動播放：每 3 秒往下一張（不循環時到最後一張後捲回第一張）；滑鼠停在卡片列上、鍵盤焦點在內、拖曳或觸控中、
+ * 不在畫面上、分頁隱藏時暫停；拖曳放開後重新計時；偏好減少動態時不自動播放。
  */
 (() => {
   'use strict';
 
   document.querySelectorAll('[data-slider]').forEach((slider) => {
     const track = slider.querySelector('[data-slider-track]');
-    const prev = slider.querySelector('[data-slider-prev]');
-    const next = slider.querySelector('[data-slider-next]');
-    if (!track || !prev || !next) return;
+    if (!track) return;
 
     const step = () => {
       const slide = track.firstElementChild;
@@ -51,22 +49,9 @@
       if (loop && track.scrollLeft < step() - 1) jump(track.scrollLeft + setWidth());
     };
 
-    const update = () => {
-      // 循環時兩個箭頭都一直可用（render.php 預設停用「上一個」）
-      if (loop) {
-        prev.disabled = false;
-        next.disabled = false;
-        return;
-      }
-      const max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= max - 1;
-    };
-
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const move = (direction) => {
-      if (direction < 0) shiftForward();
-      track.scrollBy({ left: direction * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+    const advance = () => {
+      track.scrollBy({ left: step(), behavior: reduce.matches ? 'auto' : 'smooth' });
     };
 
     // 滑鼠拖曳（觸控本來就能滑）：拖曳中暫停 scroll-snap；拖過頭尾時有阻力並在放開後彈回，
@@ -169,14 +154,7 @@
     track.addEventListener('pointercancel', endDrag);
     track.addEventListener('dragstart', (event) => event.preventDefault());
 
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', () => {
-      update();
-      normalize();
-    });
-    update();
+    window.addEventListener('resize', normalize);
     if (loop) {
       if ('onscrollend' in window) {
         track.addEventListener('scrollend', normalize);
@@ -205,7 +183,7 @@
         if (!loop && track.scrollLeft >= maxLeft() - 1) {
           track.scrollTo({ left: 0, behavior: 'smooth' });
         } else {
-          move(1);
+          advance();
         }
         schedule();
       }, DELAY);
@@ -240,8 +218,7 @@
       touching = false;
       schedule();
     }, { passive: true });
-    // 點箭頭、拖曳放開後從頭計時
-    [prev, next].forEach((button) => button.addEventListener('click', schedule));
+    // 拖曳放開後從頭計時
     track.addEventListener('pointerup', schedule);
     document.addEventListener('visibilitychange', schedule);
     reduce.addEventListener('change', schedule);

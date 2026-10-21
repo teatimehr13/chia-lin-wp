@@ -231,45 +231,7 @@
 }
 
 .recent-products-actions {
-  display: flex;
   flex-shrink: 0;
-  align-items: center;
-  gap: 2rem;
-}
-
-.product-slider-arrows {
-  display: flex;
-  align-items: center;
-}
-
-.product-slider-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.25rem;
-  border: 0;
-  background: none;
-  color: var(--wp--preset--color--primary);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.product-slider-arrow:first-child {
-  padding-left: 0;
-}
-
-.product-slider-arrow + .product-slider-arrow {
-  border-left: 1px solid var(--wp--preset--color--border);
-}
-
-.product-slider-arrow svg {
-  width: 1rem;
-  height: auto;
-}
-
-.product-slider-arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
 }
 
 .product-slider-track {
@@ -329,27 +291,12 @@
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .recent-products-actions {
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    width: 100%;
-  }
 }
 
 @media (max-width: 478px) {
   .recent-products-inner {
     --slide-gap: 1rem;
     --slide: calc(100cqi * 0.8);
-  }
-
-  .product-slider-arrows {
-    display: none;
-  }
-
-  /* 只剩按鈕時靠左 */
-  .recent-products-actions {
-    flex-direction: row;
   }
 }
 

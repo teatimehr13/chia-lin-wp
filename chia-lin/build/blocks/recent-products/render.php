@@ -31,15 +31,11 @@ $chln_url = chln_url( $attributes['ctaUrl'] );
 					<p class="recent-products-summary"><?php echo chln_text( $attributes['summary'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<?php endif; ?>
 			</div>
-			<div class="recent-products-actions">
-				<div class="product-slider-arrows">
-					<button class="product-slider-arrow" type="button" data-slider-prev disabled><?php echo chln_icon( 'arrow-back' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( '上一個', 'chia-lin' ); ?></button>
-					<button class="product-slider-arrow" type="button" data-slider-next><?php esc_html_e( '下一個', 'chia-lin' ); ?><?php echo chln_icon( 'arrow-forward' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-				</div>
-				<?php if ( chln_has_text( $attributes['ctaLabel'] ) && $chln_url ) : ?>
+			<?php if ( chln_has_text( $attributes['ctaLabel'] ) && $chln_url ) : ?>
+				<div class="recent-products-actions">
 					<a class="button arrow-link" href="<?php echo esc_url( $chln_url ); ?>"><?php echo chln_text( $attributes['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-				<?php endif; ?>
-			</div>
+				</div>
+			<?php endif; ?>
 		</div>
 		<ul class="product-slider-track" data-slider-track>
 			<?php foreach ( $chln_ids as $chln_id ) : ?>

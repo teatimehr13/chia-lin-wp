@@ -198,10 +198,6 @@
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.product-slider-arrow {
-  transition: color 0.25s ease, opacity 0.25s ease, transform 0.4s ease;
-}
-
 .service-row,
 .service-row::before {
   transition: background-color 0.25s ease, color 0.25s ease;
