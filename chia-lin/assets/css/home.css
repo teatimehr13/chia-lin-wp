@@ -155,7 +155,8 @@
 
 .stat-value {
   color: var(--wp--preset--color--heading);
-  font-size: var(--chln-fs-h4);
+  /* 數字不是標題，不用標題字級：390px 寬 20px → 1440px 寬 24px */
+  font-size: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -168,7 +169,6 @@
 
 @media (min-width: 992px) {
   .stat-value {
-    font-size: 1.5rem;
     font-weight: 500;
   }
 }
@@ -203,9 +203,6 @@
     padding: 0 0.5rem;
   }
 
-  .stat-value {
-    font-size: 1.25rem;
-  }
 }
 
 /* 首頁：最新品項（標題列＋輪播；輪播左右都延伸到畫面邊緣，第一張與停下來的位置對齊內容寬左緣）
