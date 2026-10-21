@@ -117,20 +117,8 @@
   padding-block: 0.75rem;
 }
 
-/* 表單第一列不留上方間距（表單開頭是隱藏欄位，不能用 :first-child） */
-.inquiry-items,
-.inquiry-items[hidden] + .inquiry-field {
+.inquiry-field:first-child {
   padding-top: 0;
-}
-
-/* 左欄標題與表單第一列的欄位名稱上緣對齊：
-   詢價品項沒有輸入框，欄位名稱不必下移；清單是空的時候第一列是單位名稱（欄位名稱下移 0.5rem 對齊輸入框），左欄標題跟著下移 */
-.inquiry-items .inquiry-label {
-  padding-top: 0;
-}
-
-.inquiry-inner:has(.inquiry-items[hidden]) .inquiry-side-title {
-  padding-top: 0.5rem;
 }
 
 .inquiry-label {
@@ -176,7 +164,7 @@
 /* 詢價品項（表單第一列；Interactivity API store「chln/inquiry」，清單是空的時候 hidden）：產品圖｜名稱｜數量｜移除 */
 .inquiry-items {
   margin-bottom: 0.75rem;
-  padding-block: 0 1.5rem;
+  padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--wp--preset--color--border);
 }
 
