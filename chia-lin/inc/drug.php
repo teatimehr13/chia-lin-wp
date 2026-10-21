@@ -187,9 +187,10 @@ function chln_drug_category_tree() {
  *
  * @param int    $post_id          藥品 ID.
  * @param string $ingredient_label 主成分前綴文字.
+ * @param bool   $lazy             圖片是否延遲載入（首頁輪播只有幾張，且卡片會從畫面外滑入，不延遲）.
  * @return string
  */
-function chln_drug_card( $post_id, $ingredient_label ) {
+function chln_drug_card( $post_id, $ingredient_label, $lazy = true ) {
 	$link       = get_permalink( $post_id );
 	$title      = get_the_title( $post_id );
 	$ingredient = trim( (string) get_post_meta( $post_id, 'ingredient', true ) );
@@ -198,7 +199,7 @@ function chln_drug_card( $post_id, $ingredient_label ) {
 		'large',
 		array(
 			'alt'      => '',
-			'loading'  => 'lazy',
+			'loading'  => $lazy ? 'lazy' : 'eager',
 			'decoding' => 'async',
 		)
 	);

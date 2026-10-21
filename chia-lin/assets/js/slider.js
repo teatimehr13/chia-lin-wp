@@ -17,11 +17,17 @@
       slidesPerView: 'auto',
       spaceBetween: 0,
       loop: true,
+      // 循環時左側也預先放好卡片，往右拖、拖得較遠時左邊才不會空掉
+      loopAdditionalSlides: 2,
       speed: 1000,
       autoplay: reduce ? false : { delay: 3000, disableOnInteraction: false },
       centeredSlides: true,
       breakpoints: {
         768: { centeredSlides: false },
+      },
+      on: {
+        // 啟動後先把卡片接到左側（與 FirstTrade 相同，左邊緣露出上一張）
+        afterInit: (swiper) => swiper.loopFix({ direction: 'prev' }),
       },
     });
   });
