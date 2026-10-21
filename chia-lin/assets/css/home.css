@@ -132,7 +132,7 @@
   }
 }
 
-/* 首頁：數據（白色浮動卡片，往上疊在主視覺底部；桌機貼齊畫面右緣，991px 以下左右留頁面留白；依數據數量平均分欄） */
+/* 首頁：數據（白色浮動卡片；桌機往上疊在主視覺底部、貼齊畫面右緣，991px 以下接在主視覺下方、滿版寬；依數據數量平均分欄） */
 
 .stats {
   position: relative;
@@ -189,9 +189,10 @@
   }
 }
 
+/* 991px 以下（Header 變成漢堡選單的寬度）：不疊在主視覺上，接在下方、滿版寬 */
 @media (max-width: 991px) {
   .stats {
-    padding: 0 var(--chln-gutter);
+    margin-top: 0;
   }
 
   .stats-list {
@@ -211,12 +212,6 @@
 }
 
 @media (max-width: 767px) {
-  /* 手機：不疊在主視覺上，接在下方、滿版寬 */
-  .stats {
-    margin-top: 0;
-    padding: 0;
-  }
-
   .stat {
     padding: 0 0.5rem;
   }
