@@ -360,6 +360,8 @@
   max-width: var(--chln-wide);
   margin: 0 auto;
   padding-block: var(--chln-section-space);
+  /* 上方接在數據卡片後，留白比其他區塊大：手機 56px → 1440px 寬 160px */
+  padding-top: clamp(3.5rem, 1.643rem + 9.286vw, 10rem);
 }
 
 .about-grid {
