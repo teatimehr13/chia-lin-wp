@@ -26,8 +26,7 @@
   .hero-badges,
   .cta-content .button,
   .about-image,
-  .service-item,
-  .product-slider-slide
+  .service-item
 ),
 .motion-ready :is(.stat, .about-map)[data-motion]:not(.is-visible),
 .motion-ready [data-motion]:not(.is-visible) :is(
@@ -56,8 +55,7 @@
   .hero-badges,
   .cta-content .button,
   .about-image,
-  .service-item,
-  .product-slider-slide
+  .service-item
 ),
 .motion-ready :is(.stat, .about-map)[data-motion].is-visible {
   animation: chln-rise 0.6s ease-out var(--d, 0s) backwards;
@@ -134,11 +132,6 @@
 
 .service-item:nth-child(n + 4) {
   --d: 1.76s;
-}
-
-/* 產品卡片：輪播左右兩側都有卡片，一起淡入、不排隊（標題出現後約 0.4 秒） */
-.product-slider-slide {
-  --d: 0.4s;
 }
 
 @keyframes chln-wipe {
