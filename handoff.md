@@ -1,0 +1,77 @@
+# 交接（2026-10-21）
+
+## 環境
+
+- **主題原始碼**：`C:\Users\a5432\projects\chia-lin-wp\chia-lin`（junction 到 Local 站 `chia-lin-new`，https://chia-lin-new.local）
+- **詢價外掛**：`chia-lin-inquiry`（symlink 到 plugins）
+- **git**：repo 是 `C:\Users\a5432\projects\chia-lin-wp`，分支 main，最新 commit `fb72aa0`
+  - commit 時用 `git -c core.autocrlf=false commit`
+- **建置**：`npm run build`（`wp-scripts` 加 `--experimental-modules`，`webpack.config.js` 另外加了共用模組 `src/modules/*.js`）
+- **wp-cli**：
+  - Local 的 PHP 8.2 要加 `-d extension=mysqli` 等參數，並指定 `mysqli.default_port=10091`
+  - 首頁是 post 447，聯絡我們是 post 555
+- **注意**：本機 `wp-config.php` 有設定 LINE 推播（`CHLN_LINE_TOKEN`）。實際送出詢價表單會推播到真的 LINE，測試時要先關掉 hook。
+
+## 合作方式
+
+- **文案、設計**：修改前先跟使用者討論，確認後才改。
+- **網站上的修改**：不用截圖，使用者自己重新整理看。比較多個版本時，才用模擬圖（只在瀏覽器臨時套用，不改主題）。
+- **省 token**：圖片用 `Start-Process` 打開給使用者看；自己確認時優先用程式量數值。
+- **斷點**：只用 991、767、478。例外是 `header.css` 的 600，那是 WordPress 管理列的斷點。
+
+## 這輪完成的（10/20～10/21）
+
+- **首頁**：重新設計各區塊，桌機和手機都調整過。
+  - 區塊留白：桌機 120px、手機 48px；最新品項下方 9rem。
+  - 背景藥丸浮水印：`assets/images/pills.svg`，在服務區左上。
+- **最新品項輪播**：
+  - 改用 Swiper 11（`assets/lib/swiper`），設定照 FTL：無限循環、每 3 秒、1 秒 ease。
+  - 只在有這個區塊的頁面載入（`render.php` 呼叫 `wp_enqueue_script('chln-slider')`）。
+- **卡片**：首頁、列表、相關產品都是同一種樣式：白底細框、名稱一行加省略號，被截斷時滑過會顯示提示框（`assets/js/drug-card.js`）。
+- **產品內頁**：規格改成「欄位｜內容」表格，加了「加入詢價」按鈕。
+- **詢價清單（詢價車）**：用 Interactivity API 做。
+  - store 是 `chln/inquiry`（`src/modules/inquiry.js`），載入方式在 `inc/interactivity.php`。
+  - 清單存在 localStorage。
+  - 頁首有圖示、數量，滑過時顯示清單預覽；加入時右下角跳通知。
+  - 表單送出 `items[ID]=數量`，伺服器驗證後寫進通知信、LINE、後台紀錄。
+  - 表單裡超過 3 項會收合。
+- **聯絡我們**：改成 FTL 風格。
+  - 左欄：說明加聯絡資訊（有項目符號），捲動時固定。
+  - 右欄：「欄位｜輸入」表單，詢價品項是第一列，「*必填」用藍字。
+  - 拿掉了四張卡片（`contact-info` 區塊已刪除）和大地圖。
+
+## 待辦（依優先順序）
+
+1. **詢價表單送出後的完成畫面**（已同意）：成功時表單位置改成完成區塊；失敗或欄位不完整的訊息移到表單上方。
+2. **輸入框狀態**（已同意）：焦點時品牌藍邊框；必填沒填就送出時，框線變紅並顯示提示。
+3. **聯絡我們的標題區**（未決定）：縮減留白，或加藥丸浮水印。
+4. **需要使用者提供內容的**：
+   - 欄位範例提示的文案
+   - 左欄的服務時間、LINE QR code
+   - 隱私權同意勾選（隱私權頁目前是草稿）
+5. **整理回 dev-tools 起手專案**：
+   - Swiper 改成 npm 引入、打包成 Script Module。
+   - 確認 parity 和 interact-check 怎麼處理 Interactivity API「只在前台有狀態」的元素（頁首圖示、通知、預覽一開始都是隱藏的）。
+   - 更新 `STARTER.md` 和轉換規範，規則見「起手專案規則」。
+6. **上正式站前**：
+   - 搬資料庫內容（見下方）。
+   - 換 LINE token。
+   - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
+   - 打包 ZIP 前跑完整的 parity 和 interact-check。
+
+## 資料庫裡的修改（不在 git，上線時要搬）
+
+- **首頁（447）**：
+  - 數據說明改成：年經驗、在庫品項、運銷認證、藥廠代工
+  - about 主圖改用附件 2503（`delivery-truck.webp`）
+  - 區塊順序已調整
+- **聯絡我們（555）**：拿掉 `chln/contact-info` 區塊。
+- **備份**：修改前的內容在 `backups/db-content-2026-10/`（不進 git）。
+- **主視覺說明的新文案**：只改了區塊的預設值（`hero/block.json`），首頁本身用預設值，不用搬資料庫。
+
+## 起手專案規則（已和使用者確認）
+
+- 前端腳本用 Script Module，跟著區塊載入。
+- 有共用狀態的互動（清單、篩選、跨區塊 UI）用 Interactivity API；單純的效果（輪播、動畫、開關）用原生 JS 或套件。
+- 外部套件用 npm 引入，打包進模組。
+- 通知（Toast）、彈出框（Popover）自己寫，不另外裝套件。
