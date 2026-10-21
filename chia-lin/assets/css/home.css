@@ -177,6 +177,7 @@
   color: var(--wp--preset--color--heading);
   /* 數字不是標題，不用標題字級：390px 寬 18.4px → 1440px 寬 28px */
   font-size: clamp(1.15rem, 0.9271rem + 0.9143vw, 1.75rem);
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -184,12 +185,6 @@
 .stat-label {
   color: var(--chln-muted);
   font-size: var(--chln-fs-s);
-}
-
-@media (min-width: 992px) {
-  .stat-value {
-    font-weight: 500;
-  }
 }
 
 /* 991px 以下（Header 變成漢堡選單的寬度）：不疊在主視覺上，接在下方、滿版寬 */
