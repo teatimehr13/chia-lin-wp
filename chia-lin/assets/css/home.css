@@ -237,6 +237,8 @@
   max-width: var(--chln-wide);
   margin: 0 auto;
   padding-block: var(--chln-section-space);
+  /* 下方接行動呼籲，留白比其他區塊大：768px 寬約 98px（與其他區塊相同）→ 1440px 寬 144px */
+  padding-bottom: clamp(3.5rem, 2.786rem + 6.905vw, 9rem);
 }
 
 .recent-products-head {
@@ -245,7 +247,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
 .recent-products-actions {
@@ -260,7 +262,6 @@
   --bleed: calc(50vw - 50cqi);
   margin: 0 calc(var(--bleed) * -1) -1rem;
   /* 下方留空間給卡片陰影，避免被捲動區裁切 */
-  padding: 0 0 3rem var(--bleed);
   scroll-padding-left: var(--bleed);
   overflow-x: auto;
   list-style: none;
@@ -305,6 +306,10 @@
 }
 
 @media (max-width: 767px) {
+  .recent-products-inner {
+    padding-bottom: var(--chln-section-space);
+  }
+
   .recent-products-head {
     flex-direction: column;
     align-items: flex-start;
@@ -345,8 +350,6 @@
 .about-summary {
   line-height: 2;
   letter-spacing: 0.04em;
-  /* 中文只在標點與空白處換行，避免斷在詞中間 */
-  word-break: keep-all;
   overflow-wrap: break-word;
 }
 
@@ -451,6 +454,10 @@
   .about-visual {
     gap: 1rem;
     margin-top: 0;
+  }
+
+  .about-inner {
+    padding-top: var(--chln-section-space);
   }
 }
 

@@ -95,22 +95,14 @@
   --d: 2.1s;
 }
 
-/* 數據：主視覺說明快淡入完成時（約 1.5 秒）白色卡片浮入，到位後三格文字一起淡入 */
-.motion-ready .stats:not(:has(.stat.is-visible)) .stats-list {
-  opacity: 0;
-}
-
-.motion-ready .stats:has(.stat.is-visible) .stats-list {
-  animation: chln-rise 0.6s ease-out 1.5s backwards;
-}
-
+/* 數據：白色卡片一開始就在；卡片內的數字與主視覺標題同時淡入 */
 .motion-ready .stat[data-motion].is-visible {
   animation-name: chln-fade;
   animation-duration: 0.8s;
 }
 
 .stat {
-  --d: 2.1s;
+  --d: 0.2s;
 }
 
 /* 關於嘉林：說明快淡入完成時（約 1 秒）地圖浮入，接著照片，動作較慢；地圖到位後才畫連線 */

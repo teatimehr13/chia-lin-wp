@@ -43,6 +43,8 @@
 @media (max-width: 767px) {
   :root {
     --chln-gutter: 1rem;
+    /* 手機的區塊上下留白固定 48px */
+    --chln-section-space: 3rem;
   }
 }
 
