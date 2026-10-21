@@ -50,13 +50,10 @@
   padding-block: 5rem var(--chln-section-space);
 }
 
-/* 左欄：說明與聯絡資訊，捲動時固定在畫面上（Header 高 5rem 之下）；
-   頂端一條細線，與右欄表單的第一條線同高 */
+/* 左欄：說明與聯絡資訊，捲動時固定在畫面上（Header 高 5rem 之下） */
 .inquiry-side {
   position: sticky;
   top: 7rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--wp--preset--color--border);
 }
 
 .inquiry-side-title {
@@ -111,18 +108,17 @@
   color: var(--wp--preset--color--primary);
 }
 
-/* 右欄：詢價表單，每列「欄位名稱｜輸入」，列與列之間一條細線 */
-.inquiry-form {
-  border-top: 1px solid var(--wp--preset--color--border);
-}
-
+/* 右欄：詢價表單，每列「欄位名稱｜輸入」；只有詢價品項與其他欄位之間有一條細線 */
 .inquiry-field {
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--wp--preset--color--border);
+  padding-block: 0.75rem;
+}
+
+.inquiry-field:first-child {
+  padding-top: 0;
 }
 
 .inquiry-label {
@@ -166,6 +162,12 @@
 }
 
 /* 詢價品項（表單第一列；Interactivity API store「chln/inquiry」，清單是空的時候 hidden）：產品圖｜名稱｜數量｜移除 */
+.inquiry-items {
+  margin-bottom: 0.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
 .inquiry-items[hidden] {
   display: none;
 }
@@ -189,13 +191,11 @@
   grid-template-columns: 3.5rem minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 1rem;
-  padding-block: 0.75rem;
-  border-top: 1px solid var(--wp--preset--color--border);
+  padding-block: 0.5rem;
 }
 
 .inquiry-item:first-child {
   padding-top: 0;
-  border-top: 0;
 }
 
 .inquiry-item:last-child {
@@ -309,7 +309,6 @@ a.inquiry-item-name:hover {
   .inquiry-field {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
-    padding-block: 1.25rem;
   }
 
   .inquiry-label {
