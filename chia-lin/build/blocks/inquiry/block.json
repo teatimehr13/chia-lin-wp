@@ -5,7 +5,7 @@
   "title": "詢價表單與地圖",
   "category": "chln",
   "icon": "email",
-  "description": "詢價表單（姓名、電話、Email、留言）與 Google 地圖。送出後寄通知信，並建立詢價紀錄、推播 LINE。",
+  "description": "詢價與聯絡：左側說明與聯絡資訊，右側詢價表單（詢價清單、單位名稱、姓名、電話、Email、留言）。送出後寄通知信，並建立詢價紀錄、推播 LINE。",
   "textdomain": "chia-lin",
   "supports": {
     "html": false,
@@ -22,6 +22,46 @@
     "align": {
       "type": "string",
       "default": "full"
+    },
+    "sideHeading": {
+      "type": "string",
+      "role": "content",
+      "default": "詢價與聯絡"
+    },
+    "sideIntro": {
+      "type": "string",
+      "role": "content",
+      "default": "藥品採購、通路合作或代工需求，提供品名或主成分即可，我們將於兩個工作日內回覆。"
+    },
+    "infoPhoneLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "電話"
+    },
+    "infoFaxLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "傳真"
+    },
+    "infoEmailLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "Email"
+    },
+    "infoAddressLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "地址"
+    },
+    "mapLinkLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "在 Google 地圖開啟"
+    },
+    "requiredLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "必填"
     },
     "itemsLabel": {
       "type": "string",

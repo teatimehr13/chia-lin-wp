@@ -1,6 +1,6 @@
 <?php
 /**
- * 頁面標題：英文眉標、h1、分隔線（左側藍色短線）.
+ * 頁面標題：英文眉標、h1（與首頁區塊標題組相同），下方一條細線（CSS）.
  *
  * @package chia-lin
  *
@@ -15,6 +15,5 @@ defined( 'ABSPATH' ) || exit;
 			<p class="page-heading-eyebrow has-en-font-family"><?php echo chln_text( $attributes['eyebrow'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 		<?php endif; ?>
 		<h1 class="page-heading-title"><?php echo chln_text( $attributes['heading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
-		<span class="page-heading-rule" aria-hidden="true"></span>
 	</div>
 </header>

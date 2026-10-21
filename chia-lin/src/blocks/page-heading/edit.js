@@ -26,7 +26,6 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					onChange={ ( value ) => setAttributes( { heading: value } ) }
 					placeholder={ __( '頁面標題', 'chia-lin' ) }
 				/>
-				<span className="page-heading-rule" aria-hidden="true"></span>
 			</div>
 		</header>
 	);

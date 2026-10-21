@@ -32,7 +32,6 @@
         "header": ".page-heading",
         "sections": [
           ".page-heading",
-          ".contact-info",
           ".inquiry"
         ],
         "ignoreRules": []

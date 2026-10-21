@@ -1,7 +1,7 @@
 <?php
 /**
- * 詢價表單與地圖：表單送到 admin-post.php（chln_handle_inquiry），導回本頁並顯示結果.
- * 地圖以聯絡資訊的地址定位（Google 地圖嵌入，不需 API key）.
+ * 詢價與聯絡：左欄說明與聯絡資訊（網站設定的聯絡資訊，與 Footer 共用），右欄詢價表單.
+ * 表單每列「欄位名稱｜輸入」，第一列為詢價清單（有加入產品時才顯示）；送到 admin-post.php（chln_handle_inquiry），導回本頁並顯示結果.
  *
  * @package chia-lin
  *
@@ -35,21 +35,48 @@ $chln_auto     = array(
 	'email'   => 'email',
 	'message' => 'off',
 );
+$chln_tel      = chln_tel_url( $chln_contact['phone'] );
+$chln_infos    = array(
+	// 標籤、內容、連結、是否附上「在 Google 地圖開啟」.
+	array( $attributes['infoPhoneLabel'], $chln_contact['phone'], $chln_tel, false ),
+	array( $attributes['infoFaxLabel'], $chln_contact['fax'], '', false ),
+	array( $attributes['infoEmailLabel'], $chln_contact['email'], $chln_contact['email'] ? 'mailto:' . $chln_contact['email'] : '', false ),
+	array( $attributes['infoAddressLabel'], $chln_contact['address'], '', true ),
+);
+$chln_required = chln_text( $attributes['requiredLabel'] );
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => 'inquiry' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="inquiry" aria-label="<?php esc_attr_e( '詢價表單', 'chia-lin' ); ?>">
+<section <?php echo get_block_wrapper_attributes( array( 'class' => 'inquiry' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="inquiry" aria-labelledby="inquiry-title">
 	<div class="inquiry-inner">
+		<div class="inquiry-side">
+			<h2 class="inquiry-side-title" id="inquiry-title"><?php echo chln_text( $attributes['sideHeading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
+			<?php if ( chln_has_text( $attributes['sideIntro'] ) ) : ?>
+				<p class="inquiry-side-intro"><?php echo chln_text( $attributes['sideIntro'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+			<?php endif; ?>
+			<ul class="inquiry-contact">
+				<?php foreach ( $chln_infos as list( $chln_label, $chln_value, $chln_url, $chln_is_address ) ) : ?>
+					<?php if ( '' !== $chln_value ) : ?>
+						<li>
+							<span class="inquiry-contact-label"><?php echo chln_text( $chln_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php echo $chln_url ? '<a href="' . esc_url( $chln_url ) . '">' . esc_html( $chln_value ) . '</a>' : esc_html( $chln_value ); ?>
+							<?php if ( $chln_is_address && chln_has_text( $attributes['mapLinkLabel'] ) ) : ?>
+								<br><a class="inquiry-map-link" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $chln_contact['address'] ) ); ?>" target="_blank" rel="noopener"><?php echo chln_text( $attributes['mapLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> →</a>
+							<?php endif; ?>
+						</li>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			</ul>
+		</div>
 		<form class="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="chln_inquiry">
 			<?php wp_nonce_field( 'chln_inquiry', 'chln_inquiry_nonce', false ); ?>
 			<?php // 詢價清單：每列送出 items[產品 ID]=數量；清單是空的時候隱藏. ?>
 			<div
-				class="inquiry-items"
+				class="inquiry-field inquiry-items"
 				data-wp-interactive="chln/inquiry"
 				<?php echo wp_interactivity_data_wp_context( array( 'removeLabel' => wp_strip_all_tags( (string) $attributes['removeLabel'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				data-wp-init="callbacks.init"
 				data-wp-bind--hidden="!state.hasItems"
 			>
-				<p class="inquiry-items-title"><?php echo chln_text( $attributes['itemsLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+				<p class="inquiry-label"><?php echo chln_text( $attributes['itemsLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<ul class="inquiry-items-list">
 					<template data-wp-each--item="state.items" data-wp-each-key="context.item.id">
 						<li class="inquiry-item">
@@ -61,13 +88,13 @@ $chln_auto     = array(
 					</template>
 				</ul>
 			</div>
-			<?php foreach ( chln_inquiry_fields() as $chln_name => list( $chln_label_key, $chln_required ) ) : ?>
+			<?php foreach ( chln_inquiry_fields() as $chln_name => list( $chln_label_key, $chln_is_required ) ) : ?>
 				<div class="inquiry-field">
-					<label class="inquiry-label" for="inquiry-<?php echo esc_attr( $chln_name ); ?>"><span><?php echo chln_text( $attributes[ $chln_label_key ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php if ( $chln_required ) : ?><span class="inquiry-required" aria-hidden="true">*</span><?php endif; ?></label>
+					<label class="inquiry-label" for="inquiry-<?php echo esc_attr( $chln_name ); ?>"><span><?php echo chln_text( $attributes[ $chln_label_key ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php if ( $chln_is_required && $chln_required ) : ?><span class="inquiry-required" aria-hidden="true"><?php echo $chln_required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php endif; ?></label>
 					<?php if ( 'textarea' === $chln_types[ $chln_name ] ) : ?>
-						<textarea class="inquiry-input inquiry-textarea" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>"<?php echo $chln_required ? ' required' : ''; ?>></textarea>
+						<textarea class="inquiry-input inquiry-textarea" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>"<?php echo $chln_is_required ? ' required' : ''; ?>></textarea>
 					<?php else : ?>
-						<input class="inquiry-input" type="<?php echo esc_attr( $chln_types[ $chln_name ] ); ?>" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>" autocomplete="<?php echo esc_attr( $chln_auto[ $chln_name ] ); ?>"<?php echo $chln_required ? ' required' : ''; ?>>
+						<input class="inquiry-input" type="<?php echo esc_attr( $chln_types[ $chln_name ] ); ?>" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>" autocomplete="<?php echo esc_attr( $chln_auto[ $chln_name ] ); ?>"<?php echo $chln_is_required ? ' required' : ''; ?>>
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>
@@ -80,11 +107,5 @@ $chln_auto     = array(
 				<p class="inquiry-message <?php echo 'sent' === $chln_status ? 'is-success' : 'is-error'; ?>" role="status"><?php echo esc_html( wp_strip_all_tags( (string) $chln_messages[ $chln_status ] ) ); ?></p>
 			<?php endif; ?>
 		</form>
-		<span class="inquiry-divider" aria-hidden="true"></span>
-		<div class="inquiry-map">
-			<?php if ( $chln_contact['address'] ) : ?>
-				<iframe class="inquiry-map-frame" title="<?php esc_attr_e( '公司位置地圖', 'chia-lin' ); ?>" src="<?php echo esc_url( 'https://www.google.com/maps?q=' . rawurlencode( $chln_contact['address'] ) . '&output=embed' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-			<?php endif; ?>
-		</div>
 	</div>
 </section>

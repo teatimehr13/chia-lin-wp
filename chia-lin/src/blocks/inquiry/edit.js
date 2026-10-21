@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, TextControl, TextareaControl, Notice } from '@wordpress/components';
+import { PanelBody, TextControl, TextareaControl } from '@wordpress/components';
 import { plainText } from '../../shared/text';
 import { useContact, useInquirySettings } from '../../shared/site';
 
@@ -13,20 +13,34 @@ const FIELDS = [
 	{ name: 'message', labelKey: 'messageLabel', type: 'textarea', required: true },
 ];
 
+// 左欄聯絡資訊：內容是網站設定（與 Footer 共用），可直接在畫面上修改。
+const INFOS = [
+	{ key: 'phone', labelKey: 'infoPhoneLabel' },
+	{ key: 'fax', labelKey: 'infoFaxLabel' },
+	{ key: 'email', labelKey: 'infoEmailLabel' },
+	{ key: 'address', labelKey: 'infoAddressLabel' },
+];
+
 /**
- * 與 render.php 相同的結構。成功訊息與通知信收件人是網站設定（側欄）。
+ * 與 render.php 相同的結構。成功訊息與通知信收件人是網站設定（側欄）；詢價清單在前台依訪客加入的產品列出，
+ * 編輯器只顯示標題列。
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { submitLabel, invalidMessage, errorMessage } = attributes;
-	const [ contact ] = useContact();
+	const { submitLabel, invalidMessage, errorMessage, requiredLabel } = attributes;
+	const [ contact, setContact ] = useContact();
 	const [ settings, setSettings ] = useInquirySettings();
+	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
 
 	return (
 		<>
 			<InspectorControls>
+				<PanelBody title={ __( '表單', 'chia-lin' ) }>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '必填標記', 'chia-lin' ) } value={ requiredLabel } onChange={ set( 'requiredLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '地圖連結文字', 'chia-lin' ) } help={ __( '接在地址下方，以 Google 地圖開啟地址；留空時不顯示。', 'chia-lin' ) } value={ attributes.mapLinkLabel } onChange={ set( 'mapLinkLabel' ) } />
+				</PanelBody>
 				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
-					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '數量欄位名稱', 'chia-lin' ) } value={ attributes.qtyLabel } onChange={ ( value ) => setAttributes( { qtyLabel: value } ) } />
-					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '移除按鈕文字', 'chia-lin' ) } value={ attributes.removeLabel } onChange={ ( value ) => setAttributes( { removeLabel: value } ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '數量欄位名稱', 'chia-lin' ) } value={ attributes.qtyLabel } onChange={ set( 'qtyLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '移除按鈕文字', 'chia-lin' ) } value={ attributes.removeLabel } onChange={ set( 'removeLabel' ) } />
 				</PanelBody>
 				<PanelBody title={ __( '送出後', 'chia-lin' ) }>
 					<TextControl
@@ -38,61 +52,45 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ settings.recipient }
 						onChange={ ( value ) => setSettings( 'recipient', value ) }
 					/>
-					<TextareaControl
-						__nextHasNoMarginBottom
-						label={ __( '成功訊息', 'chia-lin' ) }
-						value={ settings.success }
-						onChange={ ( value ) => setSettings( 'success', value ) }
-						rows={ 2 }
-					/>
-					<TextareaControl
-						__nextHasNoMarginBottom
-						label={ __( '欄位未填完整時的訊息', 'chia-lin' ) }
-						value={ invalidMessage }
-						onChange={ ( value ) => setAttributes( { invalidMessage: value } ) }
-						rows={ 2 }
-					/>
-					<TextareaControl
-						__nextHasNoMarginBottom
-						label={ __( '送出失敗時的訊息', 'chia-lin' ) }
-						value={ errorMessage }
-						onChange={ ( value ) => setAttributes( { errorMessage: value } ) }
-						rows={ 2 }
-					/>
-				</PanelBody>
-				<PanelBody title={ __( '地圖', 'chia-lin' ) }>
-					<Notice status="info" isDismissible={ false }>
-						{ __( '地圖以聯絡資訊的地址定位，在聯絡資訊卡或 Footer 修改地址即可。', 'chia-lin' ) }
-					</Notice>
+					<TextareaControl __nextHasNoMarginBottom label={ __( '成功訊息', 'chia-lin' ) } value={ settings.success } onChange={ ( value ) => setSettings( 'success', value ) } rows={ 2 } />
+					<TextareaControl __nextHasNoMarginBottom label={ __( '欄位未填完整時的訊息', 'chia-lin' ) } value={ invalidMessage } onChange={ set( 'invalidMessage' ) } rows={ 2 } />
+					<TextareaControl __nextHasNoMarginBottom label={ __( '送出失敗時的訊息', 'chia-lin' ) } value={ errorMessage } onChange={ set( 'errorMessage' ) } rows={ 2 } />
 				</PanelBody>
 			</InspectorControls>
-			<section { ...useBlockProps( { className: 'inquiry' } ) } id="inquiry" aria-label={ __( '詢價表單', 'chia-lin' ) }>
+			<section { ...useBlockProps( { className: 'inquiry' } ) } id="inquiry" aria-labelledby="inquiry-title">
 				<div className="inquiry-inner">
+					<div className="inquiry-side">
+						<RichText { ...plainText } tagName="h2" className="inquiry-side-title" id="inquiry-title" value={ attributes.sideHeading } onChange={ set( 'sideHeading' ) } placeholder={ __( '標題', 'chia-lin' ) } />
+						<RichText { ...plainText } tagName="p" className="inquiry-side-intro" value={ attributes.sideIntro } onChange={ set( 'sideIntro' ) } placeholder={ __( '說明（留空不顯示）', 'chia-lin' ) } />
+						<ul className="inquiry-contact">
+							{ INFOS.map( ( info ) => (
+								<li key={ info.key }>
+									<RichText { ...plainText } tagName="span" className="inquiry-contact-label" value={ attributes[ info.labelKey ] } onChange={ set( info.labelKey ) } placeholder={ __( '標籤', 'chia-lin' ) } />
+									<RichText { ...plainText } tagName="span" value={ contact[ info.key ] } onChange={ ( value ) => setContact( info.key, value ) } placeholder={ __( '內容（留空不顯示）', 'chia-lin' ) } />
+									{ info.key === 'address' && attributes.mapLinkLabel && (
+										<>
+											<br />
+											<a className="inquiry-map-link" href="/">
+												{ attributes.mapLinkLabel } →
+											</a>
+										</>
+									) }
+								</li>
+							) ) }
+						</ul>
+					</div>
 					<form className="inquiry-form" onSubmit={ ( event ) => event.preventDefault() }>
-						<div className="inquiry-items">
-							<RichText
-								{ ...plainText }
-								tagName="p"
-								className="inquiry-items-title"
-								value={ attributes.itemsLabel }
-								onChange={ ( value ) => setAttributes( { itemsLabel: value } ) }
-								placeholder={ __( '清單標題', 'chia-lin' ) }
-							/>
-							<p className="inquiry-items-note">{ __( '（前台依訪客加入的產品列出，清單是空的時候不顯示）', 'chia-lin' ) }</p>
+						<div className="inquiry-field inquiry-items">
+							<RichText { ...plainText } tagName="p" className="inquiry-label" value={ attributes.itemsLabel } onChange={ set( 'itemsLabel' ) } placeholder={ __( '清單標題', 'chia-lin' ) } />
+							<p className="inquiry-items-note">{ __( '（前台依訪客加入的產品列出，清單是空的時候不顯示這一列）', 'chia-lin' ) }</p>
 						</div>
 						{ FIELDS.map( ( field ) => (
 							<div className="inquiry-field" key={ field.name }>
 								<label className="inquiry-label" htmlFor={ `inquiry-${ field.name }` }>
-									<RichText
-										{ ...plainText }
-										tagName="span"
-										value={ attributes[ field.labelKey ] }
-										onChange={ ( value ) => setAttributes( { [ field.labelKey ]: value } ) }
-										placeholder={ __( '欄位名稱', 'chia-lin' ) }
-									/>
-									{ field.required && (
+									<RichText { ...plainText } tagName="span" value={ attributes[ field.labelKey ] } onChange={ set( field.labelKey ) } placeholder={ __( '欄位名稱', 'chia-lin' ) } />
+									{ field.required && requiredLabel && (
 										<span className="inquiry-required" aria-hidden="true">
-											*
+											{ requiredLabel }
 										</span>
 									) }
 								</label>
@@ -107,26 +105,8 @@ export default function Edit( { attributes, setAttributes } ) {
 							<label htmlFor="inquiry-website">{ __( '網站（請留空）', 'chia-lin' ) }</label>
 							<input type="text" id="inquiry-website" tabIndex="-1" readOnly />
 						</div>
-						<RichText
-							{ ...plainText }
-							tagName="button"
-							className="inquiry-submit"
-							value={ submitLabel }
-							onChange={ ( value ) => setAttributes( { submitLabel: value } ) }
-							placeholder={ __( '按鈕文字', 'chia-lin' ) }
-						/>
+						<RichText { ...plainText } tagName="button" className="inquiry-submit" value={ submitLabel } onChange={ set( 'submitLabel' ) } placeholder={ __( '按鈕文字', 'chia-lin' ) } />
 					</form>
-					<span className="inquiry-divider" aria-hidden="true"></span>
-					<div className="inquiry-map">
-						{ contact.address && (
-							<iframe
-								className="inquiry-map-frame"
-								title={ __( '公司位置地圖', 'chia-lin' ) }
-								src={ `https://www.google.com/maps?q=${ encodeURIComponent( contact.address ) }&output=embed` }
-								loading="lazy"
-							></iframe>
-						) }
-					</div>
 				</div>
 			</section>
 		</>

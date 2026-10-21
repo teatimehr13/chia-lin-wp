@@ -2,7 +2,7 @@
 /**
  * Title: 聯絡我們
  * Slug: chln/page-contact
- * Description: 聯絡我們頁：頁面標題、聯絡資訊卡、詢價表單與地圖。套用「設計版面」模板.
+ * Description: 聯絡我們頁：頁面標題、詢價與聯絡（說明、聯絡資訊、詢價表單）。套用「設計版面」模板.
  * Categories: chln
  * Keywords: 聯絡, contact
  * Block Types: core/post-content
@@ -19,7 +19,5 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:chln/page-heading {"lock":{"move":true,"remove":true}} /-->
-
-<!-- wp:chln/contact-info {"lock":{"move":true,"remove":true}} /-->
 
 <!-- wp:chln/inquiry {"lock":{"move":true,"remove":true}} /-->
