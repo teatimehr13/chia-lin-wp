@@ -63,8 +63,8 @@
 }
 
 .hero-title {
-  /* 主視覺標語自己的字級，不與一般頁面的 h1 共用：390px 寬 32px → 1440px 寬 50.8px */
-  font-size: clamp(2rem, 1.5636rem + 1.7905vw, 3.175rem);
+  /* 主視覺標語自己的字級，不與一般頁面的 h1 共用：390px 寬 30px → 1440px 寬 50.8px */
+  font-size: clamp(1.875rem, 1.3921rem + 1.981vw, 3.175rem);
   line-height: 1.25;
   letter-spacing: 0.06em;
 }
@@ -110,13 +110,17 @@
   .hero::before {
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--wp--preset--color--black) 40%, transparent) 0%,
-      color-mix(in srgb, var(--wp--preset--color--black) 64%, transparent) 100%
+      color-mix(in srgb, var(--wp--preset--color--black) 32%, transparent) 0%,
+      color-mix(in srgb, var(--wp--preset--color--black) 54%, transparent) 100%
     );
   }
 
   .hero-image {
     object-position: right center;
+  }
+
+  .hero-summary {
+    font-size: var(--chln-fs-s);
   }
 
   /* 手機：文字不多，改成橫向 4:3，最高 420px（內容放不下時會自動撐高） */
