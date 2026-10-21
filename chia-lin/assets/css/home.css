@@ -495,7 +495,6 @@
 
 .services {
   padding: 0 var(--chln-gutter);
-  background: var(--wp--preset--color--section-gray);
 }
 
 .services-inner {
@@ -537,7 +536,7 @@
   display: grid;
   grid-template-columns: 5.5rem clamp(9.375rem, 5.0894rem + 8.93vw, 13.125rem) minmax(0, 1fr);
   align-items: center;
-  min-height: 7rem;
+  min-height: 6.25rem;
   padding-right: 1.5rem;
 }
 
