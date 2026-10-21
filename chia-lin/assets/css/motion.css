@@ -136,30 +136,9 @@
   --d: 1.76s;
 }
 
-/* 產品卡片：上方文字（說明約 1.4 秒淡入完成）之後，一張一張；
-   Swiper 循環模式會調整卡片順序，依原本的順序（data-swiper-slide-index）排，Swiper 啟動前用 nth-child */
-.product-slider-slide:not([data-swiper-slide-index]):nth-child(1),
-.product-slider-slide[data-swiper-slide-index="0"] {
-  --d: 1.4s;
-}
-
-.product-slider-slide:not([data-swiper-slide-index]):nth-child(2),
-.product-slider-slide[data-swiper-slide-index="1"] {
-  --d: 1.52s;
-}
-
-.product-slider-slide:not([data-swiper-slide-index]):nth-child(3),
-.product-slider-slide[data-swiper-slide-index="2"] {
-  --d: 1.64s;
-}
-
-.product-slider-slide:not([data-swiper-slide-index]):nth-child(4),
-.product-slider-slide[data-swiper-slide-index="3"] {
-  --d: 1.76s;
-}
-
+/* 產品卡片：輪播左右兩側都有卡片，一起淡入、不排隊（標題出現後約 0.4 秒） */
 .product-slider-slide {
-  --d: 1.88s;
+  --d: 0.4s;
 }
 
 @keyframes chln-wipe {
