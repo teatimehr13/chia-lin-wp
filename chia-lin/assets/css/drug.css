@@ -111,9 +111,11 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
+  /* 標題上下留白（另加 .drug-main 的 0.75rem gap）：與麵包屑約 32px、與產品列表約 36px */
+  margin-block: 1.25rem 1.5rem;
 }
 
-/* 與首頁區塊標題相同大小，標題下方間距交給 .drug-main 的 gap */
+/* 與首頁區塊標題相同大小，上下留白由 .drug-main-head 控制 */
 .drug-main-title {
   margin-bottom: 0;
 }
