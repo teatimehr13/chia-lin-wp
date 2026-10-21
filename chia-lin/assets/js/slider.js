@@ -3,7 +3,7 @@
  * 箭頭一次移動一張；一次顯示幾張由 CSS 依寬度決定。
  * 無縫循環：在原本的卡片後面接一份複製（aria-hidden、不可 Tab），捲進複製區後停下時，無聲跳回對應的原本位置；
  * 在第一張往回時先跳到複製區再往回捲。卡片不夠填滿一個畫面寬時不循環，改為到頭、到尾停用箭頭。
- * 自動播放：每 3 秒往下一張；滑鼠移入、鍵盤焦點在內、拖曳或觸控中、
+ * 自動播放：每 3 秒往下一張；滑鼠停在卡片列上、鍵盤焦點在內、拖曳或觸控中、
  * 不在畫面上、分頁隱藏時暫停；使用者操作後重新計時；偏好減少動態時不自動播放。
  */
 (() => {
@@ -210,12 +210,13 @@
         schedule();
       }, DELAY);
     };
-    slider.addEventListener('pointerenter', (event) => {
+    // 滑鼠停在卡片列上才暫停（不含標題、箭頭與留白）
+    track.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'mouse') return;
       hovering = true;
       schedule();
     });
-    slider.addEventListener('pointerleave', (event) => {
+    track.addEventListener('pointerleave', (event) => {
       if (event.pointerType !== 'mouse') return;
       hovering = false;
       schedule();
