@@ -458,8 +458,17 @@
     gap: 1.25rem;
   }
 
+  /* 手機：只留地圖（照片在小尺寸下看不出細節），地圖約內容寬的 60% */
   .about-visual {
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-map {
+    width: 60%;
+  }
+
+  .about-image {
+    display: none;
   }
 
   .about-inner {
