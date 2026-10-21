@@ -46,6 +46,11 @@
       "role": "content",
       "default": "/products/"
     },
+    "ingredientLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "【主成分】"
+    },
     "postsToShow": {
       "type": "number",
       "default": 8

@@ -1,7 +1,7 @@
 <?php
 /**
- * 最新品項：標題列（區段標題組、說明｜輪播切換、按鈕），下方為最新上架藥品的輪播（assets/js/slider.js），
- * 輪播左側對齊內容寬、往右延伸到畫面邊緣.
+ * 最新品項：標題列（區段標題組、說明｜按鈕），下方為最新上架藥品的輪播（assets/js/slider.js），
+ * 輪播左右延伸到畫面邊緣、停下的卡片對齊內容寬左緣.
  *
  * @package chia-lin
  *
@@ -21,6 +21,7 @@ $chln_ids = get_posts(
 	)
 );
 $chln_url = chln_url( $attributes['ctaUrl'] );
+$chln_ing = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'recent-products' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="products" aria-labelledby="products-title">
 	<div class="recent-products-inner" data-slider data-motion>
@@ -39,7 +40,7 @@ $chln_url = chln_url( $attributes['ctaUrl'] );
 		</div>
 		<ul class="product-slider-track" data-slider-track>
 			<?php foreach ( $chln_ids as $chln_id ) : ?>
-				<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+				<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>

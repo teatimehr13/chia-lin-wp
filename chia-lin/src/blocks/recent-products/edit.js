@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls, URLInput } from '@wordpress/block-editor';
-import { PanelBody, BaseControl, RangeControl } from '@wordpress/components';
+import { PanelBody, BaseControl, RangeControl, TextControl } from '@wordpress/components';
 import { plainText } from '../../shared/text';
 import { SectionIntro } from '../../shared/site';
 import { DrugCard, useDrugs } from '../../shared/drug';
@@ -9,7 +9,7 @@ import { DrugCard, useDrugs } from '../../shared/drug';
  * 與 render.php 相同的結構。輪播在編輯器不捲動，顯示前幾張（與前台初始畫面相同）。
  */
 export default function Edit( { attributes, setAttributes, isSelected } ) {
-	const { eyebrow, heading, summary, ctaLabel, ctaUrl, postsToShow } = attributes;
+	const { eyebrow, heading, summary, ctaLabel, ctaUrl, postsToShow, ingredientLabel } = attributes;
 	const count = Math.max( 1, Math.min( 12, postsToShow ) );
 	const { items } = useDrugs( count );
 
@@ -26,6 +26,13 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						min={ 1 }
 						max={ 12 }
 						onChange={ ( value ) => setAttributes( { postsToShow: value } ) }
+					/>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( '主成分前綴', 'chia-lin' ) }
+						value={ ingredientLabel }
+						onChange={ ( value ) => setAttributes( { ingredientLabel: value } ) }
 					/>
 				</PanelBody>
 				<PanelBody title={ __( '按鈕', 'chia-lin' ) }>
@@ -70,7 +77,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					<ul className="product-slider-track" data-slider-track>
 						{ items.map( ( drug ) => (
 							<li className="product-slider-slide" key={ drug.id }>
-								<DrugCard drug={ drug } />
+								<DrugCard drug={ drug } ingredientLabel={ ingredientLabel } />
 							</li>
 						) ) }
 					</ul>

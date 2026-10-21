@@ -21,6 +21,7 @@
 		"summary": { "type": "string", "role": "content", "default": "完整主成分、含量與仿單資訊請進入產品頁。" },
 		"ctaLabel": { "type": "string", "role": "content", "default": "查看全部產品" },
 		"ctaUrl": { "type": "string", "role": "content", "default": "/products/" },
+		"ingredientLabel": { "type": "string", "role": "content", "default": "【主成分】" },
 		"postsToShow": { "type": "number", "default": 8 }
 	},
 	"editorScript": "file:./index.js",
