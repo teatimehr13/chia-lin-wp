@@ -168,8 +168,45 @@
   border-bottom: 1px solid var(--wp--preset--color--border);
 }
 
-.inquiry-items[hidden] {
+.inquiry-items[hidden],
+.inquiry-item[hidden] {
   display: none;
+}
+
+.inquiry-items-count {
+  color: var(--chln-muted);
+  font-weight: 400;
+}
+
+/* 超過 3 項時：顯示全部／收合 */
+.inquiry-items-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wp--preset--color--primary);
+  font-size: var(--chln-fs-s);
+  cursor: pointer;
+}
+
+.inquiry-items-toggle[hidden] {
+  display: none;
+}
+
+.inquiry-items-toggle::after {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
+}
+
+.inquiry-items-toggle[aria-expanded="true"]::after {
+  transform: translateY(0.125rem) rotate(-135deg);
 }
 
 /* 編輯器：清單在前台才列出，這裡只顯示說明 */

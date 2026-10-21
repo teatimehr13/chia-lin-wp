@@ -12,6 +12,7 @@ const KEY = 'chln-inquiry-list';
 const MAX_ITEMS = 50;
 const MAX_QTY = 9999;
 const PREVIEW = 5; // Header 預覽最多幾項
+const FORM_LIMIT = 3; // 詢價表單超過幾項時收合其餘
 const TOAST_MS = 4000;
 const POPOVER_CLOSE_MS = 200; // 滑鼠移出後延遲關閉，經過空隙時不會閃一下
 
@@ -74,6 +75,18 @@ const { state, actions } = store( 'chln/inquiry', {
 			const { item, removeLabel } = getContext();
 			return `${ removeLabel } ${ item.title }`;
 		},
+		// 詢價表單：超過 FORM_LIMIT 項時預設只顯示前幾項
+		get hasMore() {
+			return state.items.length > FORM_LIMIT;
+		},
+		get isCollapsedItem() {
+			const { item, expanded } = getContext();
+			return ! expanded && state.items.findIndex( ( entry ) => entry.id === item.id ) >= FORM_LIMIT;
+		},
+		get toggleText() {
+			const { expanded, showAllLabel, collapseLabel } = getContext();
+			return expanded ? collapseLabel : showAllLabel.replace( '%d', String( state.items.length ) );
+		},
 	},
 	actions: {
 		save() {
@@ -93,6 +106,10 @@ const { state, actions } = store( 'chln/inquiry', {
 			state.toast.image = item.image;
 			state.toast.visible = true;
 			actions.resumeToast();
+		},
+		toggleItems() {
+			const context = getContext();
+			context.expanded = ! context.expanded;
 		},
 		remove() {
 			const { item } = getContext();

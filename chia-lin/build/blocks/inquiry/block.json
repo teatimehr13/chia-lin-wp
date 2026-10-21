@@ -73,6 +73,16 @@
       "role": "content",
       "default": "數量"
     },
+    "showAllLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "顯示全部（共 %d 項）"
+    },
+    "collapseLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "收合"
+    },
     "removeLabel": {
       "type": "string",
       "role": "content",

@@ -41,6 +41,8 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '數量欄位名稱', 'chia-lin' ) } value={ attributes.qtyLabel } onChange={ set( 'qtyLabel' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '移除按鈕文字', 'chia-lin' ) } value={ attributes.removeLabel } onChange={ set( 'removeLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '超過 3 項時：顯示全部', 'chia-lin' ) } help={ __( '%d 會換成總項數。', 'chia-lin' ) } value={ attributes.showAllLabel } onChange={ set( 'showAllLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '收合', 'chia-lin' ) } value={ attributes.collapseLabel } onChange={ set( 'collapseLabel' ) } />
 				</PanelBody>
 				<PanelBody title={ __( '送出後', 'chia-lin' ) }>
 					<TextControl
