@@ -22,6 +22,9 @@ $chln_ids = get_posts(
 );
 $chln_url = chln_url( $attributes['ctaUrl'] );
 $chln_ing = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
+
+// 輪播腳本（Swiper＋assets/js/slider.js）只在有這個區塊的頁面載入（inc/assets.php 只註冊）.
+wp_enqueue_script( 'chln-slider' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'recent-products' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="products" aria-labelledby="products-title">
 	<div class="recent-products-inner" data-motion>

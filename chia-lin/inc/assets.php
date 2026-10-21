@@ -46,7 +46,8 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		// 首頁最新品項輪播用 Swiper（assets/lib/swiper，由 npm run vendor 從 node_modules 複製）.
+		// 首頁最新品項輪播：Swiper（assets/lib/swiper，由 npm run vendor 從 node_modules 複製）與 slider.js 只註冊，
+		// 由區塊 render.php 載入，只出現在有最新品項區塊的頁面.
 		wp_register_script(
 			'chln-swiper',
 			get_theme_file_uri( 'assets/lib/swiper/swiper-bundle.min.js' ),
@@ -57,13 +58,23 @@ add_action(
 				'in_footer' => true,
 			)
 		);
-		$scripts = array( 'navigation', 'motion', 'slider', 'lightbox', 'drug-archive', 'drug-card' );
+		wp_register_script(
+			'chln-slider',
+			get_theme_file_uri( 'assets/js/slider.js' ),
+			array( 'chln-swiper' ),
+			chln_asset_version( 'assets/js/slider.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+		$scripts = array( 'navigation', 'motion', 'lightbox', 'drug-archive', 'drug-card' );
 		foreach ( $scripts as $script ) {
 			$file = 'assets/js/' . $script . '.js';
 			wp_enqueue_script(
 				'chln-' . $script,
 				get_theme_file_uri( $file ),
-				'slider' === $script ? array( 'chln-swiper' ) : array(),
+				array(),
 				chln_asset_version( $file ),
 				array(
 					'strategy'  => 'defer',
