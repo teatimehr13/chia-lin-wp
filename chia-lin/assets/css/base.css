@@ -193,7 +193,8 @@ button {
 }
 
 .section-title {
-  margin-bottom: 1.5rem;
+  /* 間距跟著標題字級等比例縮放 */
+  margin-bottom: 0.7em;
   font-size: var(--chln-fs-h3);
 }
 
