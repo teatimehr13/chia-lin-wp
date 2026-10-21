@@ -203,7 +203,7 @@
 }
 
 .drug-card-media:hover img,
-.drug-card:has(.drug-card-link:hover) .drug-card-media img {
+.drug-card:has(:is(.drug-card-link, .drug-card-title-link):hover) .drug-card-media img {
   transform: scale(1.1);
 }
 
