@@ -271,6 +271,25 @@ button {
   vertical-align: -0.0625rem;
 }
 
+/* 手機：麵包屑只排一行，最後一層（目前頁面，標題已完整顯示）過長時以省略號截斷 */
+@media (max-width: 767px) {
+  .breadcrumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  .breadcrumbs li {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .breadcrumbs li:last-child {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .drug-card {
   display: flex;
   position: relative;
