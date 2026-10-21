@@ -439,15 +439,27 @@
   object-fit: cover;
 }
 
-@media (max-width: 767px) {
+/* 991px 以下：文字在上、地圖與照片在下 */
+@media (max-width: 991px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  /* 地圖是直式，滿寬會太高；限制寬度讓地圖大小接近桌機 */
+  .about-visual {
+    max-width: 44rem;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-grid {
     gap: 1.25rem;
   }
 
   .about-visual {
     gap: 1rem;
-    margin-top: 0;
   }
 
   .about-inner {
@@ -551,9 +563,11 @@
   overflow-wrap: break-word;
 }
 
+/* 991px 以下：標題與說明在上、清單在下（清單維持編號｜名稱｜說明三欄，767px 以下再改） */
 @media (max-width: 991px) {
   .services-grid {
-    gap: 3.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem 0;
   }
 }
 
@@ -561,11 +575,6 @@
   /* 手機版先不顯示，之後與手機版一起調整 */
   .services::before {
     display: none;
-  }
-
-  .services-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem 0;
   }
 
   .service-row {
