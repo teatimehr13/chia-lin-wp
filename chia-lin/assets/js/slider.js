@@ -55,25 +55,31 @@
     };
 
     // 滑鼠拖曳（觸控本來就能滑）：拖曳中暫停 scroll-snap；拖過頭尾時有阻力並在放開後彈回，
-    // 放開時依甩動速度決定停在哪一張，以略為超出再回位的曲線對齊；有拖動就取消這次點擊，避免誤開產品頁
+    // 放開時依甩動速度決定停在哪一張，接續放開時的速度平順滑到對齊點；有拖動就取消這次點擊，避免誤開產品頁
     const maxLeft = () => track.scrollWidth - track.clientWidth;
-    const easeOutBack = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+    // 放開後以臨界阻尼彈簧滑到對齊點：接續放開時的速度、平順減速、不回彈（約 0.45 秒內停住）
+    const OMEGA = 0.0102; // 彈簧角頻率（1/ms）
     let settle = 0;
-    const settleTo = (target) => {
+    const settleTo = (target, velocity = 0) => {
       cancelAnimationFrame(settle);
-      const from = track.scrollLeft;
-      const start = performance.now();
-      const duration = 550;
+      let x = track.scrollLeft;
+      let v = velocity; // 捲動速度（px/ms）
+      let last = performance.now();
       track.classList.add('is-settling');
       const frame = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        track.scrollLeft = from + (target - from) * easeOutBack(t);
-        if (t < 1) {
-          settle = requestAnimationFrame(frame);
-        } else {
+        const dt = Math.min(32, now - last);
+        last = now;
+        // 臨界阻尼：a = -ω²(x - target) - 2ωv
+        v += (-OMEGA * OMEGA * (x - target) - 2 * OMEGA * v) * dt;
+        x += v * dt;
+        if (Math.abs(x - target) < 0.5 && Math.abs(v) < 0.02) {
+          track.scrollLeft = target;
           track.classList.remove('is-settling');
           normalize();
+          return;
         }
+        track.scrollLeft = x;
+        settle = requestAnimationFrame(frame);
       };
       settle = requestAnimationFrame(frame);
     };
@@ -136,7 +142,8 @@
           track.classList.remove('is-settling');
           normalize();
         } else {
-          settleTo(target);
+          // 指標往右移代表往回捲，捲動速度與指標速度方向相反
+          settleTo(target, -velocity);
         }
       }
       suppressClick = true;
