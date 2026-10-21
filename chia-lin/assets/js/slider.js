@@ -9,7 +9,30 @@
   if (!window.Swiper) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 循環需要的卡片數：畫面兩倍寬再多幾張（左側預放與拖曳時用）。卡片太少（寬螢幕、品項少）時整組複製補足，
+  // 複製的卡片不給讀屏軟體與 Tab；以螢幕寬計算，視窗之後拉寬也夠用
+  const fill = (slider) => {
+    const track = slider.querySelector('.product-slider-track');
+    const originals = [...track.children];
+    const first = originals[0];
+    if (!first) return;
+    const style = getComputedStyle(first);
+    const size = first.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+    const need = Math.ceil((Math.max(slider.clientWidth, window.screen.width) * 2) / size) + 4;
+    let count = originals.length;
+    while (count < need) {
+      originals.forEach((slide) => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+        track.append(clone);
+      });
+      count += originals.length;
+    }
+  };
+
   document.querySelectorAll('[data-slider]').forEach((slider) => {
+    fill(slider);
     // eslint-disable-next-line no-new
     new window.Swiper(slider, {
       wrapperClass: 'product-slider-track',
@@ -18,7 +41,7 @@
       spaceBetween: 0,
       loop: true,
       // 循環時左側也預先放好卡片，往右拖、拖得較遠時左邊才不會空掉
-      loopAdditionalSlides: 2,
+      loopAdditionalSlides: 3,
       speed: 1000,
       autoplay: reduce ? false : { delay: 3000, disableOnInteraction: false },
       centeredSlides: true,
