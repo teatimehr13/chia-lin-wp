@@ -63,7 +63,8 @@
 }
 
 .hero-title {
-  font-size: var(--chln-fs-h1);
+  /* 主視覺標語自己的字級，不與一般頁面的 h1 共用：390px 寬 32px → 1440px 寬 50.8px */
+  font-size: clamp(2rem, 1.5636rem + 1.7905vw, 3.175rem);
   line-height: 1.25;
   letter-spacing: 0.06em;
 }
@@ -72,6 +73,9 @@
   max-width: 48ch;
   margin-top: 1.875rem;
   letter-spacing: 0.04em;
+  /* 中文只在標點與空白處換行，避免斷在詞中間 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .hero-badges {
@@ -195,8 +199,10 @@
 }
 
 @media (max-width: 767px) {
+  /* 手機：不疊在主視覺上，接在下方、滿版寬 */
   .stats {
-    margin-top: -2rem;
+    margin-top: 0;
+    padding: 0;
   }
 
   .stat {
