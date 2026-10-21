@@ -123,14 +123,9 @@
     font-size: var(--chln-fs-s);
   }
 
-  /* 手機：標題不強制換行，放不下時只在標點處換行 */
+  /* 手機：標題不強制換行 */
   :is(.hero-title, .section-title) br {
     display: none;
-  }
-
-  :is(.hero-title, .section-title) {
-    word-break: keep-all;
-    overflow-wrap: break-word;
   }
 
   /* 手機：文字不多，高度為寬度的 3/4（橫向 4:3），最高 420px；用 min-height，內容放不下時會自動撐高。
