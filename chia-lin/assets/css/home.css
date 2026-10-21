@@ -208,24 +208,8 @@
    每張卡寬 --slide：992px 以上一個內容寬放 3.9 張、991px 以下 2.3 張、478px 以下 0.8 張 */
 
 .recent-products {
-  position: relative;
-  isolation: isolate;
   padding: 0 var(--chln-gutter);
-  /* 輪播與背景圖示超出畫面的部分裁掉，不產生橫向捲軸（clip 不會連帶裁掉上方超出的背景） */
-  overflow-x: clip;
-}
-
-/* 背景：極淡的實心藥丸（assets/images/pills.svg，由上往下淡出），在標題上方、跨過與服務項目之間的留白，左端被畫面左緣裁掉 */
-.recent-products::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -29rem;
-  left: -12rem;
-  width: 55rem;
-  aspect-ratio: 1;
-  background: url("../images/pills.svg") center / contain no-repeat;
-  pointer-events: none;
+  overflow-x: hidden;
 }
 
 .recent-products-inner {
@@ -338,11 +322,6 @@
 }
 
 @media (max-width: 767px) {
-  /* 背景藥丸手機版先不顯示，之後與手機版一起調整 */
-  .recent-products::before {
-    display: none;
-  }
-
   .recent-products-head {
     flex-direction: column;
     align-items: flex-start;
@@ -508,7 +487,24 @@
 /* 首頁：服務項目（編號為 CSS counter） */
 
 .services {
+  position: relative;
+  isolation: isolate;
   padding: 0 var(--chln-gutter);
+  /* 背景圖示超出畫面左緣的部分裁掉，不產生橫向捲軸 */
+  overflow-x: clip;
+}
+
+/* 背景：極淡的實心藥丸（assets/images/pills.svg，由上往下淡出），在標題上方、跨過與關於嘉林之間的留白，左端被畫面左緣裁掉 */
+.services::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -22rem;
+  left: -12rem;
+  width: 55rem;
+  aspect-ratio: 1;
+  background: url("../images/pills.svg") center / contain no-repeat;
+  pointer-events: none;
 }
 
 .services-inner {
@@ -591,6 +587,11 @@
 }
 
 @media (max-width: 767px) {
+  /* 手機版先不顯示，之後與手機版一起調整 */
+  .services::before {
+    display: none;
+  }
+
   .services-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem 0;
