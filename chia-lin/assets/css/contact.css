@@ -69,9 +69,11 @@
   overflow-wrap: break-word;
 }
 
+/* 聯絡資訊：淡灰底（與表單的詢價品項同一種底色） */
 .inquiry-contact {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 1.5rem 1.5rem 1.5rem 2.75rem;
+  background: var(--wp--preset--color--surface);
   font-size: var(--chln-fs-s);
   list-style: disc;
 }
