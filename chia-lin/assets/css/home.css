@@ -487,7 +487,24 @@
 /* 首頁：服務項目（編號為 CSS counter） */
 
 .services {
+  position: relative;
+  isolation: isolate;
   padding: 0 var(--chln-gutter);
+  /* 背景圖示超出畫面左緣的部分裁掉，不產生橫向捲軸 */
+  overflow-x: clip;
+}
+
+/* 背景：極淡的實心藥丸（assets/images/pills.svg，由上往下淡出），在標題上方、跨過與關於嘉林之間的留白，左端被畫面左緣裁掉 */
+.services::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -26.6rem;
+  left: -12rem;
+  width: 55rem;
+  aspect-ratio: 1;
+  background: url("../images/pills.svg") center / contain no-repeat;
+  pointer-events: none;
 }
 
 .services-inner {
@@ -570,6 +587,11 @@
 }
 
 @media (max-width: 767px) {
+  /* 手機版先不顯示，之後與手機版一起調整 */
+  .services::before {
+    display: none;
+  }
+
   .services-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem 0;
