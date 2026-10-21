@@ -46,7 +46,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		$scripts = array( 'navigation', 'motion', 'slider', 'lightbox', 'drug-archive' );
+		$scripts = array( 'navigation', 'motion', 'slider', 'lightbox', 'drug-archive', 'drug-card' );
 		foreach ( $scripts as $script ) {
 			$file = 'assets/js/' . $script . '.js';
 			wp_enqueue_script(

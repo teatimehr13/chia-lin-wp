@@ -332,6 +332,37 @@ button {
   color: var(--wp--preset--color--primary);
 }
 
+/* 名稱被截斷時（assets/js/drug-card.js 加上 is-truncated），滑過或聚焦顯示完整名稱：
+   提示框貼在名稱上方（圖片區 4:3 高度 = 75cqi，加上名稱上方 0.75rem） */
+.drug-card {
+  container-type: inline-size;
+}
+
+.drug-card.is-truncated::before {
+  content: attr(data-title);
+  position: absolute;
+  top: calc(75cqi + 0.75rem - 0.375rem);
+  left: 0.5rem;
+  z-index: 2;
+  max-width: calc(100% - 1rem);
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.125rem;
+  background: var(--wp--preset--color--heading);
+  color: var(--wp--preset--color--white);
+  font-size: var(--chln-fs-xs);
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.drug-card.is-truncated:is(:hover, :has(:focus-visible))::before {
+  opacity: 1;
+  visibility: visible;
+}
+
 .drug-card-ingredient {
   display: -webkit-box;
   overflow: hidden;

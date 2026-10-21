@@ -203,7 +203,7 @@ function chln_drug_card( $post_id, $ingredient_label ) {
 		)
 	);
 
-	$html  = '<article class="drug-card">';
+	$html  = '<article class="drug-card" data-title="' . esc_attr( $title ) . '">';
 	$html .= '<a class="drug-card-media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $image . '</a>';
 	$html .= '<div class="drug-card-body">';
 	$html .= '<h3 class="drug-card-title"><a class="drug-card-title-link" href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';

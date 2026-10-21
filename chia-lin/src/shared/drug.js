@@ -39,7 +39,7 @@ export function useDrugCategories() {
 /** 與 chln_drug_card() 相同（兩個文字都空時為精簡卡）。 */
 export function DrugCard( { drug, ingredientLabel } ) {
 	return (
-		<article className="drug-card">
+		<article className="drug-card" data-title={ drug.title }>
 			<a className="drug-card-media" href="/" tabIndex="-1" aria-hidden="true">
 				{ drug.image && <img src={ drug.image.src } width={ drug.image.width } height={ drug.image.height } alt="" /> }
 			</a>
