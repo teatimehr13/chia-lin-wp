@@ -33,8 +33,8 @@
   --chln-fs-h4: clamp(1.375rem, 1.1806rem + 0.829vw, 1.84375rem);
   --chln-space-16: clamp(2rem, 1rem + 3.3333vw, 4rem);
   --chln-space-24: clamp(3rem, 1.5rem + 5vw, 6rem);
-  /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：手機 56px → 1440px 寬 160px */
-  --chln-section-space: clamp(3.5rem, 1.643rem + 9.286vw, 10rem);
+  /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：手機 56px 起，約 1010px 寬以上 120px */
+  --chln-section-space: clamp(3.5rem, 1.643rem + 9.286vw, 7.5rem);
   --chln-gutter: 1.25rem;
   --chln-wide: 80rem;
   --chln-muted: color-mix(in srgb, var(--wp--preset--color--black) 42%, transparent);
