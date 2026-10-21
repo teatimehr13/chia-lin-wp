@@ -155,8 +155,8 @@
 
 .stat-value {
   color: var(--wp--preset--color--heading);
-  /* 數字不是標題，不用標題字級：390px 寬 20px → 1440px 寬 24px */
-  font-size: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  /* 數字不是標題，不用標題字級：390px 寬 18.4px → 1440px 寬 24px */
+  font-size: clamp(1.15rem, 1.02rem + 0.5333vw, 1.5rem);
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;

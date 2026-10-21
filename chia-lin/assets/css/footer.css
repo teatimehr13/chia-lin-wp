@@ -114,18 +114,14 @@
   }
 }
 
+/* 手機：全部靠左，與內容區塊同一條左邊線 */
 @media (max-width: 767px) {
-  .site-footer-top {
-    display: grid;
-    justify-items: center;
-  }
-
   .site-footer-middle {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-qr {
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
     padding: 1.25rem 0;
     border-top: 1px solid var(--wp--preset--color--border);
@@ -138,10 +134,15 @@
 
   .site-footer-bottom {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+  }
+
+  /* 第一個圖示對齊左邊線（抵掉圖示格的左右內距） */
+  .social-icons {
+    margin-left: -0.9375rem;
   }
 
   .copyright {
-    text-align: center;
+    align-self: flex-start;
   }
 }
