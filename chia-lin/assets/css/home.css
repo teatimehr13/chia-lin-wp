@@ -123,11 +123,10 @@
     font-size: var(--chln-fs-s);
   }
 
-  /* 手機：文字不多，改成橫向 4:3，最高 420px（內容放不下時會自動撐高） */
+  /* 手機：文字不多，高度為寬度的 3/4（橫向 4:3），最高 420px；用 min-height，內容放不下時會自動撐高。
+     不用 aspect-ratio＋max-height，否則高度被上限卡住時寬度會跟著縮 */
   .hero {
-    min-height: auto;
-    max-height: 26.25rem;
-    aspect-ratio: 4 / 3;
+    min-height: min(75vw, 26.25rem);
     padding-block: 2.5rem;
   }
 }
