@@ -1,7 +1,9 @@
 /**
  * 最新品項輪播：[data-slider-track] 是可橫向捲動的清單（觸控可直接滑動，滑鼠可拖曳），
- * 箭頭一次移動一張；到頭、到尾時停用對應的箭頭。一次顯示幾張由 CSS 依寬度決定。
- * 自動播放：每 3 秒往下一張，到最後一張後回到第一張；滑鼠移入、鍵盤焦點在內、拖曳或觸控中、
+ * 箭頭一次移動一張；一次顯示幾張由 CSS 依寬度決定。
+ * 無縫循環：在原本的卡片後面接一份複製（aria-hidden、不可 Tab），捲進複製區後停下時，無聲跳回對應的原本位置；
+ * 在第一張往回時先跳到複製區再往回捲。卡片不夠填滿一個畫面寬時不循環，改為到頭、到尾停用箭頭。
+ * 自動播放：每 3 秒往下一張；滑鼠移入、鍵盤焦點在內、拖曳或觸控中、
  * 不在畫面上、分頁隱藏時暫停；使用者操作後重新計時；偏好減少動態時不自動播放。
  */
 (() => {
@@ -20,7 +22,42 @@
       return slide.getBoundingClientRect().width + gap;
     };
 
+    // 無縫循環
+    const originals = [...track.children];
+    const setWidth = () => originals.length * step();
+    const loop = originals.length > 1 && setWidth() > track.clientWidth;
+    if (loop) {
+      originals.forEach((slide) => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+        track.append(clone);
+      });
+    }
+    // 暫停 scroll-snap 後直接改捲動位置（畫面內容相同，看不出跳動）
+    const jump = (left) => {
+      track.classList.add('is-settling');
+      track.scrollLeft = left;
+      requestAnimationFrame(() => track.classList.remove('is-settling'));
+    };
+    // 在複製區停下時跳回原本的位置
+    const normalize = () => {
+      if (!loop || track.classList.contains('is-dragging') || track.classList.contains('is-settling')) return;
+      const width = setWidth();
+      if (track.scrollLeft >= width - 1) jump(track.scrollLeft - width);
+    };
+    // 在最前面要往回時，先跳到複製區
+    const shiftForward = () => {
+      if (loop && track.scrollLeft < step() - 1) jump(track.scrollLeft + setWidth());
+    };
+
     const update = () => {
+      // 循環時兩個箭頭都一直可用（render.php 預設停用「上一個」）
+      if (loop) {
+        prev.disabled = false;
+        next.disabled = false;
+        return;
+      }
       const max = track.scrollWidth - track.clientWidth;
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft >= max - 1;
@@ -28,6 +65,7 @@
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const move = (direction) => {
+      if (direction < 0) shiftForward();
       track.scrollBy({ left: direction * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
     };
 
@@ -49,6 +87,7 @@
           settle = requestAnimationFrame(frame);
         } else {
           track.classList.remove('is-settling');
+          normalize();
         }
       };
       settle = requestAnimationFrame(frame);
@@ -65,6 +104,8 @@
     track.addEventListener('pointerdown', (event) => {
       if (event.pointerType !== 'mouse' || event.button !== 0) return;
       cancelAnimationFrame(settle);
+      track.classList.remove('is-settling');
+      shiftForward();
       drag = { x: event.clientX, left: track.scrollLeft, moved: false, offset: 0, samples: [] };
     });
     track.addEventListener('pointermove', (event) => {
@@ -108,6 +149,7 @@
         if (reduce.matches) {
           track.scrollLeft = target;
           track.classList.remove('is-settling');
+          normalize();
         } else {
           settleTo(target);
         }
@@ -130,8 +172,22 @@
     prev.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', () => {
+      update();
+      normalize();
+    });
     update();
+    if (loop) {
+      if ('onscrollend' in window) {
+        track.addEventListener('scrollend', normalize);
+      } else {
+        let idle = 0;
+        track.addEventListener('scroll', () => {
+          clearTimeout(idle);
+          idle = setTimeout(normalize, 150);
+        }, { passive: true });
+      }
+    }
 
     // 自動播放
     const DELAY = 3000;
@@ -146,7 +202,7 @@
       if (paused()) return;
       timer = setTimeout(() => {
         if (paused()) return;
-        if (track.scrollLeft >= maxLeft() - 1) {
+        if (!loop && track.scrollLeft >= maxLeft() - 1) {
           track.scrollTo({ left: 0, behavior: 'smooth' });
         } else {
           move(1);
@@ -164,8 +220,9 @@
       hovering = false;
       schedule();
     });
-    slider.addEventListener('focusin', () => {
-      focused = true;
+    // 只有鍵盤焦點才暫停（滑鼠點箭頭也會讓按鈕取得焦點，但不算）
+    slider.addEventListener('focusin', (event) => {
+      focused = event.target.matches(':focus-visible');
       schedule();
     });
     slider.addEventListener('focusout', (event) => {
@@ -174,6 +231,7 @@
       schedule();
     });
     track.addEventListener('touchstart', () => {
+      shiftForward();
       touching = true;
       schedule();
     }, { passive: true });
