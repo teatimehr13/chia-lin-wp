@@ -110,3 +110,24 @@ function chln_image( $image, $args = array() ) {
 	}
 	return $html . '>';
 }
+
+/**
+ * 關於嘉林的照片裁成正方形顯示：WordPress 會在延遲載入圖片的 sizes 前面加上 auto，
+ * 瀏覽器只依顯示寬度挑檔，橫圖裁切後解析度不足，所以這張圖拿掉 auto，改用區塊指定的 sizes.
+ *
+ * @param string $image 圖片 HTML.
+ * @return string
+ */
+function chln_about_image_sizes( $image ) {
+	if ( ! str_contains( $image, 'about-image' ) ) {
+		return $image;
+	}
+	$processor = new WP_HTML_Tag_Processor( $image );
+	if ( $processor->next_tag( array( 'class_name' => 'about-image' ) ) ) {
+		$sizes = (string) $processor->get_attribute( 'sizes' );
+		$processor->set_attribute( 'sizes', preg_replace( '/^\s*auto\s*,\s*/i', '', $sizes ) );
+		return $processor->get_updated_html();
+	}
+	return $image;
+}
+add_filter( 'wp_content_img_tag', 'chln_about_image_sizes' );

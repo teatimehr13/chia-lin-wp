@@ -12,7 +12,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$chln_main = chln_image( $attributes['imageMain'], array( 'class' => 'about-image' ) );
+// 圖片裁成正方形顯示，橫圖需要的寬度比顯示寬度大，所以指定較大的 sizes，避免瀏覽器選到太小的檔案而被放大（另見 inc/images.php 的 chln_about_image_sizes）.
+$chln_main = chln_image(
+	$attributes['imageMain'],
+	array(
+		'class'      => 'about-image',
+		'attributes' => array( 'sizes' => '(max-width: 767px) 100vw, 600px' ),
+	)
+);
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'about' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="about" aria-labelledby="about-title">
 	<div class="about-inner">
