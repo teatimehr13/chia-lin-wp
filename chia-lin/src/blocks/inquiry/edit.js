@@ -45,6 +45,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '收合', 'chia-lin' ) } value={ attributes.collapseLabel } onChange={ set( 'collapseLabel' ) } />
 				</PanelBody>
 				<PanelBody title={ __( '送出後', 'chia-lin' ) }>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '完成標題', 'chia-lin' ) } help={ __( '送出成功時，表單改為完成區塊：標題、成功訊息、按鈕與「再填寫」連結。', 'chia-lin' ) } value={ attributes.doneTitle } onChange={ set( 'doneTitle' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '完成區塊按鈕文字', 'chia-lin' ) } value={ attributes.doneLinkLabel } onChange={ set( 'doneLinkLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '完成區塊按鈕連結', 'chia-lin' ) } value={ attributes.doneLinkUrl } onChange={ set( 'doneLinkUrl' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '再填寫連結文字', 'chia-lin' ) } value={ attributes.againLabel } onChange={ set( 'againLabel' ) } />
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize

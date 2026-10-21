@@ -143,7 +143,7 @@ function chln_handle_inquiry() {
 	$back = remove_query_arg( 'inquiry', $back );
 
 	$redirect = static function ( $status ) use ( $back ) {
-		wp_safe_redirect( add_query_arg( 'inquiry', $status, $back ) . '#inquiry' );
+		wp_safe_redirect( add_query_arg( 'inquiry', $status, $back ) . '#inquiry-form' );
 		exit;
 	};
 

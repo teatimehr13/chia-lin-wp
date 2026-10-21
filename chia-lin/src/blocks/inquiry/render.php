@@ -1,7 +1,8 @@
 <?php
 /**
  * 詢價與聯絡：左欄說明與聯絡資訊（網站設定的聯絡資訊，與 Footer 共用），右欄詢價表單.
- * 表單每列「欄位名稱｜輸入」，第一列為詢價清單（有加入產品時才顯示）；送到 admin-post.php（chln_handle_inquiry），導回本頁並顯示結果.
+ * 表單每列「欄位名稱｜輸入」，第一列為詢價清單（有加入產品時才顯示）；送到 admin-post.php（chln_handle_inquiry），導回本頁 #inquiry-form：
+ * 成功時右欄改為完成區塊（成功訊息、繼續瀏覽產品、再填寫一份），失敗或欄位不完整時訊息顯示在表單上方.
  *
  * @package chia-lin
  *
@@ -16,8 +17,8 @@ $chln_settings = chln_inquiry_settings();
 $chln_status   = isset( $_GET['inquiry'] ) ? sanitize_key( wp_unslash( $_GET['inquiry'] ) ) : '';
 // 詢價清單（Interactivity API store「chln/inquiry」，inc/interactivity.php）.
 chln_use_inquiry_list();
+// 失敗與欄位不完整的訊息（成功時改顯示完成區塊）.
 $chln_messages = array(
-	'sent'    => $chln_settings['success'],
 	'invalid' => $attributes['invalidMessage'],
 	'error'   => $attributes['errorMessage'],
 );
@@ -44,6 +45,8 @@ $chln_infos    = array(
 	array( $attributes['infoAddressLabel'], $chln_contact['address'], '', true ),
 );
 $chln_required = chln_text( $attributes['requiredLabel'] );
+$chln_done_url = chln_url( $attributes['doneLinkUrl'] );
+$chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'inquiry' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="inquiry" aria-labelledby="inquiry-title">
 	<div class="inquiry-inner">
@@ -65,9 +68,27 @@ $chln_required = chln_text( $attributes['requiredLabel'] );
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<form class="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php if ( 'sent' === $chln_status ) : ?>
+			<div class="inquiry-done" id="inquiry-form" role="status">
+				<?php echo chln_icon( 'check-circle', 'inquiry-done-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<h3 class="inquiry-done-title"><?php echo chln_text( $attributes['doneTitle'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h3>
+				<p class="inquiry-done-text"><?php echo esc_html( wp_strip_all_tags( (string) $chln_settings['success'] ) ); ?></p>
+				<div class="inquiry-done-actions">
+					<?php if ( $chln_done_url && chln_has_text( $attributes['doneLinkLabel'] ) ) : ?>
+						<a class="button arrow-link" href="<?php echo esc_url( $chln_done_url ); ?>"><?php echo chln_text( $attributes['doneLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<?php endif; ?>
+					<?php if ( $chln_again && chln_has_text( $attributes['againLabel'] ) ) : ?>
+						<a class="inquiry-done-again" href="<?php echo esc_url( $chln_again ); ?>"><?php echo chln_text( $attributes['againLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<?php endif; ?>
+				</div>
+			</div>
+		<?php else : ?>
+		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="chln_inquiry">
 			<?php wp_nonce_field( 'chln_inquiry', 'chln_inquiry_nonce', false ); ?>
+			<?php if ( isset( $chln_messages[ $chln_status ] ) ) : ?>
+				<p class="inquiry-message" role="alert"><?php echo esc_html( wp_strip_all_tags( (string) $chln_messages[ $chln_status ] ) ); ?></p>
+			<?php endif; ?>
 			<?php // 詢價清單：每列送出 items[產品 ID]=數量；清單是空的時候隱藏；超過 3 項時其餘先收合（收合的列仍會送出）. ?>
 			<div
 				class="inquiry-field inquiry-items"
@@ -115,9 +136,7 @@ $chln_required = chln_text( $attributes['requiredLabel'] );
 				<input type="text" id="inquiry-website" name="website" tabindex="-1" autocomplete="off">
 			</div>
 			<button class="inquiry-submit" type="submit"><?php echo chln_text( $attributes['submitLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-			<?php if ( isset( $chln_messages[ $chln_status ] ) ) : ?>
-				<p class="inquiry-message <?php echo 'sent' === $chln_status ? 'is-success' : 'is-error'; ?>" role="status"><?php echo esc_html( wp_strip_all_tags( (string) $chln_messages[ $chln_status ] ) ); ?></p>
-			<?php endif; ?>
 		</form>
+		<?php endif; ?>
 	</div>
 </section>

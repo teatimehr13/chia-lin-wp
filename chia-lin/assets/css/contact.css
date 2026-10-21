@@ -314,17 +314,54 @@ a.inquiry-item-name:hover {
   background: var(--wp--preset--color--primary-dark);
 }
 
+/* 送出後導回 #inquiry-form：捲動位置留出 Header 與管理列 */
+#inquiry-form {
+  scroll-margin-top: calc(5rem + var(--wp-admin--admin-bar--height, 0px) + 2.5rem);
+}
+
+/* 失敗或欄位不完整：表單最上方 */
 .inquiry-message {
-  margin: 1rem 0 0 12.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.875rem 1rem;
+  border-left: 2px solid var(--wp--preset--color--error);
+  background: color-mix(in srgb, var(--wp--preset--color--error) 6%, var(--wp--preset--color--white));
+  color: var(--wp--preset--color--error);
   font-size: var(--chln-fs-s);
 }
 
-.inquiry-message.is-success {
+/* 送出成功：右欄改為完成區塊 */
+.inquiry-done {
+  padding: 3rem;
+  background: var(--wp--preset--color--surface);
+}
+
+.inquiry-done-icon {
+  width: 2.5rem;
+  height: 2.5rem;
   color: var(--wp--preset--color--primary);
 }
 
-.inquiry-message.is-error {
-  color: var(--wp--preset--color--error);
+.inquiry-done-title {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.inquiry-done-text {
+  margin: 0;
+  line-height: 2;
+}
+
+.inquiry-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
+
+.inquiry-done-again {
+  color: var(--wp--preset--color--primary);
+  font-size: var(--chln-fs-s);
 }
 
 @media (max-width: 991px) {
@@ -357,8 +394,8 @@ a.inquiry-item-name:hover {
     margin-left: 0;
   }
 
-  .inquiry-message {
-    margin-left: 0;
+  .inquiry-done {
+    padding: 2rem 1.5rem;
   }
 }
 

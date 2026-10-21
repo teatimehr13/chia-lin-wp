@@ -63,6 +63,26 @@
       "role": "content",
       "default": "必填"
     },
+    "doneTitle": {
+      "type": "string",
+      "role": "content",
+      "default": "詢價已送出"
+    },
+    "doneLinkLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "繼續瀏覽產品"
+    },
+    "doneLinkUrl": {
+      "type": "string",
+      "role": "content",
+      "default": "/products/"
+    },
+    "againLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "再填寫一份"
+    },
     "itemsLabel": {
       "type": "string",
       "role": "content",
