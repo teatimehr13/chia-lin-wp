@@ -91,6 +91,17 @@
   .contact-info-list {
     grid-template-columns: 1fr;
   }
+
+  /* 手機：卡片內文字靠左（與頁尾一致），標籤與內容左邊切齊 */
+  .contact-card {
+    padding: 0.75rem 1.25rem;
+    text-align: left;
+  }
+
+  .contact-card-label,
+  .contact-card-value {
+    padding-inline: 0;
+  }
 }
 
 /* 聯絡我們：詢價表單與地圖（991px 以下地圖在上） */
