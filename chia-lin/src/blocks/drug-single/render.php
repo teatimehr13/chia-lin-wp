@@ -22,7 +22,6 @@ $chln_labels  = array(
 $chln_thumb   = (int) get_post_thumbnail_id( $chln_id );
 $chln_gallery = chln_drug_gallery_ids( $chln_id );
 $chln_related = chln_drug_related_ids( $chln_id );
-$chln_more    = wp_strip_all_tags( (string) $attributes['moreLabel'] );
 $chln_ing     = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 $chln_title   = get_the_title( $chln_id );
 // 多行欄位保留換行；詳細介紹的行高較寬.
@@ -99,7 +98,7 @@ $chln_zoom = static function ( $id, $css_class, $size, $first ) use ( $chln_titl
 				<h2 class="drug-related-title" id="drug-related-title"><?php echo chln_text( $attributes['relatedHeading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 				<ul class="drug-related-grid">
 					<?php foreach ( $chln_related as $chln_related_id ) : ?>
-						<li><?php echo chln_drug_card( $chln_related_id, $chln_more, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+						<li><?php echo chln_drug_card( $chln_related_id, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>

@@ -108,13 +108,14 @@
 
 .drug-main-head {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 1rem;
 }
 
+/* 與首頁區塊標題組相同（英文眉標＋標題），標題下方間距交給 .drug-main 的 gap */
 .drug-main-title {
-  align-self: center;
-  font-size: var(--chln-fs-xl);
+  margin-bottom: 0;
 }
 
 .drug-sort-select {

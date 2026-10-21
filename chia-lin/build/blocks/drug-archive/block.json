@@ -33,6 +33,11 @@
       "role": "content",
       "default": "尋找產品"
     },
+    "eyebrow": {
+      "type": "string",
+      "role": "content",
+      "default": "products"
+    },
     "heading": {
       "type": "string",
       "role": "content",
@@ -77,11 +82,6 @@
       "type": "string",
       "role": "content",
       "default": "搜尋結果"
-    },
-    "moreLabel": {
-      "type": "string",
-      "role": "content",
-      "default": "查看詳情"
     },
     "ingredientLabel": {
       "type": "string",

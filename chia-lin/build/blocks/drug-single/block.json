@@ -63,11 +63,6 @@
       "role": "content",
       "default": "首頁"
     },
-    "moreLabel": {
-      "type": "string",
-      "role": "content",
-      "default": "查看詳情"
-    },
     "ingredientLabel": {
       "type": "string",
       "role": "content",

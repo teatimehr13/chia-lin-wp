@@ -70,7 +70,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					<ul className="product-slider-track" data-slider-track>
 						{ items.map( ( drug ) => (
 							<li className="product-slider-slide" key={ drug.id }>
-								<DrugCard drug={ drug } moreLabel="" ingredientLabel="" />
+								<DrugCard drug={ drug } />
 							</li>
 						) ) }
 					</ul>

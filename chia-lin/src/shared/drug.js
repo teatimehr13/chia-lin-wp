@@ -37,25 +37,23 @@ export function useDrugCategories() {
 }
 
 /** 與 chln_drug_card() 相同（兩個文字都空時為精簡卡）。 */
-export function DrugCard( { drug, moreLabel, ingredientLabel } ) {
+export function DrugCard( { drug, ingredientLabel = null } ) {
 	return (
 		<article className="drug-card">
 			<a className="drug-card-media" href="/" tabIndex="-1" aria-hidden="true">
 				{ drug.image && <img src={ drug.image.src } width={ drug.image.width } height={ drug.image.height } alt="" /> }
 			</a>
 			<div className="drug-card-body">
-				{ ! moreLabel && ! ingredientLabel ? (
+				{ null === ingredientLabel ? (
 					<h3 className="drug-card-title">
 						<a className="drug-card-link" href="/">{ drug.title }</a>
 					</h3>
 				) : (
 					<>
-						<h3 className="drug-card-title">{ drug.title }</h3>
+						<h3 className="drug-card-title">
+							<a className="drug-card-title-link" href="/">{ drug.title }</a>
+						</h3>
 						<p className="drug-card-ingredient">{ ingredientLabel + ( drug.fields?.ingredient || '' ) }</p>
-						<a className="drug-card-more arrow-link" href="/">
-							{ moreLabel }
-							<span className="screen-reader-text">{ drug.title }</span>
-						</a>
 					</>
 				) }
 			</div>

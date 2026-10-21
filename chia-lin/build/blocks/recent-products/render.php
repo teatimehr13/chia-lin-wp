@@ -39,7 +39,7 @@ $chln_url = chln_url( $attributes['ctaUrl'] );
 		</div>
 		<ul class="product-slider-track" data-slider-track>
 			<?php foreach ( $chln_ids as $chln_id ) : ?>
-				<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id, '', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+				<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>

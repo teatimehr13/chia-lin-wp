@@ -23,7 +23,7 @@ const FIELDS = [
  * 與 render.php 相同的結構。編輯器以最新上架的藥品預覽；沒填的欄位與前台一樣不顯示。
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { relatedHeading, homeLabel, moreLabel, ingredientLabel } = attributes;
+	const { relatedHeading, homeLabel, ingredientLabel } = attributes;
 	const { items } = useDrugs( 1, true );
 	const drug = items[ 0 ];
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
@@ -47,7 +47,6 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ __( '以最新上架的藥品預覽。欄位名稱可直接在畫面上修改；藥品資料請到各藥品的編輯畫面修改。', 'chia-lin' ) }
 					</Notice>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '麵包屑：首頁', 'chia-lin' ) } value={ homeLabel } onChange={ set( 'homeLabel' ) } />
-					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '卡片連結文字', 'chia-lin' ) } value={ moreLabel } onChange={ set( 'moreLabel' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '主成分前綴', 'chia-lin' ) } value={ ingredientLabel } onChange={ set( 'ingredientLabel' ) } />
 				</PanelBody>
 			</InspectorControls>
@@ -112,7 +111,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<ul className="drug-related-grid">
 								{ drug.related.map( ( item ) => (
 									<li key={ item.id }>
-										<DrugCard drug={ item } moreLabel={ moreLabel } ingredientLabel={ ingredientLabel } />
+										<DrugCard drug={ item } ingredientLabel={ ingredientLabel } />
 									</li>
 								) ) }
 							</ul>

@@ -183,14 +183,14 @@ function chln_drug_category_tree() {
 /**
  * 藥品卡片（首頁最新品項、列表、相關產品共用）.
  *
- * @param int    $post_id     藥品 ID.
- * @param string $more_label  「查看詳情」文字.
- * @param string $ingredient_label 主成分前綴文字.
+ * 整張卡由名稱連結延伸覆蓋（點卡片任何位置都進產品頁）。
+ * 不傳主成分前綴（null）時為精簡卡（首頁最新品項）：不顯示主成分.
  *
- * 兩個文字都留空時為精簡卡（首頁最新品項）：不顯示主成分與「查看詳情」，改由名稱連到產品頁.
+ * @param int         $post_id          藥品 ID.
+ * @param string|null $ingredient_label 主成分前綴文字；null 為精簡卡.
  * @return string
  */
-function chln_drug_card( $post_id, $more_label, $ingredient_label ) {
+function chln_drug_card( $post_id, $ingredient_label = null ) {
 	$link       = get_permalink( $post_id );
 	$title      = get_the_title( $post_id );
 	$ingredient = trim( (string) get_post_meta( $post_id, 'ingredient', true ) );
@@ -207,12 +207,11 @@ function chln_drug_card( $post_id, $more_label, $ingredient_label ) {
 	$html  = '<article class="drug-card">';
 	$html .= '<a class="drug-card-media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $image . '</a>';
 	$html .= '<div class="drug-card-body">';
-	if ( '' === $more_label && '' === $ingredient_label ) {
+	if ( null === $ingredient_label ) {
 		$html .= '<h3 class="drug-card-title"><a class="drug-card-link" href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';
 	} else {
-		$html .= '<h3 class="drug-card-title">' . esc_html( $title ) . '</h3>';
+		$html .= '<h3 class="drug-card-title"><a class="drug-card-title-link" href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';
 		$html .= '<p class="drug-card-ingredient">' . esc_html( $ingredient_label . $ingredient ) . '</p>';
-		$html .= '<a class="drug-card-more arrow-link" href="' . esc_url( $link ) . '">' . esc_html( $more_label ) . '<span class="screen-reader-text">' . esc_html( $title ) . '</span></a>';
 	}
 	$html .= '</div></article>';
 	return $html;

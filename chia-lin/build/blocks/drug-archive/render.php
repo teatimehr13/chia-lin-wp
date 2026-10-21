@@ -22,7 +22,6 @@ $chln_heading = is_search()
 	: wp_strip_all_tags( (string) $attributes['heading'] );
 $chln_sort    = chln_drug_current_sort();
 $chln_action  = strtok( get_pagenum_link( 1, false ), '?' );
-$chln_more    = wp_strip_all_tags( (string) $attributes['moreLabel'] );
 $chln_ing     = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 $chln_pages   = paginate_links(
 	array(
@@ -69,7 +68,12 @@ $chln_sorts = array(
 		<div class="drug-main">
 			<?php echo chln_breadcrumbs( chln_breadcrumb_items( wp_strip_all_tags( (string) $attributes['homeLabel'] ), wp_strip_all_tags( (string) $attributes['allLabel'] ), wp_strip_all_tags( (string) $attributes['searchLabel'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<div class="drug-main-head">
-				<h1 class="drug-main-title"><?php echo esc_html( $chln_heading ); ?></h1>
+				<div class="drug-main-intro">
+					<?php if ( chln_has_text( $attributes['eyebrow'] ) ) : ?>
+						<p class="section-eyebrow has-en-font-family"><?php echo chln_text( $attributes['eyebrow'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+					<?php endif; ?>
+					<h1 class="section-title drug-main-title"><?php echo esc_html( $chln_heading ); ?></h1>
+				</div>
 				<form class="drug-sort" method="get" action="<?php echo esc_url( $chln_action ); ?>" data-drug-sort>
 					<?php if ( is_search() ) : ?>
 						<input type="hidden" name="s" value="<?php echo esc_attr( get_search_query() ); ?>">
@@ -98,7 +102,7 @@ $chln_sorts = array(
 					while ( have_posts() ) :
 						the_post();
 						?>
-						<li><?php echo chln_drug_card( get_the_ID(), $chln_more, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+						<li><?php echo chln_drug_card( get_the_ID(), $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 						<?php
 					endwhile;
 					?>

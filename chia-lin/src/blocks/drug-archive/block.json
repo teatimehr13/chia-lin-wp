@@ -20,6 +20,7 @@
 		"align": { "type": "string", "default": "full" },
 		"sidebarTitle": { "type": "string", "role": "content", "default": "產品分類" },
 		"searchPlaceholder": { "type": "string", "role": "content", "default": "尋找產品" },
+		"eyebrow": { "type": "string", "role": "content", "default": "products" },
 		"heading": { "type": "string", "role": "content", "default": "產品介紹" },
 		"searchHeading": { "type": "string", "role": "content", "default": "搜尋：%s" },
 		"sortPlaceholder": { "type": "string", "role": "content", "default": "選擇排序方式" },
@@ -29,7 +30,6 @@
 		"homeLabel": { "type": "string", "role": "content", "default": "首頁" },
 		"allLabel": { "type": "string", "role": "content", "default": "全部產品" },
 		"searchLabel": { "type": "string", "role": "content", "default": "搜尋結果" },
-		"moreLabel": { "type": "string", "role": "content", "default": "查看詳情" },
 		"ingredientLabel": { "type": "string", "role": "content", "default": "【主成分】" },
 		"prevLabel": { "type": "string", "role": "content", "default": "上一頁" },
 		"nextLabel": { "type": "string", "role": "content", "default": "下一頁" }
