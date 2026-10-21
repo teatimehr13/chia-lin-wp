@@ -186,6 +186,12 @@ button {
   margin-bottom: .5rem;
 }
 
+@media (max-width: 767px) {
+  .section-eyebrow {
+    margin-bottom: 0;
+  }
+}
+
 .section-title {
   margin-bottom: 1.5rem;
   font-size: var(--chln-fs-h3);
