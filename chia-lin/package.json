@@ -4,11 +4,12 @@
   "private": true,
   "description": "主題區塊原始碼（src → build）。",
   "scripts": {
-    "build": "wp-scripts build --webpack-src-dir=src --output-path=build --webpack-copy-php",
-    "start": "wp-scripts start --webpack-src-dir=src --output-path=build --webpack-copy-php",
+    "build": "wp-scripts build --webpack-src-dir=src --output-path=build --webpack-copy-php --experimental-modules",
+    "start": "wp-scripts start --webpack-src-dir=src --output-path=build --webpack-copy-php --experimental-modules",
     "vendor": "node -e \"require('fs').copyFileSync('node_modules/swiper/swiper-bundle.min.js','assets/lib/swiper/swiper-bundle.min.js')\""
   },
   "devDependencies": {
+    "@wordpress/interactivity": "^8.0.0",
     "@wordpress/scripts": "36.0.0"
   },
   "dependencies": {

@@ -354,7 +354,7 @@ a.page-numbers:hover {
   line-height: 1.75;
 }
 
-/* 加入詢價（assets/js/inquiry.js）：按鈕＋加入後的提示與前往詢價連結 */
+/* 加入詢價（Interactivity API store「chln/inquiry」）：按鈕＋已加入時的提示與前往詢價連結 */
 .drug-inquiry {
   display: flex;
   flex-wrap: wrap;

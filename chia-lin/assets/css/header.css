@@ -133,23 +133,27 @@
   width: 11.5rem;
 }
 
-/* 詢價清單：圖示＋件數（assets/js/inquiry.js；清單是空的時候 hidden） */
+/* 詢價清單（Interactivity API store「chln/inquiry」）：圖示＋件數，清單是空的時候 hidden */
 .header-inquiry {
-  display: flex;
   position: relative;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
   margin-left: 0.75rem;
-  color: var(--wp--preset--color--heading);
 }
 
 .header-inquiry[hidden] {
   display: none;
 }
 
-.header-inquiry:hover {
+.header-inquiry-link {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--wp--preset--color--heading);
+}
+
+.header-inquiry-link:hover {
   color: var(--wp--preset--color--primary);
 }
 
@@ -174,6 +178,174 @@
   text-align: center;
 }
 
+/* 滑過時的清單預覽：貼在圖示下方、靠右對齊；只在可滑過的裝置（觸控裝置點圖示直接到詢價表單） */
+.inquiry-popover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 10;
+  width: 20rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--wp--preset--color--white);
+  box-shadow: 0 0.625rem 1.875rem color-mix(in srgb, var(--wp--preset--color--black) 12%, transparent);
+}
+
+/* 圖示與清單之間的空隙也算在滑過範圍內，移過去時不會關閉 */
+.inquiry-popover::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0 100%;
+}
+
+.inquiry-popover[hidden] {
+  display: none;
+}
+
+@media (hover: none) {
+  .inquiry-popover {
+    display: none;
+  }
+}
+
+.inquiry-popover-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inquiry-popover-item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--wp--preset--color--border);
+  font-size: var(--chln-fs-s);
+}
+
+.inquiry-popover-media {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--wp--preset--color--surface);
+}
+
+.inquiry-popover-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inquiry-popover-name {
+  overflow: hidden;
+  color: var(--wp--preset--color--heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inquiry-popover-qty {
+  color: var(--chln-muted);
+}
+
+.inquiry-popover-more {
+  margin: 0.75rem 0 0;
+  color: var(--chln-muted);
+  font-size: var(--chln-fs-s);
+}
+
+.inquiry-popover-go {
+  justify-content: center;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* 加入詢價後的通知：右下角，4 秒後淡出（滑鼠移上去時暫停）；767px 以下改為底部滿寬 */
+.inquiry-toast {
+  display: grid;
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  width: 22rem;
+  padding: 1rem;
+  border-left: 2px solid var(--wp--preset--color--primary);
+  background: var(--wp--preset--color--white);
+  box-shadow: 0 0.625rem 1.875rem color-mix(in srgb, var(--wp--preset--color--black) 14%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.inquiry-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.inquiry-toast-media {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--wp--preset--color--surface);
+}
+
+.inquiry-toast-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inquiry-toast-label {
+  margin: 0;
+  color: var(--wp--preset--color--primary);
+  font-size: var(--chln-fs-xs);
+  font-weight: 500;
+}
+
+.inquiry-toast-title {
+  display: -webkit-box;
+  margin: 0.25rem 0 0.5rem;
+  overflow: hidden;
+  color: var(--wp--preset--color--heading);
+  font-size: var(--chln-fs-s);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.inquiry-toast-go {
+  color: var(--wp--preset--color--primary);
+  font-size: var(--chln-fs-s);
+}
+
+.inquiry-toast-close {
+  display: flex;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--chln-muted);
+  cursor: pointer;
+}
+
+.inquiry-toast-close svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.inquiry-toast-close:hover {
+  color: var(--wp--preset--color--heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inquiry-toast {
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 991px) {
   .site-header-inner {
     grid-template-columns: 1fr auto auto;
@@ -181,6 +353,13 @@
 
   .header-inquiry {
     margin: 0 0.5rem 0 0;
+  }
+
+  .inquiry-toast {
+    right: var(--chln-gutter);
+    left: var(--chln-gutter);
+    bottom: var(--chln-gutter);
+    width: auto;
   }
 
   .search-form-header {

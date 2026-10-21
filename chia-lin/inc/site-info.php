@@ -165,7 +165,7 @@ function chln_handle_inquiry() {
 		'drug'    => '',
 		'source'  => esc_url_raw( $back ),
 	);
-	// 詢價清單（assets/js/inquiry.js 送出 items[產品 ID]=數量）：只接受已發布的藥品，名稱一律由伺服器取得，
+	// 詢價清單（src/modules/inquiry.js，表單每列送出 items[產品 ID]=數量）：只接受已發布的藥品，名稱一律由伺服器取得，
 	// 數量 1–9999，最多 50 項.
 	$items = isset( $_POST['items'] ) && is_array( $_POST['items'] ) ? wp_unslash( $_POST['items'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 下方逐項以 absint 處理.
 	foreach ( $items as $drug_id => $qty ) {

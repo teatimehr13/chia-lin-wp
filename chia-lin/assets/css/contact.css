@@ -124,7 +124,7 @@
   flex-direction: column;
 }
 
-/* 詢價清單（assets/js/inquiry.js）：產品圖｜名稱｜數量｜移除，每列一條細線 */
+/* 詢價清單（Interactivity API store「chln/inquiry」）：產品圖｜名稱｜數量｜移除，每列一條細線 */
 .inquiry-items {
   margin-bottom: 1.75rem;
 }
@@ -160,11 +160,17 @@
   border-top: 1px solid var(--wp--preset--color--border);
 }
 
-.inquiry-item-image {
+.inquiry-item-media {
+  display: block;
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 0.125rem;
   background: var(--wp--preset--color--surface);
+}
+
+.inquiry-item-media img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -213,7 +219,7 @@ a.inquiry-item-name:hover {
     gap: 0.5rem 0.75rem;
   }
 
-  .inquiry-item-image {
+  .inquiry-item-media {
     grid-row: span 2;
     width: 3rem;
     height: 3rem;

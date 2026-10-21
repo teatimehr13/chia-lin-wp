@@ -14,9 +14,13 @@ defined( 'ABSPATH' ) || exit;
 $chln_open        = __( '開啟主選單', 'chia-lin' );
 $chln_close       = __( '關閉主選單', 'chia-lin' );
 $chln_placeholder = wp_strip_all_tags( (string) $attributes['searchPlaceholder'] );
-// 詢價清單（assets/js/inquiry.js 顯示件數；清單是空的時候不顯示）.
-$chln_inquiry     = chln_url( $attributes['inquiryUrl'] );
-$chln_inquiry_lbl = wp_strip_all_tags( (string) $attributes['inquiryLabel'] );
+// 詢價清單（Interactivity API store「chln/inquiry」，inc/interactivity.php）：圖示＋件數（清單是空的時候隱藏）、
+// 滑過時的清單預覽（只在可滑過的裝置）、加入後右下角的通知.
+$chln_inquiry = chln_url( $attributes['inquiryUrl'] );
+if ( $chln_inquiry ) {
+	$chln_inquiry .= '#inquiry';
+	chln_use_inquiry_list();
+}
 $chln_wrapper     = get_block_wrapper_attributes(
 	array(
 		'class'            => 'site-header',
@@ -58,9 +62,60 @@ $chln_menu        = wp_nav_menu(
 		</nav>
 		<?php echo chln_search_form( 'search-form search-form-header', $chln_placeholder ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php if ( $chln_inquiry ) : ?>
-			<a class="header-inquiry" href="<?php echo esc_url( $chln_inquiry . '#inquiry' ); ?>" data-inquiry-link data-label="<?php echo esc_attr( $chln_inquiry_lbl ); ?>" aria-label="<?php echo esc_attr( $chln_inquiry_lbl ); ?>" hidden><?php echo chln_icon( 'inquiry', 'header-inquiry-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="header-inquiry-count" data-inquiry-count>0</span></a>
+			<div
+				class="header-inquiry"
+				data-wp-interactive="chln/inquiry"
+				<?php
+				echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					array(
+						'label'     => wp_strip_all_tags( (string) $attributes['inquiryLabel'] ),
+						'moreLabel' => wp_strip_all_tags( (string) $attributes['inquiryMoreLabel'] ),
+					)
+				);
+				?>
+				data-wp-init="callbacks.init"
+				data-wp-bind--hidden="!state.hasItems"
+				data-wp-on--mouseenter="actions.openPopover"
+				data-wp-on--mouseleave="actions.closePopover"
+				data-wp-on--focusin="actions.openPopover"
+				data-wp-on--focusout="actions.closePopover"
+				data-wp-on-document--keydown="actions.closeOnEscape"
+			>
+				<a class="header-inquiry-link" href="<?php echo esc_url( $chln_inquiry ); ?>" data-wp-bind--aria-label="state.linkLabel"><?php echo chln_icon( 'inquiry', 'header-inquiry-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="header-inquiry-count" data-wp-text="state.count">0</span></a>
+				<div class="inquiry-popover" data-wp-bind--hidden="!state.popoverOpen">
+					<ul class="inquiry-popover-list">
+						<template data-wp-each--item="state.previewItems" data-wp-each-key="context.item.id">
+							<li class="inquiry-popover-item">
+								<span class="inquiry-popover-media"><img alt="" data-wp-bind--src="context.item.image" data-wp-bind--hidden="!context.item.image"></span>
+								<span class="inquiry-popover-name" data-wp-text="context.item.title"></span>
+								<span class="inquiry-popover-qty">× <span data-wp-text="context.item.qty"></span></span>
+							</li>
+						</template>
+					</ul>
+					<p class="inquiry-popover-more" data-wp-bind--hidden="!state.moreText" data-wp-text="state.moreText"></p>
+					<a class="button inquiry-popover-go" href="<?php echo esc_url( $chln_inquiry ); ?>"><?php echo chln_text( $attributes['inquiryGoLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				</div>
+			</div>
 		<?php endif; ?>
 		<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="<?php echo esc_attr( $chln_open ); ?>" data-label-open="<?php echo esc_attr( $chln_open ); ?>" data-label-close="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<button class="nav-scrim" type="button" data-nav-scrim tabindex="-1" aria-label="<?php echo esc_attr( $chln_close ); ?>"></button>
 	</div>
+	<?php if ( $chln_inquiry ) : ?>
+		<div
+			class="inquiry-toast"
+			role="status"
+			data-wp-interactive="chln/inquiry"
+			data-wp-class--is-visible="state.toast.visible"
+			data-wp-on--mouseenter="actions.pauseToast"
+			data-wp-on--mouseleave="actions.resumeToast"
+		>
+			<span class="inquiry-toast-media"><img alt="" data-wp-bind--src="state.toast.image" data-wp-bind--hidden="!state.toast.image"></span>
+			<div class="inquiry-toast-body">
+				<p class="inquiry-toast-label"><?php echo chln_text( $attributes['inquiryAddedLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+				<p class="inquiry-toast-title" data-wp-text="state.toast.title"></p>
+				<a class="arrow-link inquiry-toast-go" href="<?php echo esc_url( $chln_inquiry ); ?>"><?php echo chln_text( $attributes['inquiryGoLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+			</div>
+			<button class="inquiry-toast-close" type="button" aria-label="<?php esc_attr_e( '關閉', 'chia-lin' ); ?>" data-wp-on--click="actions.dismissToast"><?php echo chln_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+		</div>
+	<?php endif; ?>
 </header>

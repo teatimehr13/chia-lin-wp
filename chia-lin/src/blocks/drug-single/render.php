@@ -24,8 +24,11 @@ $chln_gallery = chln_drug_gallery_ids( $chln_id );
 $chln_related = chln_drug_related_ids( $chln_id );
 $chln_ing     = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 $chln_title   = get_the_title( $chln_id );
-// 加入詢價清單（assets/js/inquiry.js）；加入後顯示「已加入」與前往詢價表單的連結.
+// 加入詢價清單（Interactivity API store「chln/inquiry」，inc/interactivity.php）；已加入時顯示提示與前往詢價表單的連結.
 $chln_inquiry = chln_url( $attributes['inquiryUrl'] );
+if ( $chln_inquiry && chln_has_text( $attributes['inquiryLabel'] ) ) {
+	chln_use_inquiry_list();
+}
 // 多行欄位保留換行；詳細介紹的行高較寬.
 $chln_classes = array(
 	'notes'  => 'drug-field is-multiline',
@@ -91,9 +94,25 @@ $chln_zoom = static function ( $id, $css_class, $size, $first ) use ( $chln_titl
 						<?php endforeach; ?>
 					</dl>
 					<?php if ( $chln_inquiry && chln_has_text( $attributes['inquiryLabel'] ) ) : ?>
-						<div class="drug-inquiry">
-							<button class="button drug-inquiry-add" type="button" data-inquiry-add data-id="<?php echo esc_attr( (string) $chln_id ); ?>" data-title="<?php echo esc_attr( $chln_title ); ?>" data-url="<?php echo esc_url( get_permalink( $chln_id ) ); ?>" data-image="<?php echo esc_url( (string) get_the_post_thumbnail_url( $chln_id, 'thumbnail' ) ); ?>"><?php echo chln_text( $attributes['inquiryLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-							<p class="drug-inquiry-status" data-inquiry-status role="status" hidden><?php echo chln_text( $attributes['inquiryAddedLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><a class="arrow-link" href="<?php echo esc_url( $chln_inquiry . '#inquiry' ); ?>"><?php echo chln_text( $attributes['inquiryGoLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></p>
+						<div
+							class="drug-inquiry"
+							data-wp-interactive="chln/inquiry"
+							<?php
+							echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+								array(
+									'item' => array(
+										'id'    => $chln_id,
+										'title' => $chln_title,
+										'url'   => get_permalink( $chln_id ),
+										'image' => (string) get_the_post_thumbnail_url( $chln_id, 'thumbnail' ),
+									),
+								)
+							);
+							?>
+							data-wp-init="callbacks.init"
+						>
+							<button class="button drug-inquiry-add" type="button" data-wp-on--click="actions.add"><?php echo chln_text( $attributes['inquiryLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+							<p class="drug-inquiry-status" data-wp-bind--hidden="!state.isInList"><?php echo chln_text( $attributes['inquiryAddedLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><a class="arrow-link" href="<?php echo esc_url( $chln_inquiry . '#inquiry' ); ?>"><?php echo chln_text( $attributes['inquiryGoLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></p>
 						</div>
 					<?php endif; ?>
 				</div>

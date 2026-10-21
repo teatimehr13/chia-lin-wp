@@ -9,6 +9,7 @@
 	"textdomain": "chia-lin",
 	"supports": {
 		"html": false,
+		"interactivity": true,
 		"align": [ "full" ],
 		"multiple": false,
 		"reusable": false,

@@ -16,5 +16,6 @@ require_once get_theme_file_path( 'inc/navigation.php' );
 require_once get_theme_file_path( 'inc/template-tags.php' );
 require_once get_theme_file_path( 'inc/icons.php' );
 require_once get_theme_file_path( 'inc/blocks.php' );
+require_once get_theme_file_path( 'inc/interactivity.php' );
 require_once get_theme_file_path( 'inc/site-info.php' );
 require_once get_theme_file_path( 'inc/drug.php' );

@@ -65,7 +65,7 @@ function PrimaryMenu( { items, isOpen } ) {
 }
 
 export default function Edit( { attributes, setAttributes, isSelected } ) {
-	const { searchPlaceholder, inquiryLabel, inquiryUrl } = attributes;
+	const { searchPlaceholder, inquiryLabel, inquiryUrl, inquiryGoLabel, inquiryMoreLabel, inquiryAddedLabel } = attributes;
 	const items = useMenuTree( 'primary' );
 	const blockProps = useBlockProps( {
 		className: 'site-header',
@@ -91,10 +91,13 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				</PanelBody>
 				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
 					<Notice status="info" isDismissible={ false }>
-						{ __( '前台在詢價清單有產品時才顯示圖示與件數（編輯器固定顯示以便預覽）。', 'chia-lin' ) }
+						{ __( '前台在詢價清單有產品時才顯示圖示與件數（編輯器固定顯示以便預覽）；滑過圖示時列出清單，加入產品時右下角顯示通知。', 'chia-lin' ) }
 					</Notice>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '名稱（給讀屏軟體）', 'chia-lin' ) } value={ inquiryLabel } onChange={ ( value ) => setAttributes( { inquiryLabel: value } ) } />
 					<URLInput __nextHasNoMarginBottom label={ __( '詢價表單頁面', 'chia-lin' ) } value={ inquiryUrl } onChange={ ( value ) => setAttributes( { inquiryUrl: value } ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '前往詢價連結文字', 'chia-lin' ) } value={ inquiryGoLabel } onChange={ ( value ) => setAttributes( { inquiryGoLabel: value } ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '清單預覽：其餘件數', 'chia-lin' ) } help={ __( '%d 會換成件數。', 'chia-lin' ) } value={ inquiryMoreLabel } onChange={ ( value ) => setAttributes( { inquiryMoreLabel: value } ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '加入後的通知', 'chia-lin' ) } value={ inquiryAddedLabel } onChange={ ( value ) => setAttributes( { inquiryAddedLabel: value } ) } />
 				</PanelBody>
 			</InspectorControls>
 			<header { ...blockProps } onClickCapture={ preventNavigation }>
@@ -110,10 +113,12 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						</div>
 					</nav>
 					<SearchForm className="search-form search-form-header" placeholder={ searchPlaceholder } />
-					<a className="header-inquiry" href="/" aria-label={ inquiryLabel }>
-						<Icon name="inquiry" className="header-inquiry-icon" />
-						<span className="header-inquiry-count">0</span>
-					</a>
+					<div className="header-inquiry">
+						<a className="header-inquiry-link" href="/" aria-label={ inquiryLabel }>
+							<Icon name="inquiry" className="header-inquiry-icon" />
+							<span className="header-inquiry-count">0</span>
+						</a>
+					</div>
 					<button className="nav-toggle" type="button" data-nav-toggle aria-expanded={ isSelected } aria-label={ __( '開啟主選單', 'chia-lin' ) }>
 						<Icon name="menu" />
 					</button>

@@ -14,6 +14,8 @@ $chln_contact  = chln_contact();
 $chln_settings = chln_inquiry_settings();
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只讀取送出結果顯示訊息.
 $chln_status   = isset( $_GET['inquiry'] ) ? sanitize_key( wp_unslash( $_GET['inquiry'] ) ) : '';
+// 詢價清單（Interactivity API store「chln/inquiry」，inc/interactivity.php）.
+chln_use_inquiry_list();
 $chln_messages = array(
 	'sent'    => $chln_settings['success'],
 	'invalid' => $attributes['invalidMessage'],
@@ -39,10 +41,25 @@ $chln_auto     = array(
 		<form class="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="chln_inquiry">
 			<?php wp_nonce_field( 'chln_inquiry', 'chln_inquiry_nonce', false ); ?>
-			<?php // 詢價清單（assets/js/inquiry.js 依瀏覽器裡的清單產生列，每列送出 items[產品 ID]=數量；清單是空的時候 hidden）. ?>
-			<div class="inquiry-items" data-inquiry-items data-qty-label="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['qtyLabel'] ) ); ?>" data-remove-label="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['removeLabel'] ) ); ?>" hidden>
+			<?php // 詢價清單：每列送出 items[產品 ID]=數量；清單是空的時候隱藏. ?>
+			<div
+				class="inquiry-items"
+				data-wp-interactive="chln/inquiry"
+				<?php echo wp_interactivity_data_wp_context( array( 'removeLabel' => wp_strip_all_tags( (string) $attributes['removeLabel'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				data-wp-init="callbacks.init"
+				data-wp-bind--hidden="!state.hasItems"
+			>
 				<p class="inquiry-items-title"><?php echo chln_text( $attributes['itemsLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
-				<ul class="inquiry-items-list" data-inquiry-rows></ul>
+				<ul class="inquiry-items-list">
+					<template data-wp-each--item="state.items" data-wp-each-key="context.item.id">
+						<li class="inquiry-item">
+							<span class="inquiry-item-media"><img alt="" loading="lazy" data-wp-bind--src="context.item.image" data-wp-bind--hidden="!context.item.image"></span>
+							<a class="inquiry-item-name" data-wp-bind--href="context.item.url" data-wp-text="context.item.title"></a>
+							<label class="inquiry-item-qty"><span><?php echo chln_text( $attributes['qtyLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><input type="number" min="1" max="9999" inputmode="numeric" data-wp-bind--name="state.qtyName" data-wp-bind--value="context.item.qty" data-wp-on--change="actions.setQty"></label>
+							<button class="inquiry-item-remove" type="button" data-wp-bind--aria-label="state.removeText" data-wp-on--click="actions.remove"><?php echo chln_text( $attributes['removeLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+						</li>
+					</template>
+				</ul>
 			</div>
 			<?php foreach ( chln_inquiry_fields() as $chln_name => list( $chln_label_key, $chln_required ) ) : ?>
 				<div class="inquiry-field">

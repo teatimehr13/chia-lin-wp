@@ -9,6 +9,7 @@
 	"textdomain": "chia-lin",
 	"supports": {
 		"html": false,
+		"interactivity": true,
 		"multiple": false,
 		"reusable": false,
 		"inserter": false,
@@ -30,6 +31,21 @@
 			"type": "string",
 			"role": "content",
 			"default": "/contact/"
+		},
+		"inquiryGoLabel": {
+			"type": "string",
+			"role": "content",
+			"default": "前往詢價"
+		},
+		"inquiryMoreLabel": {
+			"type": "string",
+			"role": "content",
+			"default": "還有 %d 項"
+		},
+		"inquiryAddedLabel": {
+			"type": "string",
+			"role": "content",
+			"default": "已加入詢價清單"
 		}
 	},
 	"editorScript": "file:./index.js",
