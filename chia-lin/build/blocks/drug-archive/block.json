@@ -33,11 +33,6 @@
       "role": "content",
       "default": "尋找產品"
     },
-    "eyebrow": {
-      "type": "string",
-      "role": "content",
-      "default": "products"
-    },
     "heading": {
       "type": "string",
       "role": "content",

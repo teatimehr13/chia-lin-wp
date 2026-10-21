@@ -20,7 +20,6 @@
 		"align": { "type": "string", "default": "full" },
 		"sidebarTitle": { "type": "string", "role": "content", "default": "產品分類" },
 		"searchPlaceholder": { "type": "string", "role": "content", "default": "尋找產品" },
-		"eyebrow": { "type": "string", "role": "content", "default": "products" },
 		"heading": { "type": "string", "role": "content", "default": "產品介紹" },
 		"searchHeading": { "type": "string", "role": "content", "default": "搜尋：%s" },
 		"sortPlaceholder": { "type": "string", "role": "content", "default": "選擇排序方式" },

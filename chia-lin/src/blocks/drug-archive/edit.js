@@ -42,7 +42,7 @@ function LabelControl( { label, value, onChange, help } ) {
  * 與 render.php 相同的結構。編輯器以「全部產品」第 1 頁預覽（最新上架的 12 篇）；前台依網址顯示分類或搜尋結果。
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { sidebarTitle, searchPlaceholder, heading, searchHeading, sortPlaceholder, sortNewest, sortOldest, emptyText, homeLabel, allLabel, searchLabel, eyebrow, ingredientLabel, prevLabel, nextLabel } = attributes;
+	const { sidebarTitle, searchPlaceholder, heading, searchHeading, sortPlaceholder, sortNewest, sortOldest, emptyText, homeLabel, allLabel, searchLabel, ingredientLabel, prevLabel, nextLabel } = attributes;
 	const { items, total } = useDrugs( PER_PAGE );
 	const tree = useDrugCategories();
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
@@ -94,24 +94,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					<div className="drug-main">
 						<Breadcrumbs items={ [ { label: homeLabel, url: '/' }, { label: allLabel, url: '' } ] } />
 						<div className="drug-main-head">
-							<div className="drug-main-intro">
-								<RichText
-									{ ...plainText }
-									tagName="p"
-									className="section-eyebrow has-en-font-family"
-									value={ eyebrow }
-									onChange={ set( 'eyebrow' ) }
-									placeholder={ __( '英文眉標（留空不顯示）', 'chia-lin' ) }
-								/>
-								<RichText
-									{ ...plainText }
-									tagName="h1"
-									className="section-title drug-main-title"
-									value={ heading }
-									onChange={ set( 'heading' ) }
-									placeholder={ __( '標題', 'chia-lin' ) }
-								/>
-							</div>
+							<RichText
+								{ ...plainText }
+								tagName="h1"
+								className="section-title drug-main-title"
+								value={ heading }
+								onChange={ set( 'heading' ) }
+								placeholder={ __( '標題', 'chia-lin' ) }
+							/>
 							<form className="drug-sort" onSubmit={ ( event ) => event.preventDefault() }>
 								<label className="screen-reader-text" htmlFor="drug-sort-select">
 									{ sortPlaceholder }

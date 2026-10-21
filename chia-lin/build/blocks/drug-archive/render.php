@@ -68,12 +68,7 @@ $chln_sorts = array(
 		<div class="drug-main">
 			<?php echo chln_breadcrumbs( chln_breadcrumb_items( wp_strip_all_tags( (string) $attributes['homeLabel'] ), wp_strip_all_tags( (string) $attributes['allLabel'] ), wp_strip_all_tags( (string) $attributes['searchLabel'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<div class="drug-main-head">
-				<div class="drug-main-intro">
-					<?php if ( chln_has_text( $attributes['eyebrow'] ) ) : ?>
-						<p class="section-eyebrow has-en-font-family"><?php echo chln_text( $attributes['eyebrow'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
-					<?php endif; ?>
-					<h1 class="section-title drug-main-title"><?php echo esc_html( $chln_heading ); ?></h1>
-				</div>
+				<h1 class="section-title drug-main-title"><?php echo esc_html( $chln_heading ); ?></h1>
 				<form class="drug-sort" method="get" action="<?php echo esc_url( $chln_action ); ?>" data-drug-sort>
 					<?php if ( is_search() ) : ?>
 						<input type="hidden" name="s" value="<?php echo esc_attr( get_search_query() ); ?>">

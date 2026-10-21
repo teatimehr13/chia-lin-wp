@@ -113,7 +113,7 @@
   gap: 1rem;
 }
 
-/* 與首頁區塊標題組相同（英文眉標＋標題），標題下方間距交給 .drug-main 的 gap */
+/* 與首頁區塊標題相同大小，標題下方間距交給 .drug-main 的 gap */
 .drug-main-title {
   margin-bottom: 0;
 }
