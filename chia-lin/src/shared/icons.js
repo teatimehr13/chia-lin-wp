@@ -94,6 +94,19 @@ const LINE_ICONS = {
 			<circle cx="12" cy="9.5" r="2.5" />
 		</>
 	),
+	search: (
+		<>
+			<circle cx="11" cy="11" r="7" />
+			<path d="m20 20-4-4" />
+		</>
+	),
+	inquiry: (
+		<>
+			<rect x="5" y="4" width="14" height="17" rx="2" />
+			<path d="M9 4V3h6v1" />
+			<path d="M9 10h6M9 14h6M9 18h3" />
+		</>
+	),
 };
 
 export function LineIcon( { name, className } ) {

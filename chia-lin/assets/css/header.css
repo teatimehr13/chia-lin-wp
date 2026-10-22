@@ -162,9 +162,9 @@
 .header-search-toggle {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-left: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: 0.75rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -180,10 +180,11 @@
   color: var(--wp--preset--color--primary);
 }
 
-/* 放大鏡、詢價清單的圖形都畫到與語言切換按鈕同高（2rem）：放大鏡的圖形填滿 viewBox，框即 2rem */
-.header-search-icon {
-  width: 2rem;
-  height: 2rem;
+/* 放大鏡、詢價清單：線條圖示（chln_line_icon()，同聯絡資訊），圖形約 22px */
+.header-search-icon,
+.header-inquiry-icon {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 /* 搜尋列：固定在 Header 正下方（Header 高 5rem，登入時再讓出管理列） */
@@ -256,20 +257,20 @@
   height: 1.25rem;
 }
 
-/* 語言切換（inc/i18n.php 的 chln_language_switcher()）：相連的兩顆直角按鈕（同網站按鈕），目前語言實心、另一顆外框 */
+/* 語言切換（inc/i18n.php 的 chln_language_switcher()）：相連的兩顆直角按鈕（同網站按鈕），目前語言實心、另一顆外框；
+   排在放大鏡、詢價清單之前（詢價清單空的時候隱藏，放在最右邊，出現時其他項目不會位移） */
 .lang-switch {
   display: flex;
   align-items: center;
-  margin-left: 1rem;
 }
 
 .lang-switch-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.75rem;
-  height: 2rem;
-  padding: 0 0.75rem;
+  min-width: 2.5rem;
+  height: 1.75rem;
+  padding: 0 0.625rem;
   border: 1px solid var(--wp--preset--color--primary);
   color: var(--wp--preset--color--primary);
   font-size: var(--wp--preset--font-size--xs);
@@ -294,7 +295,7 @@
 /* 詢價清單（Interactivity API store「chln/inquiry」）：圖示＋件數，清單是空的時候 hidden */
 .header-inquiry {
   position: relative;
-  margin-left: 0.75rem;
+  margin-left: 0.25rem;
 }
 
 .header-inquiry[hidden] {
@@ -306,8 +307,8 @@
   position: relative;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   color: var(--wp--preset--color--heading-text);
 }
 
@@ -315,17 +316,11 @@
   color: var(--wp--preset--color--primary);
 }
 
-/* 圖形只佔 viewBox 高度的 20/24，框設 2.4rem，圖形約 2rem 高（與語言切換按鈕同高）；圖形在 viewBox 中偏上 1/24，往下補回讓上下緣對齊 */
-.header-inquiry-icon {
-  width: 2.4rem;
-  height: 2.4rem;
-  translate: 0 0.1rem;
-}
 
 .header-inquiry-count {
   position: absolute;
   top: 0.125rem;
-  right: 0;
+  right: 0.125rem;
   min-width: 1.125rem;
   height: 1.125rem;
   padding: 0 0.25rem;

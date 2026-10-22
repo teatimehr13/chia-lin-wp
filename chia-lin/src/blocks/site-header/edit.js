@@ -3,7 +3,7 @@ import { useBlockProps, InspectorControls, URLInput } from '@wordpress/block-edi
 import { PanelBody, TextControl, Notice } from '@wordpress/components';
 import { useMenuTree, preventNavigation } from '../../shared/menu';
 import { SiteLogo, SearchForm } from '../../shared/site';
-import { Icon } from '../../shared/icons';
+import { Icon, LineIcon } from '../../shared/icons';
 
 // 與 render.php 的 item_classes 相同。
 const MENU_CLASSES = {
@@ -125,11 +125,11 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						</div>
 					</nav>
 					<button className="header-search-toggle" type="button" aria-label={ __( '搜尋', 'chia-lin' ) }>
-						<Icon name="search" className="header-search-icon" />
+						<LineIcon name="search" className="header-search-icon" />
 					</button>
 					<div className="header-inquiry">
 						<a className="header-inquiry-link" href="/" aria-label={ inquiryLabel }>
-							<Icon name="inquiry" className="header-inquiry-icon" />
+							<LineIcon name="inquiry" className="header-inquiry-icon" />
 							<span className="header-inquiry-count">0</span>
 						</a>
 					</div>

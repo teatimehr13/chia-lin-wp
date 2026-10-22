@@ -63,8 +63,8 @@ $chln_menu        = wp_nav_menu(
 				<?php echo chln_search_form( 'search-form search-form-offcanvas', $chln_placeholder ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</nav>
-		<button class="header-search-toggle" type="button" popovertarget="header-search" aria-label="<?php esc_attr_e( '搜尋', 'chia-lin' ); ?>"><?php echo chln_icon( 'search', 'header-search-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<?php echo chln_language_switcher(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inc/i18n.php 已跳脫. ?>
+		<button class="header-search-toggle" type="button" popovertarget="header-search" aria-label="<?php esc_attr_e( '搜尋', 'chia-lin' ); ?>"><?php echo chln_line_icon( 'search', 'header-search-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<?php if ( $chln_inquiry ) : ?>
 			<div
 				class="header-inquiry"
@@ -85,7 +85,7 @@ $chln_menu        = wp_nav_menu(
 				data-wp-on--focusout="actions.closePopover"
 				data-wp-on-document--keydown="actions.closeOnEscape"
 			>
-				<a class="header-inquiry-link" href="<?php echo esc_url( $chln_inquiry ); ?>" data-wp-bind--aria-label="state.linkLabel"><?php echo chln_icon( 'inquiry', 'header-inquiry-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="header-inquiry-count" data-wp-text="state.count">0</span></a>
+				<a class="header-inquiry-link" href="<?php echo esc_url( $chln_inquiry ); ?>" data-wp-bind--aria-label="state.linkLabel"><?php echo chln_line_icon( 'inquiry', 'header-inquiry-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="header-inquiry-count" data-wp-text="state.count">0</span></a>
 				<div class="inquiry-popover" data-wp-bind--hidden="!state.popoverOpen">
 					<ul class="inquiry-popover-list">
 						<template data-wp-each--item="state.previewItems" data-wp-each-key="context.item.id">
