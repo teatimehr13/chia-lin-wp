@@ -27,7 +27,7 @@ $chln_pages  = $chln_pages ? preg_replace( '#<span class="page-numbers dots">.*?
 $chln_crumbs = array(
 	array(
 		'label' => wp_strip_all_tags( (string) $attributes['homeLabel'] ),
-		'url'   => home_url( '/' ),
+		'url'   => chln_home_url(),
 	),
 	array(
 		'label' => $chln_heading,

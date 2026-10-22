@@ -26,9 +26,12 @@
   }
 }
 
+/* Logo｜主選單（1fr）｜之後的搜尋、語言切換、詢價清單、選單按鈕各佔一欄（隱藏的不佔欄） */
 .site-header-inner {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto 1fr;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
   align-items: center;
   max-width: var(--chln-wide);
   height: 5rem;
@@ -156,6 +159,33 @@
 
 .search-form-header {
   width: 11.5rem;
+}
+
+/* 語言切換（inc/i18n.php 的 chln_language_switcher()）：中文 / EN，目前語言主色 */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: 1rem;
+  font-size: var(--wp--preset--font-size--s);
+}
+
+.lang-switch-link {
+  color: var(--wp--preset--color--muted);
+  transition: color 0.2s ease;
+}
+
+.lang-switch-link:hover,
+.lang-switch-link.is-current {
+  color: var(--wp--preset--color--primary);
+}
+
+.lang-switch-link.is-current {
+  font-weight: 500;
+}
+
+.lang-switch-sep {
+  color: var(--wp--preset--color--divider);
 }
 
 /* 詢價清單（Interactivity API store「chln/inquiry」）：圖示＋件數，清單是空的時候 hidden */
@@ -373,7 +403,11 @@
 
 @media (max-width: 991px) {
   .site-header-inner {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr;
+  }
+
+  .lang-switch {
+    margin: 0 0.75rem 0 0;
   }
 
   .header-inquiry {

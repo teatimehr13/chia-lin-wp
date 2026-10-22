@@ -15,7 +15,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function chln_news_url() {
 	$page = (int) get_option( 'page_for_posts' );
-	return $page ? (string) get_permalink( $page ) : home_url( '/' );
+	$page = $page && function_exists( 'pll_get_post' ) ? (int) pll_get_post( $page ) : $page;
+	return $page ? (string) get_permalink( $page ) : chln_home_url();
 }
 
 /**

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-block_template_part( 'footer' );
+chln_template_part( 'footer' );
 wp_footer();
 ?>
 </body>

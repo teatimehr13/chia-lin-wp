@@ -64,6 +64,9 @@
 - **theme.json**：顏色、字級都在 theme.json，CSS 直接用 `--wp--preset--color--*`、`--wp--preset--font-size--*`（xs、s、m、l、heading-1～4、page-title）。間距、寬度、會隨斷點改變的值留在 `base.css` 的 `--chln-*`。色票 slug 避開 WordPress 通用 class：`text`→`body-text`、`heading`→`heading-text`、`border`→`divider`（`has-text-color` 等是 WordPress 自己會加的 class）；字級 slug 不要「字母＋數字」（`h1` 會被轉成 `h-1`）。
 - **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組｜說明在上，下方四張卡片（991px 以下兩欄、767px 以下一欄；白底細框＋淡陰影、圓角同產品卡片，滑過框線變藍）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem，暫時的示意圖），由 `chln/service-item` 的 `icon` 欄位選。
 - **最新消息**（WordPress 原生文章）：列表 `/news/`（`home.php` → `parts/news-archive.html`，`chln/news-archive`）、單篇（`single.php` → `parts/news-single.html`，`chln/news-single`：日期、標題、內文、上一則｜回列表｜下一則）、首頁區塊 `chln/recent-news`（最新 5 則，沒有文章時整段不顯示）。共用輸出在 `inc/news.php`，樣式在 `assets/css/news.css`。純文字列表、不分類。首頁「下方接行動呼籲的較大留白」從最新品項移到最新消息。文章網址目前是 `/%postname%/`（例如 `/news-sample-3/`）。
+- **多語言（進行中，Polylang 免費版）**：中文預設（網址不變）、英文 `/en/`。`inc/i18n.php`：`chln_template_part()` 依語言挑 `parts/*-en.html`、`chln_url()` 把站內路徑換成目前語言的頁面、`chln_home_url()`、頁首語言切換 `chln_language_switcher()`。程式字串英文在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）。地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文、品名用中文版。`chln_drug_count()` 只算目前語言。
+  - 已完成：語言設定、英文樣板組件、英文首頁（2522）／聯絡（2523，/en/contact-us/）／消息頁（2524，/en/latest-news/）、英文選單（211、212）、43 個英文藥品分類、5 篇英文示範消息。
+  - **待辦**：175 項藥品的英文版（名稱、ACF 欄位；醫藥內容上線前須藥師確認）；英文首頁 175+ 目前顯示 0+；手機版與後台編輯器檢查。
 - **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
 
 ## 待辦（依優先順序）

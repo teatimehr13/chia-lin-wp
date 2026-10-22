@@ -283,6 +283,25 @@ function chln_drug_gallery_ids( $post_id ) {
 }
 
 /**
+ * 已發布的藥品數（只算目前語言：Polylang 會依語言篩選查詢；wp_count_posts() 會把各語言加總）.
+ *
+ * @return int
+ */
+function chln_drug_count() {
+	$query = new WP_Query(
+		array(
+			'post_type'              => 'drug',
+			'post_status'            => 'publish',
+			'posts_per_page'         => 1,
+			'fields'                 => 'ids',
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		)
+	);
+	return (int) $query->found_posts;
+}
+
+/**
  * 麵包屑項目：首頁 →（全部產品／上層分類／分類）→ 目前頁面.
  *
  * @param string $home_label 首頁文字.
@@ -294,7 +313,7 @@ function chln_breadcrumb_items( $home_label, $all_label, $search_label ) {
 	$items = array(
 		array(
 			'label' => $home_label,
-			'url'   => home_url( '/' ),
+			'url'   => chln_home_url(),
 		),
 	);
 	if ( is_search() ) {
@@ -390,7 +409,7 @@ add_action(
 					);
 					$response = rest_ensure_response( array_map( $request['detail'] ? 'chln_drug_preview' : 'chln_drug_preview_card', $ids ) );
 					// 已發布的藥品總數：編輯器預覽分頁用.
-					$response->header( 'X-Chln-Total', (string) (int) wp_count_posts( 'drug' )->publish );
+					$response->header( 'X-Chln-Total', (string) chln_drug_count() );
 					return $response;
 				},
 			)

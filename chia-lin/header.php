@@ -17,4 +17,4 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="chln-skip-link" href="#main"><?php esc_html_e( '跳到主要內容', 'chia-lin' ); ?></a>
-<?php block_template_part( 'header' ); ?>
+<?php chln_template_part( 'header' ); ?>

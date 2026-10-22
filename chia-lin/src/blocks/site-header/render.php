@@ -1,6 +1,6 @@
 <?php
 /**
- * 網站 Header：Logo、主選單（含產品分類下拉）、搜尋；991px 以下改為左側 offcanvas 選單.
+ * 網站 Header：Logo、主選單（含產品分類下拉）、搜尋、語言切換（inc/i18n.php）；991px 以下改為左側 offcanvas 選單.
  *
  * 保留 data-nav-* 與 aria 屬性（assets/js/navigation.js 依此運作），edit.js 輸出相同結構.
  *
@@ -61,6 +61,7 @@ $chln_menu        = wp_nav_menu(
 			</div>
 		</nav>
 		<?php echo chln_search_form( 'search-form search-form-header', $chln_placeholder ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php echo chln_language_switcher(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inc/i18n.php 已跳脫. ?>
 		<?php if ( $chln_inquiry ) : ?>
 			<div
 				class="header-inquiry"

@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
 <main id="main">
-	<?php block_template_part( 'not-found' ); ?>
+	<?php chln_template_part( 'not-found' ); ?>
 </main>
 <?php
 get_footer();

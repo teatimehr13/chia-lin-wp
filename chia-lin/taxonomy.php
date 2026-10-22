@@ -16,7 +16,7 @@ if ( ! is_tax( 'drug_category' ) ) {
 get_header();
 ?>
 <main id="main">
-	<?php block_template_part( 'drug-archive' ); ?>
+	<?php chln_template_part( 'drug-archive' ); ?>
 </main>
 <?php
 get_footer();

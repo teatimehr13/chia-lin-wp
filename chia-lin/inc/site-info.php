@@ -96,7 +96,14 @@ add_action(
  * @return array<string,string>
  */
 function chln_contact() {
-	return wp_parse_args( (array) get_option( 'chln_contact', array() ), chln_contact_defaults() );
+	$contact = wp_parse_args( (array) get_option( 'chln_contact', array() ), chln_contact_defaults() );
+	// 地址等文字的英文版在「語言 → 翻譯字串」（inc/i18n.php）.
+	if ( function_exists( 'pll__' ) && ! is_admin() && chln_lang() !== chln_default_lang() ) {
+		foreach ( chln_translatable_contact_keys() as $key ) {
+			$contact[ $key ] = pll__( $contact[ $key ] );
+		}
+	}
+	return $contact;
 }
 
 /**
@@ -105,7 +112,12 @@ function chln_contact() {
  * @return array<string,string>
  */
 function chln_inquiry_settings() {
-	return wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
+	$settings = wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
+	// 成功訊息的英文版在「語言 → 翻譯字串」（inc/i18n.php）.
+	if ( function_exists( 'pll__' ) && ! is_admin() && chln_lang() !== chln_default_lang() ) {
+		$settings['success'] = pll__( $settings['success'] );
+	}
+	return $settings;
 }
 
 /**
@@ -173,8 +185,10 @@ function chln_handle_inquiry() {
 		if ( ! $drug_id || 'drug' !== get_post_type( $drug_id ) || 'publish' !== get_post_status( $drug_id ) ) {
 			continue;
 		}
+		// 英文頁面加入的是英文版藥品：通知信與 LINE 給嘉林員工看，名稱用中文版（預設語言）.
+		$zh_id           = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $drug_id, chln_default_lang() ) : 0;
 		$data['items'][] = array(
-			'title' => get_the_title( $drug_id ),
+			'title' => get_the_title( $zh_id ? $zh_id : $drug_id ),
 			'qty'   => min( 9999, max( 1, absint( $qty ) ) ),
 			'image' => (string) get_the_post_thumbnail_url( $drug_id, 'thumbnail' ),
 		);
@@ -195,6 +209,8 @@ function chln_handle_inquiry() {
 		$redirect( 'invalid' );
 	}
 
+	// 通知信與 LINE 一律用中文（網站預設語系），不論訪客在哪個語言的頁面送出.
+	$switched = switch_to_locale( (string) get_option( 'WPLANG', 'zh_TW' ) );
 	$settings = chln_inquiry_settings();
 	if ( is_email( $settings['recipient'] ) ) {
 		wp_mail(
@@ -216,6 +232,9 @@ function chln_handle_inquiry() {
 	 *                    items（詢價清單：title、qty、image 縮圖網址，沒有精選圖片時為空字串）、drug（清單的一行文字「名稱 × 數量、…」，沒有時為空字串）、source（送出頁面網址）.
 	 */
 	do_action( 'chln_inquiry_submitted', $data );
+	if ( $switched ) {
+		restore_previous_locale();
+	}
 
 	$redirect( 'sent' );
 }

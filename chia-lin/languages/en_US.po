@@ -1,0 +1,112 @@
+# English translation of the chia-lin theme (front-end strings).
+# Editor-only strings stay in Chinese: the admin language is zh_TW.
+# Theme translations are named {locale}.po (load_theme_textdomain). After editing, regenerate:
+#   wp i18n make-mo languages && wp i18n make-php languages
+msgid ""
+msgstr ""
+"Project-Id-Version: chia-lin\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: chia-lin\n"
+
+msgid "跳到主要內容"
+msgstr "Skip to main content"
+
+msgid "主要導覽"
+msgstr "Main navigation"
+
+msgid "開啟主選單"
+msgstr "Open menu"
+
+msgid "關閉主選單"
+msgstr "Close menu"
+
+msgid "關閉"
+msgstr "Close"
+
+msgid "頁尾導覽"
+msgstr "Footer navigation"
+
+msgid "展開「%s」子選單"
+msgstr "Expand the %s submenu"
+
+msgid "語言"
+msgstr "Language"
+
+msgid "搜尋"
+msgstr "Search"
+
+msgid "搜尋產品"
+msgstr "Search products"
+
+msgid "搜尋：%s"
+msgstr "Search: %s"
+
+msgid "麵包屑"
+msgstr "Breadcrumb"
+
+msgid "分頁"
+msgstr "Pagination"
+
+msgid "套用排序"
+msgstr "Apply sorting"
+
+msgid "將 %s 加入詢價清單"
+msgstr "Add %s to the inquiry list"
+
+msgid "顯示第 %d 張圖片"
+msgstr "Show image %d"
+
+msgid "放大第 %1$d 張，共 %2$d 張"
+msgstr "Enlarge image %1$d of %2$d"
+
+msgid "放大的圖片，第 %1$d 張，共 %2$d 張"
+msgstr "Enlarged image %1$d of %2$d"
+
+msgid "其他消息"
+msgstr "More news"
+
+msgid "網站（請留空）"
+msgstr "Website (leave blank)"
+
+msgid "找不到頁面"
+msgstr "Page not found"
+
+msgid "目前沒有內容。"
+msgstr "Nothing here yet."
+
+msgid "數據"
+msgstr "Key figures"
+
+msgid "三重總部"
+msgstr "Sanchong HQ"
+
+msgid "台中"
+msgstr "Taichung"
+
+msgid "高雄"
+msgstr "Kaohsiung"
+
+msgid "嘉林藥品據點：三重總部、台中、高雄"
+msgstr "Chia Lin locations: Sanchong HQ, Taichung and Kaohsiung"
+
+msgid "主成分"
+msgstr "Active ingredients"
+
+msgid "規格"
+msgstr "Package"
+
+msgid "健保碼"
+msgstr "NHI code"
+
+msgid "適應症"
+msgstr "Indications"
+
+msgid "其他"
+msgstr "Other"
+
+msgid "詳細介紹"
+msgstr "Details"

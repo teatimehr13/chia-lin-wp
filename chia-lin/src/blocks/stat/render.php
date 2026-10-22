@@ -1,6 +1,6 @@
 <?php
 /**
- * 數據項目：自動模式顯示已發布的藥品數量加「+」.
+ * 數據項目：自動模式顯示目前語言已發布的藥品數量加「+」.
  *
  * @package chia-lin
  *
@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $chln_value = ! empty( $attributes['autoCount'] )
-	? number_format_i18n( (int) wp_count_posts( 'drug' )->publish ) . '+'
+	? number_format_i18n( chln_drug_count() ) . '+'
 	: chln_text( $attributes['value'] );
 ?>
 <li <?php echo get_block_wrapper_attributes( array( 'class' => 'stat' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-motion>

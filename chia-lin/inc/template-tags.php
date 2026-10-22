@@ -28,7 +28,7 @@ function chln_site_logo( $css_class ) {
 			)
 		)
 		: '<span class="site-logo-text">' . esc_html( $name ) . '</span>';
-	return '<a class="' . esc_attr( $css_class ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $inner . '</a>';
+	return '<a class="' . esc_attr( $css_class ) . '" href="' . esc_url( chln_home_url() ) . '" rel="home">' . $inner . '</a>';
 }
 
 /**
@@ -42,7 +42,7 @@ function chln_url( $url ) {
 	if ( '' === $url ) {
 		return '';
 	}
-	return 0 === strpos( $url, '/' ) && 0 !== strpos( $url, '//' ) ? home_url( $url ) : $url;
+	return 0 === strpos( $url, '/' ) && 0 !== strpos( $url, '//' ) ? chln_localize_path( $url ) : $url;
 }
 
 /**
@@ -71,7 +71,7 @@ function chln_section_intro( $eyebrow, $heading, $id ) {
  */
 function chln_search_form( $css_class, $placeholder, $with_button = true ) {
 	$id   = wp_unique_id( 'search-' );
-	$html = '<form class="' . esc_attr( $css_class ) . '" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '">';
+	$html = '<form class="' . esc_attr( $css_class ) . '" role="search" method="get" action="' . esc_url( chln_home_url() ) . '">';
 	// 搜尋只搜藥品（inc/drug.php）.
 	$html .= '<label class="screen-reader-text" for="' . esc_attr( $id ) . '">' . esc_html__( '搜尋產品', 'chia-lin' ) . '</label>';
 	$html .= '<input class="search-input" type="search" id="' . esc_attr( $id ) . '" name="s" value="' . esc_attr( get_search_query() ) . '" placeholder="' . esc_attr( $placeholder ) . '">';

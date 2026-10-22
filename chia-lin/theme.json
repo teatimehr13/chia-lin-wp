@@ -181,6 +181,41 @@
       "name": "not-found",
       "title": "找不到頁面（404）",
       "area": "uncategorized"
+    },
+    {
+      "name": "header-en",
+      "title": "Header（英文）",
+      "area": "header"
+    },
+    {
+      "name": "footer-en",
+      "title": "Footer（英文）",
+      "area": "footer"
+    },
+    {
+      "name": "drug-archive-en",
+      "title": "藥品列表（英文）",
+      "area": "uncategorized"
+    },
+    {
+      "name": "drug-single-en",
+      "title": "藥品內頁（英文）",
+      "area": "uncategorized"
+    },
+    {
+      "name": "news-archive-en",
+      "title": "最新消息列表（英文）",
+      "area": "uncategorized"
+    },
+    {
+      "name": "news-single-en",
+      "title": "最新消息內頁（英文）",
+      "area": "uncategorized"
+    },
+    {
+      "name": "not-found-en",
+      "title": "找不到頁面（英文）",
+      "area": "uncategorized"
     }
   ],
   "styles": {

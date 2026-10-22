@@ -1,0 +1,169 @@
+<?php
+/**
+ * 多語言（Polylang）：中文為預設語言（網址不加前綴），英文在 /en/.
+ *
+ * - 文章、頁面、藥品、藥品分類各語言是各自的內容，由 Polylang 互相連結；圖片不分語言.
+ * - 樣板組件（parts/*.html）的固定文字是區塊欄位，各語言一份：parts/header.html（中文）、parts/header-en.html（英文），
+ *   由 chln_template_part() 依目前語言挑選.
+ * - 區塊欄位中的站內網址（/contact/、/products/、/#about）照中文版填寫，chln_url() 會換成目前語言的對應頁面.
+ * - 寫在程式裡的字串用 __()，英文翻譯在 languages/chia-lin-en_US.po（.mo）.
+ * - 聯絡資訊（網站設定）的地址等文字在「語言 → 翻譯字串」翻譯（chln_contact()）.
+ *
+ * 沒有安裝 Polylang 時，以下函式都退回單一語言（中文）的行為.
+ *
+ * @package chia-lin
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * 目前語言的代碼（zh、en）.
+ *
+ * @return string
+ */
+function chln_lang() {
+	$lang = function_exists( 'pll_current_language' ) ? pll_current_language( 'slug' ) : '';
+	return $lang ? $lang : chln_default_lang();
+}
+
+/**
+ * 預設語言的代碼.
+ *
+ * @return string
+ */
+function chln_default_lang() {
+	$lang = function_exists( 'pll_default_language' ) ? pll_default_language( 'slug' ) : '';
+	return $lang ? $lang : 'zh';
+}
+
+/**
+ * 目前語言的首頁網址（中文 /、英文 /en/）加上路徑.
+ *
+ * @param string $path 以 / 開頭的路徑，可含 #錨點.
+ * @return string
+ */
+function chln_home_url( $path = '/' ) {
+	$home = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+	return trailingslashit( $home ) . ltrim( $path, '/' );
+}
+
+/**
+ * 站內路徑換成目前語言的網址：頁面換成該語言的翻譯頁面，/products/ 換成該語言的產品列表，其餘接在該語言的首頁後.
+ *
+ * @param string $path 以 / 開頭的路徑（中文版的網址），可含 ?查詢 與 #錨點.
+ * @return string
+ */
+function chln_localize_path( $path ) {
+	if ( chln_lang() === chln_default_lang() ) {
+		return home_url( $path );
+	}
+	$hash   = '';
+	$hash_i = strpos( $path, '#' );
+	if ( false !== $hash_i ) {
+		$hash = substr( $path, $hash_i );
+		$path = substr( $path, 0, $hash_i );
+	}
+	$slug = trim( (string) wp_parse_url( $path, PHP_URL_PATH ), '/' );
+	if ( '' === $slug ) {
+		return chln_home_url( '/' ) . $hash;
+	}
+	// 產品列表（藥品的彙整頁）.
+	$drug = get_post_type_object( 'drug' );
+	if ( $drug && $drug->has_archive ) {
+		$archive = true === $drug->has_archive ? ( $drug->rewrite['slug'] ?? 'drug' ) : (string) $drug->has_archive;
+		if ( trim( $archive, '/' ) === $slug ) {
+			return (string) get_post_type_archive_link( 'drug' ) . $hash;
+		}
+	}
+	$page = get_page_by_path( $slug );
+	if ( $page && function_exists( 'pll_get_post' ) ) {
+		$translated = pll_get_post( $page->ID );
+		if ( $translated ) {
+			return (string) get_permalink( $translated ) . $hash;
+		}
+	}
+	return chln_home_url( $path ) . $hash;
+}
+
+/**
+ * 依目前語言輸出樣板組件：有 {slug}-{語言} 的樣板組件（主題檔案或後台修改過的）就用它，否則用原本的.
+ *
+ * @param string $slug 樣板組件代稱（header、footer、drug-archive…）.
+ */
+function chln_template_part( $slug ) {
+	$lang = chln_lang();
+	if ( chln_default_lang() !== $lang ) {
+		$localized = $slug . '-' . $lang;
+		if ( file_exists( get_theme_file_path( 'parts/' . $localized . '.html' ) ) || get_block_template( get_stylesheet() . '//' . $localized, 'wp_template_part' ) ) {
+			$slug = $localized;
+		}
+	}
+	block_template_part( $slug );
+}
+
+/**
+ * 語言切換（頁首）：各語言連到目前頁面的翻譯，沒有翻譯時連到該語言的首頁.
+ *
+ * @return string
+ */
+function chln_language_switcher() {
+	if ( ! function_exists( 'pll_the_languages' ) ) {
+		return '';
+	}
+	$languages = pll_the_languages(
+		array(
+			'raw'                    => 1,
+			'hide_if_empty'          => 0,
+			'hide_if_no_translation' => 0,
+		)
+	);
+	if ( ! is_array( $languages ) || count( $languages ) < 2 ) {
+		return '';
+	}
+	// 顯示文字：中文「中文」、英文「EN」.
+	$labels = array(
+		'zh' => '中文',
+		'en' => 'EN',
+	);
+	$links  = array();
+	foreach ( $languages as $language ) {
+		$label   = $labels[ $language['slug'] ] ?? strtoupper( $language['slug'] );
+		$current = ! empty( $language['current_lang'] );
+		$links[] = '<a class="lang-switch-link' . ( $current ? ' is-current' : '' ) . '" href="' . esc_url( $language['url'] ) . '" hreflang="' . esc_attr( $language['locale'] ) . '" lang="' . esc_attr( $language['locale'] ) . '"' . ( $current ? ' aria-current="true"' : '' ) . '>' . esc_html( $label ) . '</a>';
+	}
+	return '<nav class="lang-switch" aria-label="' . esc_attr__( '語言', 'chia-lin' ) . '">' . implode( '<span class="lang-switch-sep" aria-hidden="true">/</span>', $links ) . '</nav>';
+}
+
+/**
+ * 聯絡資訊中要依語言翻譯的欄位（電話、Email 不分語言）.
+ *
+ * @return string[]
+ */
+function chln_translatable_contact_keys() {
+	return array( 'address' );
+}
+
+/**
+ * 網站設定的文字（聯絡資訊的地址、詢價成功訊息）給「語言 → 翻譯字串」翻譯；chln_contact()、chln_inquiry_settings() 依目前語言取翻譯.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( ! function_exists( 'pll_register_string' ) ) {
+			return;
+		}
+		$contact = wp_parse_args( (array) get_option( 'chln_contact', array() ), chln_contact_defaults() );
+		foreach ( chln_translatable_contact_keys() as $key ) {
+			$value = (string) ( $contact[ $key ] ?? '' );
+			if ( '' !== $value ) {
+				pll_register_string( 'chln_contact_' . $key, $value, 'chia-lin', false );
+			}
+		}
+		// 詢價表單送出成功的訊息（網站設定）.
+		$inquiry = wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
+		if ( '' !== (string) $inquiry['success'] ) {
+			pll_register_string( 'chln_inquiry_success', (string) $inquiry['success'], 'chia-lin', true );
+		}
+	},
+	20
+);

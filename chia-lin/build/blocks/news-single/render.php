@@ -16,10 +16,11 @@ if ( ! $chln_id || 'post' !== get_post_type( $chln_id ) ) {
 }
 $chln_list   = chln_news_url();
 $chln_page   = (int) get_option( 'page_for_posts' );
+$chln_page   = $chln_page && function_exists( 'pll_get_post' ) ? (int) pll_get_post( $chln_page ) : $chln_page;
 $chln_crumbs = array(
 	array(
 		'label' => wp_strip_all_tags( (string) $attributes['homeLabel'] ),
-		'url'   => home_url( '/' ),
+		'url'   => chln_home_url(),
 	),
 );
 if ( $chln_page ) {
