@@ -12,7 +12,7 @@
 }
 
 .not-found-title {
-  font-size: var(--chln-fs-h1);
+  font-size: var(--wp--preset--font-size--heading-1);
 }
 
 .not-found-search {
@@ -40,12 +40,12 @@
 }
 
 .chln-entry-title {
-  font-size: var(--chln-fs-h2);
+  font-size: var(--wp--preset--font-size--heading-2);
 }
 
 .chln-entry-meta {
-  color: var(--chln-muted);
-  font-size: var(--chln-fs-s);
+  color: var(--wp--preset--color--muted);
+  font-size: var(--wp--preset--font-size--s);
 }
 
 .chln-entry-list {

@@ -11,13 +11,13 @@
   max-width: var(--chln-wide);
   margin: 0 auto;
   padding-block: clamp(3rem, 1.9rem + 4.6vw, 5rem) 2rem;
-  border-bottom: 1px solid var(--wp--preset--color--border);
+  border-bottom: 1px solid var(--wp--preset--color--divider);
 }
 
 .page-heading-eyebrow {
   margin-bottom: 0.5rem;
   color: var(--wp--preset--color--primary);
-  font-size: var(--chln-fs-s);
+  font-size: var(--wp--preset--font-size--s);
   font-weight: 500;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -26,7 +26,7 @@
 /* 390px 寬 30px → 1440px 寬 44px */
 .page-heading-title {
   margin: 0;
-  font-size: clamp(1.875rem, 1.5278rem + 1.4248vw, 2.75rem);
+  font-size: var(--wp--preset--font-size--page-title);
 }
 
 @media (max-width: 767px) {
@@ -68,22 +68,22 @@
 .inquiry-contact {
   margin: 0;
   padding-left: 1.25rem;
-  font-size: var(--chln-fs-s);
+  font-size: var(--wp--preset--font-size--s);
   list-style: disc;
 }
 
 .inquiry-contact li {
   padding-block: 0.375rem;
-  color: var(--wp--preset--color--heading);
+  color: var(--wp--preset--color--heading-text);
 }
 
 .inquiry-contact li::marker {
-  color: var(--wp--preset--color--heading);
+  color: var(--wp--preset--color--heading-text);
 }
 
 .inquiry-contact-label {
   margin-right: 0.5rem;
-  color: var(--wp--preset--color--text);
+  color: var(--wp--preset--color--body-text);
 }
 
 .inquiry-contact-label::after {
@@ -123,14 +123,14 @@
   gap: 0.5rem;
   margin: 0;
   padding-top: 0.5rem;
-  color: var(--wp--preset--color--heading);
+  color: var(--wp--preset--color--heading-text);
   font-weight: 500;
 }
 
 /* 必填標記：品牌藍小字，前面加 * */
 .inquiry-required {
   color: var(--wp--preset--color--primary);
-  font-size: var(--chln-fs-xs);
+  font-size: var(--wp--preset--font-size--xs);
   font-weight: 400;
 }
 
@@ -146,7 +146,7 @@
   border: 1px solid var(--wp--preset--color--field-border);
   border-radius: 0;
   background: var(--wp--preset--color--white);
-  font-size: var(--chln-fs-m);
+  font-size: var(--wp--preset--font-size--m);
   line-height: 2.5rem;
 }
 
@@ -170,7 +170,7 @@
 .inquiry-error {
   margin: 0.375rem 0 0;
   color: var(--wp--preset--color--error);
-  font-size: var(--chln-fs-xs);
+  font-size: var(--wp--preset--font-size--xs);
 }
 
 .inquiry-error[hidden] {
@@ -181,7 +181,7 @@
 .inquiry-items {
   margin-bottom: 0.75rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--wp--preset--color--border);
+  border-bottom: 1px solid var(--wp--preset--color--divider);
 }
 
 .inquiry-items[hidden],
@@ -190,7 +190,7 @@
 }
 
 .inquiry-items-count {
-  color: var(--chln-muted);
+  color: var(--wp--preset--color--muted);
   font-weight: 400;
 }
 
@@ -204,7 +204,7 @@
   border: 0;
   background: none;
   color: var(--wp--preset--color--primary);
-  font-size: var(--chln-fs-s);
+  font-size: var(--wp--preset--font-size--s);
   cursor: pointer;
 }
 
@@ -229,8 +229,8 @@
 .inquiry-items-note {
   margin: 0;
   padding-top: 0.5rem;
-  color: var(--chln-muted);
-  font-size: var(--chln-fs-s);
+  color: var(--wp--preset--color--muted);
+  font-size: var(--wp--preset--font-size--s);
 }
 
 .inquiry-items-list {
@@ -270,7 +270,7 @@
 }
 
 .inquiry-item-name {
-  color: var(--wp--preset--color--heading);
+  color: var(--wp--preset--color--heading-text);
   overflow-wrap: anywhere;
 }
 
@@ -282,25 +282,25 @@ a.inquiry-item-name:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--chln-muted);
-  font-size: var(--chln-fs-s);
+  color: var(--wp--preset--color--muted);
+  font-size: var(--wp--preset--font-size--s);
 }
 
 .inquiry-item-qty input {
   width: 4.5rem;
   height: 2.25rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--wp--preset--color--border);
-  color: var(--wp--preset--color--heading);
-  font-size: var(--chln-fs-s);
+  border: 1px solid var(--wp--preset--color--divider);
+  color: var(--wp--preset--color--heading-text);
+  font-size: var(--wp--preset--font-size--s);
 }
 
 .inquiry-item-remove {
   padding: 0.25rem 0;
   border: 0;
   background: none;
-  color: var(--chln-muted);
-  font-size: var(--chln-fs-s);
+  color: var(--wp--preset--color--muted);
+  font-size: var(--wp--preset--font-size--s);
   cursor: pointer;
 }
 
@@ -334,7 +334,7 @@ a.inquiry-item-name:hover {
   border-left: 2px solid var(--wp--preset--color--error);
   background: color-mix(in srgb, var(--wp--preset--color--error) 6%, var(--wp--preset--color--white));
   color: var(--wp--preset--color--error);
-  font-size: var(--chln-fs-s);
+  font-size: var(--wp--preset--font-size--s);
 }
 
 /* 送出成功：右欄改為完成區塊 */
@@ -369,7 +369,7 @@ a.inquiry-item-name:hover {
 
 .inquiry-done-again {
   color: var(--wp--preset--color--primary);
-  font-size: var(--chln-fs-s);
+  font-size: var(--wp--preset--font-size--s);
 }
 
 @media (max-width: 991px) {
