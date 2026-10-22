@@ -130,14 +130,14 @@
   }
 }
 
-/* 內頁：閱讀寬度 50rem；日期與標題下方細線；內文是後台編輯的區塊內容 */
+/* 內頁：與列表頁同寬（麵包屑與 Logo 對齊）；日期與標題下方細線；內文是後台編輯的區塊內容，限制在閱讀寬度 */
 
 .news-single {
   padding: 0 var(--chln-gutter) var(--chln-space-16);
 }
 
 .news-single-inner {
-  max-width: 50rem;
+  max-width: var(--chln-wide);
   margin: 0 auto;
   padding-top: var(--chln-crumb-top);
 }
@@ -154,6 +154,7 @@
 }
 
 .news-single-content {
+  max-width: 52rem;
   line-height: 1.9;
 }
 
@@ -229,6 +230,11 @@
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
+  color: var(--wp--preset--color--primary);
+}
+
+/* 回列表：外框按鈕，字用主色（滑過同其他外框按鈕：藍底白字） */
+.news-nav-back:not(:hover) {
   color: var(--wp--preset--color--primary);
 }
 
