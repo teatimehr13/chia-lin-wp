@@ -38,11 +38,11 @@ $chln_auto     = array(
 );
 $chln_tel      = chln_tel_url( $chln_contact['phone'] );
 $chln_infos    = array(
-	// 標籤、內容、連結、是否附上「在 Google 地圖開啟」.
-	array( $attributes['infoPhoneLabel'], $chln_contact['phone'], $chln_tel, false ),
-	array( $attributes['infoFaxLabel'], $chln_contact['fax'], '', false ),
-	array( $attributes['infoEmailLabel'], $chln_contact['email'], $chln_contact['email'] ? 'mailto:' . $chln_contact['email'] : '', false ),
-	array( $attributes['infoAddressLabel'], $chln_contact['address'], '', true ),
+	// 圖示、標籤、內容、連結、是否附上「在 Google 地圖開啟」.
+	array( 'phone', $attributes['infoPhoneLabel'], $chln_contact['phone'], $chln_tel, false ),
+	array( 'fax', $attributes['infoFaxLabel'], $chln_contact['fax'], '', false ),
+	array( 'email', $attributes['infoEmailLabel'], $chln_contact['email'], $chln_contact['email'] ? 'mailto:' . $chln_contact['email'] : '', false ),
+	array( 'address', $attributes['infoAddressLabel'], $chln_contact['address'], '', true ),
 );
 $chln_required = chln_text( $attributes['requiredLabel'] );
 $chln_done_url = chln_url( $attributes['doneLinkUrl'] );
@@ -56,13 +56,17 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 				<p class="inquiry-side-intro"><?php echo chln_text( $attributes['sideIntro'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 			<?php endif; ?>
 			<ul class="inquiry-contact">
-				<?php foreach ( $chln_infos as list( $chln_label, $chln_value, $chln_url, $chln_is_address ) ) : ?>
+				<?php foreach ( $chln_infos as list( $chln_icon, $chln_label, $chln_value, $chln_url, $chln_is_address ) ) : ?>
 					<?php if ( '' !== $chln_value ) : ?>
 						<li>
-							<span class="inquiry-contact-label"><?php echo chln_text( $chln_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php echo $chln_url ? '<a href="' . esc_url( $chln_url ) . '">' . esc_html( $chln_value ) . '</a>' : esc_html( $chln_value ); ?>
-							<?php if ( $chln_is_address && chln_has_text( $attributes['mapLinkLabel'] ) ) : ?>
-								<br><a class="inquiry-map-link" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $chln_contact['address'] ) ); ?>" target="_blank" rel="noopener"><?php echo chln_text( $attributes['mapLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> →</a>
-							<?php endif; ?>
+							<?php echo chln_line_icon( $chln_icon, 'inquiry-contact-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<span class="screen-reader-text"><?php echo chln_text( $chln_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>：</span>
+							<span class="inquiry-contact-value">
+								<?php echo $chln_url ? '<a href="' . esc_url( $chln_url ) . '">' . esc_html( $chln_value ) . '</a>' : esc_html( $chln_value ); ?>
+								<?php if ( $chln_is_address && chln_has_text( $attributes['mapLinkLabel'] ) ) : ?>
+									<a class="inquiry-map-link" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $chln_contact['address'] ) ); ?>" target="_blank" rel="noopener"><?php echo chln_text( $attributes['mapLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> →</a>
+								<?php endif; ?>
+							</span>
 						</li>
 					<?php endif; ?>
 				<?php endforeach; ?>

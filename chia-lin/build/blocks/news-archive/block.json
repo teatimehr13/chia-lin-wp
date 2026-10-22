@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/news-archive",
+  "title": "最新消息列表",
+  "category": "chln",
+  "icon": "megaphone",
+  "description": "最新消息列表（文章頁 /news/）的版面：標題區（麵包屑、眉標、標題）、消息列表（日期、標題、摘要）與分頁。內容自動產生，這裡只編輯固定文字。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "multiple": false,
+    "reusable": false,
+    "inserter": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "role": "content",
+      "default": "news"
+    },
+    "heading": {
+      "type": "string",
+      "role": "content",
+      "default": "最新消息"
+    },
+    "homeLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "首頁"
+    },
+    "emptyText": {
+      "type": "string",
+      "role": "content",
+      "default": "目前沒有最新消息"
+    },
+    "prevLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "上一頁"
+    },
+    "nextLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "下一頁"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

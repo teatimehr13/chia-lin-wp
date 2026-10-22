@@ -1,6 +1,6 @@
 <?php
 /**
- * 服務項目：區段標題組、說明、服務清單（子區塊 chln/service-item，編號由 CSS counter 產生）.
+ * 服務項目：區段標題組、說明、服務卡片（子區塊 chln/service-item）.
  *
  * @package chia-lin
  *

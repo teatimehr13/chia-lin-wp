@@ -27,7 +27,7 @@ add_action(
 		// 網頁字體（theme.json 的 fontFamilies）：Noto Sans TC 與 Roboto Condensed，只載入用到的字重.
 		wp_enqueue_style( 'chln-fonts', 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Roboto+Condensed:wght@300;500;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts 以網址參數管理版本.
 		// 依區域分檔，順序即原本單一檔案的頁面順序（後面的檔案可覆寫前面的規則）.
-		$styles   = array( 'base', 'header', 'home', 'contact', 'drug', 'pages', 'footer', 'motion' );
+		$styles   = array( 'base', 'header', 'home', 'contact', 'drug', 'news', 'pages', 'footer', 'motion' );
 		$previous = 'chln-fonts';
 		foreach ( $styles as $style ) {
 			$file = 'assets/css/' . $style . '.css';

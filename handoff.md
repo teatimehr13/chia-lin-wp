@@ -62,6 +62,8 @@
   - 新增區塊欄位 `detailsHeading`。
 - **按鈕共用樣式**（`base.css`）：`.button` 實心（滑過底色加深）、`.button-outline` 外框（滑過變實心）、`.button-arrow` 右側箭頭，可組合；實心與外框都有 1px 邊框，高度一致。原本的 `.button-light` 改名 `.button-outline`，按鈕上的 `.arrow-link` 改成 `.button-arrow`（`.arrow-link` 只留給非按鈕的文字連結）。聯絡我們的送出鈕也改用 `.button`。
 - **theme.json**：顏色、字級都在 theme.json，CSS 直接用 `--wp--preset--color--*`、`--wp--preset--font-size--*`（xs、s、m、l、heading-1～4、page-title）。間距、寬度、會隨斷點改變的值留在 `base.css` 的 `--chln-*`。色票 slug 避開 WordPress 通用 class：`text`→`body-text`、`heading`→`heading-text`、`border`→`divider`（`has-text-color` 等是 WordPress 自己會加的 class）；字級 slug 不要「字母＋數字」（`h1` 會被轉成 `h-1`）。
+- **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組｜說明在上，下方四張卡片（991px 以下兩欄、767px 以下一欄；白底細框＋淡陰影、圓角同產品卡片，滑過框線變藍）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem，暫時的示意圖），由 `chln/service-item` 的 `icon` 欄位選。
+- **最新消息**（WordPress 原生文章）：列表 `/news/`（`home.php` → `parts/news-archive.html`，`chln/news-archive`）、單篇（`single.php` → `parts/news-single.html`，`chln/news-single`：日期、標題、內文、上一則｜回列表｜下一則）、首頁區塊 `chln/recent-news`（最新 5 則，沒有文章時整段不顯示）。共用輸出在 `inc/news.php`，樣式在 `assets/css/news.css`。純文字列表、不分類。首頁「下方接行動呼籲的較大留白」從最新品項移到最新消息。文章網址目前是 `/%postname%/`（例如 `/news-sample-3/`）。
 - **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
 
 ## 待辦（依優先順序）
@@ -84,6 +86,7 @@
    - **啟用 FluentSMTP**（Brevo，寄件人 noreply@mail.itsmehenry.com）。本機刻意不啟用，所以 `wp_mail` 的信會被 Local 的 Mailpit 攔下，Gmail 收不到；上線後要實際送出一次表單，確認 Gmail 有收到，並確認信裡和 LINE 的產品縮圖都正常顯示（本機的 .local 圖片外部抓不到）。
    - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
    - 打包 ZIP 前跑完整的 parity 和 interact-check。
+   - **刪掉 5 篇示範消息**（2512～2516，標題開頭「【示範】」），換成實際公告；沒有公告時首頁最新消息區段會自動隱藏。
 
 ## 資料庫裡的修改（不在 git，上線時要搬）
 
@@ -92,6 +95,12 @@
   - about 主圖改用附件 2503（`delivery-truck.webp`）
   - 區塊順序已調整
 - **聯絡我們（555）**：拿掉 `chln/contact-info` 區塊。
+- **最新消息**：
+  - 新頁面「最新消息」（2510，slug `news`），「設定 → 閱讀」的文章頁設為它（`page_for_posts`）。
+  - 首頁（447）在最新品項與行動呼籲之間插入 `<!-- wp:chln/recent-news /-->`（修改前備份 `backups/db-content-2026-10/home-447-before-news.html`）。
+  - 主選單（59）在「關於我們」後加「最新消息」；頁尾選單（60）「關於嘉林」下、「產品介紹」後加「最新消息」。
+  - 首頁四個服務卡片加了 `icon`、`eyebrow`（DISTRIBUTION、SUPPLEMENTS、WEIGHT CARE、OEM）欄位（修改前備份 `backups/db-content-2026-10/home-447-before-service-icons.html`）。
+  - 「Hello world!」（1）移到垃圾桶；5 篇示範消息（2512～2516）上線前刪除。
 - **備份**：修改前的內容在 `backups/db-content-2026-10/`（不進 git）。
 - **主視覺說明的新文案**：只改了區塊的預設值（`hero/block.json`），首頁本身用預設值，不用搬資料庫。
 

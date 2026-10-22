@@ -1,0 +1,286 @@
+/* 最新消息：消息列（列表頁與首頁共用）、列表頁、內頁、首頁區塊。載入順序見 inc/assets.php（base → header → home → contact → drug → news → pages → footer → motion） */
+
+/* 消息列（inc/news.php 的 chln_news_item()）：日期｜標題（列表頁另有摘要）｜箭頭，上下細線；
+   滑過時標題變主色、箭頭右移。767px 以下日期在標題上方 */
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--wp--preset--color--divider);
+  list-style: none;
+}
+
+.news-item {
+  border-top: 1px solid var(--wp--preset--color--divider);
+}
+
+.news-link {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 1.5rem;
+}
+
+.news-date {
+  color: var(--wp--preset--color--primary);
+  font-size: var(--wp--preset--font-size--s);
+  letter-spacing: 0.04em;
+}
+
+.news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.news-title {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.news-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--wp--preset--color--muted);
+  font-size: var(--wp--preset--font-size--s);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.news-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--wp--preset--color--primary);
+  transition: transform 0.2s ease;
+}
+
+.news-link:hover .news-title {
+  color: var(--wp--preset--color--primary);
+}
+
+.news-link:hover .news-arrow {
+  transform: translateX(0.25rem);
+}
+
+.news-empty {
+  padding-block: 3rem;
+  color: var(--wp--preset--color--muted);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .news-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date arrow"
+      "body arrow";
+    gap: 0.25rem 1rem;
+    padding-block: 1.25rem;
+  }
+
+  .news-date {
+    grid-area: date;
+  }
+
+  .news-body {
+    grid-area: body;
+  }
+
+  .news-arrow {
+    grid-area: arrow;
+  }
+}
+
+/* 列表頁（文章頁 /news/）：標題區與產品列表相同（.page-heading-inner，contact.css） */
+
+.news-archive {
+  padding: 0 var(--chln-gutter) 6.25rem;
+}
+
+.news-archive-heading {
+  padding-top: var(--chln-crumb-top);
+}
+
+.news-archive-heading .breadcrumbs {
+  margin-bottom: 1.25rem;
+}
+
+.news-archive-inner {
+  max-width: var(--chln-wide);
+  margin: 0 auto;
+  padding-top: var(--chln-heading-gap);
+}
+
+@media (max-width: 991px) {
+  .news-archive {
+    padding-bottom: 5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .news-archive {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* 內頁：閱讀寬度 50rem；日期與標題下方細線；內文是後台編輯的區塊內容 */
+
+.news-single {
+  padding: 0 var(--chln-gutter) var(--chln-space-16);
+}
+
+.news-single-inner {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding-top: var(--chln-crumb-top);
+}
+
+.news-single-header {
+  margin-block: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--wp--preset--color--divider);
+}
+
+.news-single-title {
+  margin-top: 0.5rem;
+  font-size: var(--wp--preset--font-size--page-title);
+}
+
+.news-single-content {
+  line-height: 1.9;
+}
+
+.news-single-content > * + * {
+  margin-top: 1.25em;
+}
+
+.news-single-content :is(h2, h3, h4) {
+  margin-top: 2em;
+  font-size: var(--wp--preset--font-size--heading-4);
+}
+
+.news-single-content :is(h3, h4) {
+  font-size: var(--wp--preset--font-size--l);
+}
+
+.news-single-content a {
+  color: var(--wp--preset--color--primary);
+  text-decoration: underline;
+}
+
+.news-single-content :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.news-single-content figure {
+  margin-inline: 0;
+}
+
+/* 上一則｜回列表｜下一則；767px 以下上一則、下一則並排，回列表在下方 */
+.news-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--wp--preset--color--divider);
+}
+
+.news-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.news-nav-item.is-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.news-nav-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.news-nav-label {
+  color: var(--wp--preset--color--muted);
+  font-size: var(--wp--preset--font-size--xs);
+}
+
+.news-nav-title {
+  overflow: hidden;
+  font-size: var(--wp--preset--font-size--s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.news-nav-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--wp--preset--color--primary);
+}
+
+a.news-nav-item:hover .news-nav-title {
+  color: var(--wp--preset--color--primary);
+}
+
+@media (max-width: 767px) {
+  .news-nav {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .news-nav-back {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* 首頁最新消息：左邊標題組與按鈕｜右邊消息列（991px 以下上下排列）；下方接行動呼籲，留白比其他區塊大 */
+
+.recent-news {
+  padding: 0 var(--chln-gutter);
+}
+
+.recent-news-inner {
+  max-width: var(--chln-wide);
+  margin: 0 auto;
+  padding-top: var(--chln-section-space);
+  /* 768px 寬約 98px（與其他區塊相同）→ 1440px 寬 144px */
+  padding-bottom: clamp(3.5rem, 2.786rem + 6.905vw, 9rem);
+}
+
+.recent-news-grid {
+  display: grid;
+  grid-template-columns: 14.375rem 1fr;
+  align-items: start;
+  /* 1200px 寬 80px → 1440px 寬 128px */
+  gap: clamp(5rem, 20vw - 10rem, 8rem);
+}
+
+.recent-news-intro {
+  padding-top: 1rem;
+}
+
+.recent-news-cta {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 991px) {
+  .recent-news-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .recent-news-inner {
+    padding-bottom: var(--chln-section-space);
+  }
+}

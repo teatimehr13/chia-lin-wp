@@ -5,7 +5,7 @@
 	"title": "服務項目",
 	"category": "chln",
 	"icon": "list-view",
-	"description": "首頁的服務項目：眉標、標題、說明與服務清單（可增減、排序，編號自動產生）。",
+	"description": "首頁的服務項目：眉標、標題、說明與服務卡片（可增減、排序）。",
 	"textdomain": "chia-lin",
 	"supports": {
 		"html": false,

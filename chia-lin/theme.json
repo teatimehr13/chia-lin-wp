@@ -168,6 +168,16 @@
       "area": "uncategorized"
     },
     {
+      "name": "news-archive",
+      "title": "最新消息列表",
+      "area": "uncategorized"
+    },
+    {
+      "name": "news-single",
+      "title": "最新消息內頁",
+      "area": "uncategorized"
+    },
+    {
       "name": "not-found",
       "title": "找不到頁面（404）",
       "area": "uncategorized"

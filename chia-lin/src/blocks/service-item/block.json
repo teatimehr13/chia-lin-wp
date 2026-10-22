@@ -6,7 +6,7 @@
 	"category": "chln",
 	"icon": "yes",
 	"parent": [ "chln/services" ],
-	"description": "服務項目中的一項：名稱與說明，編號依順序自動產生。",
+	"description": "服務項目中的一張卡片：右上角插圖、左上角英文小標、名稱與說明。",
 	"textdomain": "chia-lin",
 	"supports": {
 		"html": false,
@@ -15,8 +15,10 @@
 		"customClassName": false
 	},
 	"attributes": {
+		"eyebrow": { "type": "string", "role": "content", "default": "" },
 		"title": { "type": "string", "role": "content", "default": "服務名稱" },
-		"summary": { "type": "string", "role": "content", "default": "" }
+		"summary": { "type": "string", "role": "content", "default": "" },
+		"icon": { "type": "string", "enum": [ "", "distribution", "supplement", "weight", "oem" ], "default": "" }
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"

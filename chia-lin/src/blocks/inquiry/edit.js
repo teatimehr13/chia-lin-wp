@@ -3,6 +3,7 @@ import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-edi
 import { PanelBody, TextControl, TextareaControl } from '@wordpress/components';
 import { plainText } from '../../shared/text';
 import { useContact, useInquirySettings } from '../../shared/site';
+import { LineIcon } from '../../shared/icons';
 
 // 與 chln_inquiry_fields() 相同的順序。
 const FIELDS = [
@@ -15,10 +16,10 @@ const FIELDS = [
 
 // 左欄聯絡資訊：內容是網站設定（與 Footer 共用），可直接在畫面上修改。
 const INFOS = [
-	{ key: 'phone', labelKey: 'infoPhoneLabel' },
-	{ key: 'fax', labelKey: 'infoFaxLabel' },
-	{ key: 'email', labelKey: 'infoEmailLabel' },
-	{ key: 'address', labelKey: 'infoAddressLabel' },
+	{ key: 'phone', labelKey: 'infoPhoneLabel', name: __( '電話', 'chia-lin' ) },
+	{ key: 'fax', labelKey: 'infoFaxLabel', name: __( '傳真', 'chia-lin' ) },
+	{ key: 'email', labelKey: 'infoEmailLabel', name: 'Email' },
+	{ key: 'address', labelKey: 'infoAddressLabel', name: __( '地址', 'chia-lin' ) },
 ];
 
 /**
@@ -39,6 +40,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '必填未填的提示', 'chia-lin' ) } help={ __( '送出時必填欄位是空的，框線變紅並在欄位下方顯示這段文字。', 'chia-lin' ) } value={ attributes.requiredError } onChange={ set( 'requiredError' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( 'Email 格式錯誤的提示', 'chia-lin' ) } value={ attributes.emailError } onChange={ set( 'emailError' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '地圖連結文字', 'chia-lin' ) } help={ __( '接在地址下方，以 Google 地圖開啟地址；留空時不顯示。', 'chia-lin' ) } value={ attributes.mapLinkLabel } onChange={ set( 'mapLinkLabel' ) } />
+				</PanelBody>
+				<PanelBody title={ __( '聯絡資訊的標籤', 'chia-lin' ) } initialOpen={ false }>
+					<p>{ __( '畫面上只顯示圖示，標籤給螢幕閱讀器唸出。', 'chia-lin' ) }</p>
+					{ INFOS.map( ( info ) => (
+						<TextControl key={ info.key } __nextHasNoMarginBottom __next40pxDefaultSize label={ info.name } value={ attributes[ info.labelKey ] } onChange={ set( info.labelKey ) } />
+					) ) }
 				</PanelBody>
 				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '數量欄位名稱', 'chia-lin' ) } value={ attributes.qtyLabel } onChange={ set( 'qtyLabel' ) } />
@@ -73,16 +80,16 @@ export default function Edit( { attributes, setAttributes } ) {
 						<ul className="inquiry-contact">
 							{ INFOS.map( ( info ) => (
 								<li key={ info.key }>
-									<RichText { ...plainText } tagName="span" className="inquiry-contact-label" value={ attributes[ info.labelKey ] } onChange={ set( info.labelKey ) } placeholder={ __( '標籤', 'chia-lin' ) } />
-									<RichText { ...plainText } tagName="span" value={ contact[ info.key ] } onChange={ ( value ) => setContact( info.key, value ) } placeholder={ __( '內容（留空不顯示）', 'chia-lin' ) } />
-									{ info.key === 'address' && attributes.mapLinkLabel && (
-										<>
-											<br />
+									<LineIcon name={ info.key } className="inquiry-contact-icon" />
+									<span className="screen-reader-text">{ attributes[ info.labelKey ] }</span>
+									<span className="inquiry-contact-value">
+										<RichText { ...plainText } tagName="span" value={ contact[ info.key ] } onChange={ ( value ) => setContact( info.key, value ) } placeholder={ __( '內容（留空不顯示）', 'chia-lin' ) } />
+										{ info.key === 'address' && attributes.mapLinkLabel && (
 											<a className="inquiry-map-link" href="/">
 												{ attributes.mapLinkLabel } →
 											</a>
-										</>
-									) }
+										) }
+									</span>
 								</li>
 							) ) }
 						</ul>

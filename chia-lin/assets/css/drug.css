@@ -1,4 +1,4 @@
-/* 藥品：列表（全部產品、分類、搜尋）與內頁。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+/* 藥品：列表（全部產品、分類、搜尋）與內頁。載入順序見 inc/assets.php（base → header → home → contact → drug → news → pages → footer → motion） */
 
 /* 藥品列表（全部產品、分類、搜尋）：標題區、分類側欄、件數與排序、卡片、分頁 */
 /* 991px 以下側欄隱藏，改為橫向捲動的分類列 */

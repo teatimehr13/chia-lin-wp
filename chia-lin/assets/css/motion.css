@@ -1,4 +1,4 @@
-/* 動效：進場淡入、圖片放大、按鈕箭頭、減少動態偏好。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+/* 動效：進場淡入、圖片放大、按鈕箭頭、減少動態偏好。載入順序見 inc/assets.php（base → header → home → contact → drug → news → pages → footer → motion） */
 
 /* 動效：只處理動畫狀態（進場：標題擦出、內容浮入；圖片放大、按鈕箭頭） */
 /* <html class="motion-ready"> 才隱藏尚未進場的元素（assets/js/motion.js） */
@@ -117,7 +117,7 @@
   --d: 1.5s;
 }
 
-/* 服務清單：左側文字（說明約 1.4 秒淡入完成）之後，一列一列 */
+/* 服務卡片：標題與說明（約 1.4 秒淡入完成）之後，一張一張 */
 .service-item:nth-child(1) {
   --d: 1.4s;
 }
@@ -167,9 +167,8 @@
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.service-row,
-.service-row::before {
-  transition: background-color 0.25s ease, color 0.25s ease;
+.service-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .button,

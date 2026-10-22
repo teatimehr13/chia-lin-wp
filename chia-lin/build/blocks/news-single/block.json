@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/news-single",
+  "title": "最新消息內頁",
+  "category": "chln",
+  "icon": "media-text",
+  "description": "單篇消息的版面：麵包屑、日期、標題、內文，最下方上一則／下一則與回列表。內容自動產生，這裡只編輯固定文字。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "multiple": false,
+    "reusable": false,
+    "inserter": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "homeLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "首頁"
+    },
+    "prevLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "上一則"
+    },
+    "nextLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "下一則"
+    },
+    "backLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "回列表"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

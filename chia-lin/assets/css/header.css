@@ -1,4 +1,4 @@
-/* Header（含手機選單）。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+/* Header（含手機選單）。載入順序見 inc/assets.php（base → header → home → contact → drug → news → pages → footer → motion） */
 
 /* Header（樣板組件 parts/header.html） */
 /* 固定在頂端；991px 以下選單改為左側 offcanvas，搜尋框移到選單底部 */

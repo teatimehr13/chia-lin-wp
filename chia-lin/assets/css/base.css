@@ -1,5 +1,5 @@
 /* 基礎：無障礙跳轉、設計尺寸變數、基本元素、共用元件（按鈕、區段標題組、搜尋框、麵包屑、藥品卡片） */
-/* 主題 CSS 依區域分成多個檔案，載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+/* 主題 CSS 依區域分成多個檔案，載入順序見 inc/assets.php（base → header → home → contact → drug → news → pages → footer → motion） */
 
 /* 無障礙：跳到主要內容（header.php），平時隱藏，取得焦點時顯示 */
 

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "chln/recent-news",
+  "title": "最新消息",
+  "category": "chln",
+  "icon": "megaphone",
+  "description": "首頁的最新消息：標題列（區段標題組｜按鈕），加上最新幾則消息（日期、標題）。沒有消息時整個區段不顯示。",
+  "textdomain": "chia-lin",
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "role": "content",
+      "default": "news"
+    },
+    "heading": {
+      "type": "string",
+      "role": "content",
+      "default": "最新消息"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "查看全部消息"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "role": "content",
+      "default": "/news/"
+    },
+    "postsToShow": {
+      "type": "number",
+      "default": 5
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
