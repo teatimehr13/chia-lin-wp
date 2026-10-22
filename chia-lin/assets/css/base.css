@@ -215,7 +215,7 @@ button {
   align-items: center;
   height: 2rem;
   overflow: hidden;
-  border: 1px solid var(--wp--preset--color--search-border);
+  border: 1px solid var(--wp--preset--color--field-border);
   border-radius: 62.5rem;
 }
 
@@ -274,7 +274,7 @@ button {
 
 .breadcrumbs a:hover,
 .breadcrumbs [aria-current="page"] {
-  color: var(--wp--preset--color--text-dark);
+  color: var(--wp--preset--color--body-text);
 }
 
 .breadcrumbs-home {

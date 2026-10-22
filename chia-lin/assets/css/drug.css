@@ -132,8 +132,8 @@
   border-radius: 0;
   background-color: transparent;
   background-image:
-    linear-gradient(45deg, transparent 50%, var(--wp--preset--color--caret) 0),
-    linear-gradient(135deg, var(--wp--preset--color--caret) 50%, transparent 0);
+    linear-gradient(45deg, transparent 50%, var(--wp--preset--color--subtle-text) 0),
+    linear-gradient(135deg, var(--wp--preset--color--subtle-text) 50%, transparent 0);
   background-position:
     calc(100% - 1.25rem) calc(50% + 0.125rem),
     calc(100% - 1rem) calc(50% + 0.125rem);
@@ -258,8 +258,8 @@ a.page-numbers:hover {
     display: inline-block;
     padding: 0.5rem 1rem;
     border-radius: 62.5rem;
-    background: var(--wp--preset--color--pill);
-    color: var(--wp--preset--color--pill-text);
+    background: var(--wp--preset--color--surface);
+    color: var(--wp--preset--color--body-text);
     font-size: 0.875rem;
     white-space: nowrap;
   }

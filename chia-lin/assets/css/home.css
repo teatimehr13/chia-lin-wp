@@ -618,9 +618,9 @@
   z-index: 1;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--wp--preset--color--cta-overlay-deep) 86%, transparent) 0%,
-    color-mix(in srgb, var(--wp--preset--color--cta-overlay) 66%, transparent) 40%,
-    color-mix(in srgb, var(--wp--preset--color--cta-overlay) 18%, transparent) 70%,
+    color-mix(in srgb, var(--wp--preset--color--navy) 86%, transparent) 0%,
+    color-mix(in srgb, var(--wp--preset--color--navy) 66%, transparent) 40%,
+    color-mix(in srgb, var(--wp--preset--color--navy) 18%, transparent) 70%,
     transparent 100%
   );
   opacity: 0.9;
