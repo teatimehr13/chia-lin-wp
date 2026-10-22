@@ -5,6 +5,8 @@
  * 清單存在瀏覽器（localStorage，不需登入、不經過伺服器，頁面快取不受影響）；伺服器輸出時清單一律為空
  * （inc/interactivity.php 的初始 state），載入後由 callbacks.init 讀出。送出成功（?inquiry=sent）後清空。
  * 名稱、圖片只用來顯示；表單送出 items[產品 ID]=數量，伺服器以 ID 重新取得名稱（inc/site-info.php）。
+ * 每個品項記錄加入時的語言（state.lang）；在其他語言的頁面開啟時，向 state.itemsUrl（inc/interactivity.php）
+ * 取得該語言的產品 ID、名稱、網址與縮圖後換掉，再存回瀏覽器。
  */
 import { store, getContext } from '@wordpress/interactivity';
 
@@ -30,6 +32,7 @@ const load = () => {
 						title: String( item.title || '' ),
 						url: String( item.url || '' ),
 						image: String( item.image || '' ),
+						lang: String( item.lang || '' ),
 						qty: clampQty( item.qty ),
 					} ) )
 			: [];
@@ -52,7 +55,7 @@ const { state, actions } = store( 'chln/inquiry', {
 		},
 		// Header 連結的無障礙名稱：「詢價清單（3）」
 		get linkLabel() {
-			return `${ getContext().label }（${ state.items.length }）`;
+			return state.labelFormat.replace( '%1$s', getContext().label ).replace( '%2$d', String( state.items.length ) );
 		},
 		get previewItems() {
 			return state.items.slice( 0, PREVIEW );
@@ -99,7 +102,7 @@ const { state, actions } = store( 'chln/inquiry', {
 		add() {
 			const { item } = getContext();
 			if ( ! state.items.some( ( entry ) => entry.id === item.id ) ) {
-				state.items.push( { ...item, qty: 1 } );
+				state.items.push( { ...item, lang: state.lang, qty: 1 } );
 				actions.save();
 			}
 			state.toast.title = item.title;
@@ -156,6 +159,37 @@ const { state, actions } = store( 'chln/inquiry', {
 			clearTimeout( toastTimer );
 			state.toast.visible = false;
 		},
+		// 清單中有其他語言加入的品項時，換成目前語言的版本（相同產品合併數量）
+		*localize() {
+			const others = state.items.filter( ( item ) => item.lang !== state.lang );
+			if ( ! others.length || ! state.itemsUrl ) {
+				return;
+			}
+			const url = new URL( state.itemsUrl );
+			url.searchParams.set( 'ids', others.map( ( item ) => item.id ).join( ',' ) );
+			url.searchParams.set( 'lang', state.lang );
+			let found;
+			try {
+				const response = yield window.fetch( url );
+				found = response.ok ? yield response.json() : [];
+			} catch {
+				return;
+			}
+			const bySource = new Map( found.map( ( entry ) => [ entry.source, entry ] ) );
+			const merged = [];
+			for ( const item of state.items ) {
+				const entry = item.lang === state.lang ? null : bySource.get( item.id );
+				const next = entry ? { ...item, id: entry.id, title: entry.title, url: entry.url, image: entry.image, lang: state.lang } : item;
+				const same = merged.find( ( other ) => other.id === next.id );
+				if ( same ) {
+					same.qty = clampQty( same.qty + next.qty );
+				} else {
+					merged.push( next );
+				}
+			}
+			state.items = merged;
+			actions.save();
+		},
 	},
 	callbacks: {
 		// 頁面上第一個使用這個 store 的區塊執行一次
@@ -169,6 +203,7 @@ const { state, actions } = store( 'chln/inquiry', {
 				state.items = [];
 				actions.save();
 			}
+			actions.localize();
 			// 其他分頁加入或移除時同步
 			window.addEventListener( 'storage', ( event ) => {
 				if ( event.key === KEY ) {

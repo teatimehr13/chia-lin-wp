@@ -128,3 +128,6 @@ msgstr " ("
 
 msgid "）"
 msgstr ")"
+
+msgid "%1$s（%2$d）"
+msgstr "%1$s (%2$d)"

@@ -67,6 +67,7 @@
 - **多語言（進行中，Polylang 免費版）**：中文預設（網址不變）、英文 `/en/`。`inc/i18n.php`：`chln_template_part()` 依語言挑 `parts/*-en.html`、`chln_url()` 把站內路徑換成目前語言的頁面、`chln_home_url()`、頁首語言切換 `chln_language_switcher()`。程式字串英文在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）。地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文、品名用中文版。`chln_drug_count()` 只算目前語言。
   - 已完成：語言設定、英文樣板組件、英文首頁（2522）／聯絡（2523，/en/contact-us/）／消息頁（2524，/en/latest-news/）、英文選單（211、212）、43 個英文藥品分類、5 篇英文示範消息、175 項藥品英文版（網址 /en/drug/…，名稱為「廠牌拼音＋學名＋劑型」，圖片、分類、排序照中文版）。
   - 英文頁面的殘留中文已清掉：產品附圖替代文字改「名稱 image N」、CPT 名稱與分類名稱在英文頁面改用翻譯、頁尾 QR code 替代文字、聯絡頁全形標點。手機 390px 無橫向捲軸（英文數據說明在手機縮成 13px 並可斷字）。
+  - 詢價清單：品項記錄加入時的語言，在另一個語言的頁面開啟時，透過 `/wp-json/chln/v1/inquiry-items` 換成該語言的產品（ID、名稱、網址、縮圖），相同產品合併數量；通知信仍用中文品名。
   - **待辦**：藥品英文是示範稿，醫藥內容（主成分、用法、適應症）與廠牌英文名稱上線前須藥師／嘉林確認：對照表 `backups/db-content-2026-10/drugs-translation-review.csv`（Excel 可開）。後台編輯器未檢查。新增藥品時要在後台另外建立英文版（Polylang「+」）。
 - **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
 
