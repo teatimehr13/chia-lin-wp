@@ -83,7 +83,8 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 				</div>
 			</div>
 		<?php else : ?>
-		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php // 必填檢查由 view.js 處理（novalidate 關掉瀏覽器預設提示）：未填或格式錯誤時框線變紅，欄位下方顯示提示. ?>
+		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate data-required-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['requiredError'] ) ); ?>" data-email-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['emailError'] ) ); ?>">
 			<input type="hidden" name="action" value="chln_inquiry">
 			<?php wp_nonce_field( 'chln_inquiry', 'chln_inquiry_nonce', false ); ?>
 			<?php if ( isset( $chln_messages[ $chln_status ] ) ) : ?>
@@ -124,11 +125,16 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 			<?php foreach ( chln_inquiry_fields() as $chln_name => list( $chln_label_key, $chln_is_required ) ) : ?>
 				<div class="inquiry-field">
 					<label class="inquiry-label" for="inquiry-<?php echo esc_attr( $chln_name ); ?>"><span><?php echo chln_text( $attributes[ $chln_label_key ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php if ( $chln_is_required && $chln_required ) : ?><span class="inquiry-required" aria-hidden="true"><?php echo $chln_required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php endif; ?></label>
-					<?php if ( 'textarea' === $chln_types[ $chln_name ] ) : ?>
-						<textarea class="inquiry-input inquiry-textarea" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>"<?php echo $chln_is_required ? ' required' : ''; ?>></textarea>
-					<?php else : ?>
-						<input class="inquiry-input" type="<?php echo esc_attr( $chln_types[ $chln_name ] ); ?>" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>" autocomplete="<?php echo esc_attr( $chln_auto[ $chln_name ] ); ?>"<?php echo $chln_is_required ? ' required' : ''; ?>>
-					<?php endif; ?>
+					<div class="inquiry-control">
+						<?php if ( 'textarea' === $chln_types[ $chln_name ] ) : ?>
+							<textarea class="inquiry-input inquiry-textarea" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>"<?php echo $chln_is_required ? ' required aria-describedby="inquiry-' . esc_attr( $chln_name ) . '-error"' : ''; ?>></textarea>
+						<?php else : ?>
+							<input class="inquiry-input" type="<?php echo esc_attr( $chln_types[ $chln_name ] ); ?>" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>" autocomplete="<?php echo esc_attr( $chln_auto[ $chln_name ] ); ?>"<?php echo $chln_is_required ? ' required aria-describedby="inquiry-' . esc_attr( $chln_name ) . '-error"' : ''; ?>>
+						<?php endif; ?>
+						<?php if ( $chln_is_required ) : ?>
+							<p class="inquiry-error" id="inquiry-<?php echo esc_attr( $chln_name ); ?>-error" hidden></p>
+						<?php endif; ?>
+					</div>
 				</div>
 			<?php endforeach; ?>
 			<div class="inquiry-trap" aria-hidden="true">

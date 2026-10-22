@@ -138,6 +138,16 @@
       "role": "content",
       "default": "送出"
     },
+    "requiredError": {
+      "type": "string",
+      "role": "content",
+      "default": "請填寫此欄位。"
+    },
+    "emailError": {
+      "type": "string",
+      "role": "content",
+      "default": "Email 格式不正確，例如 name@example.com。"
+    },
     "invalidMessage": {
       "type": "string",
       "role": "content",
@@ -150,5 +160,6 @@
     }
   },
   "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
   "render": "file:./render.php"
 }

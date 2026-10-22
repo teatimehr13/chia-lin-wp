@@ -36,6 +36,8 @@ export default function Edit( { attributes, setAttributes } ) {
 			<InspectorControls>
 				<PanelBody title={ __( '表單', 'chia-lin' ) }>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '必填標記', 'chia-lin' ) } value={ requiredLabel } onChange={ set( 'requiredLabel' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '必填未填的提示', 'chia-lin' ) } help={ __( '送出時必填欄位是空的，框線變紅並在欄位下方顯示這段文字。', 'chia-lin' ) } value={ attributes.requiredError } onChange={ set( 'requiredError' ) } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( 'Email 格式錯誤的提示', 'chia-lin' ) } value={ attributes.emailError } onChange={ set( 'emailError' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '地圖連結文字', 'chia-lin' ) } help={ __( '接在地址下方，以 Google 地圖開啟地址；留空時不顯示。', 'chia-lin' ) } value={ attributes.mapLinkLabel } onChange={ set( 'mapLinkLabel' ) } />
 				</PanelBody>
 				<PanelBody title={ __( '詢價清單', 'chia-lin' ) }>
@@ -100,11 +102,13 @@ export default function Edit( { attributes, setAttributes } ) {
 										</span>
 									) }
 								</label>
-								{ field.type === 'textarea' ? (
-									<textarea className="inquiry-input inquiry-textarea" id={ `inquiry-${ field.name }` } readOnly></textarea>
-								) : (
-									<input className="inquiry-input" type={ field.type } id={ `inquiry-${ field.name }` } readOnly />
-								) }
+								<div className="inquiry-control">
+									{ field.type === 'textarea' ? (
+										<textarea className="inquiry-input inquiry-textarea" id={ `inquiry-${ field.name }` } readOnly></textarea>
+									) : (
+										<input className="inquiry-input" type={ field.type } id={ `inquiry-${ field.name }` } readOnly />
+									) }
+								</div>
 							</div>
 						) ) }
 						<div className="inquiry-trap" aria-hidden="true">

@@ -41,9 +41,12 @@
 		"emailLabel": { "type": "string", "role": "content", "default": "Email" },
 		"messageLabel": { "type": "string", "role": "content", "default": "留言及問題" },
 		"submitLabel": { "type": "string", "role": "content", "default": "送出" },
-		"invalidMessage": { "type": "string", "role": "content", "default": "請完整填寫所有欄位，並確認 Email 格式正確。" },
+		"requiredError": { "type": "string", "role": "content", "default": "請填寫此欄位。" },
+		"emailError": { "type": "string", "role": "content", "default": "Email 格式不正確，例如 name@example.com。" },
+		"invalidMessage":{ "type": "string", "role": "content", "default": "請完整填寫所有欄位，並確認 Email 格式正確。" },
 		"errorMessage": { "type": "string", "role": "content", "default": "送出失敗，請重新整理頁面後再試一次。" }
 	},
 	"editorScript": "file:./index.js",
+	"viewScriptModule": "file:./view.js",
 	"render": "file:./render.php"
 }
