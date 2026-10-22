@@ -3,7 +3,7 @@
  * 網站 Header：Logo、主選單（含產品分類下拉）、搜尋、語言切換（inc/i18n.php）；991px 以下改為左側 offcanvas 選單.
  *
  * 搜尋：放大鏡按鈕開啟原生 popover（Header 下方展開的搜尋列）；開關、Esc、點外面關閉與焦點由瀏覽器處理，不需要腳本.
- * 991px 以下不顯示放大鏡，搜尋在 offcanvas 選單底部.
+ * 991px 以下：放大鏡與詢價清單留在 Header，語言切換移到 offcanvas 選單底部.
  *
  * 保留 data-nav-* 與 aria 屬性（assets/js/navigation.js 依此運作），edit.js 輸出相同結構.
  *
@@ -59,8 +59,8 @@ $chln_menu        = wp_nav_menu(
 		<nav class="primary-nav" id="primary-nav" data-nav-panel aria-label="<?php esc_attr_e( '主要導覽', 'chia-lin' ); ?>">
 			<button class="primary-nav-close" type="button" data-nav-close aria-label="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 			<?php echo $chln_menu; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<div class="offcanvas-search">
-				<?php echo chln_search_form( 'search-form search-form-offcanvas', $chln_placeholder ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<div class="offcanvas-lang">
+				<?php echo chln_language_switcher(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inc/i18n.php 已跳脫. ?>
 			</div>
 		</nav>
 		<?php echo chln_language_switcher(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inc/i18n.php 已跳脫. ?>
@@ -101,7 +101,7 @@ $chln_menu        = wp_nav_menu(
 				</div>
 			</div>
 		<?php endif; ?>
-		<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="<?php echo esc_attr( $chln_open ); ?>" data-label-open="<?php echo esc_attr( $chln_open ); ?>" data-label-close="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+		<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="<?php echo esc_attr( $chln_open ); ?>" data-label-open="<?php echo esc_attr( $chln_open ); ?>" data-label-close="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_line_icon( 'menu', 'nav-toggle-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		<button class="nav-scrim" type="button" data-nav-scrim tabindex="-1" aria-label="<?php echo esc_attr( $chln_close ); ?>"></button>
 	</div>
 	<div class="header-search" id="header-search" popover>

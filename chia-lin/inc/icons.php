@@ -48,6 +48,7 @@ function chln_line_icon( $name, $css_class = '' ) {
 		'email'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 		'address' => '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
 		'search'  => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+		'menu'    => '<path d="M4 7h16M4 12h16M4 17h16"/>',
 		'inquiry' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
 	);
 	if ( ! isset( $icons[ $name ] ) ) {

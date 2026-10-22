@@ -94,6 +94,7 @@ const LINE_ICONS = {
 			<circle cx="12" cy="9.5" r="2.5" />
 		</>
 	),
+	menu: <path d="M4 7h16M4 12h16M4 17h16" />,
 	search: (
 		<>
 			<circle cx="11" cy="11" r="7" />

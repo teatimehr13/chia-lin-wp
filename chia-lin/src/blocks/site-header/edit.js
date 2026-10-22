@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, URLInput } from '@wordpress/block-editor';
 import { PanelBody, TextControl, Notice } from '@wordpress/components';
 import { useMenuTree, preventNavigation } from '../../shared/menu';
-import { SiteLogo, SearchForm } from '../../shared/site';
+import { SiteLogo } from '../../shared/site';
 import { Icon, LineIcon } from '../../shared/icons';
 
 // 與 render.php 的 item_classes 相同。
@@ -93,7 +93,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
 						label={ __( '搜尋框提示文字', 'chia-lin' ) }
-						help={ __( '顯示在點放大鏡後展開的搜尋列，以及手機選單底部的搜尋框。', 'chia-lin' ) }
+						help={ __( '顯示在點放大鏡後展開的搜尋列。', 'chia-lin' ) }
 						value={ searchPlaceholder }
 						onChange={ ( value ) => setAttributes( { searchPlaceholder: value } ) }
 					/>
@@ -120,9 +120,6 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							<Icon name="close" />
 						</button>
 						<PrimaryMenu items={ items } isOpen={ isSelected } />
-						<div className="offcanvas-search">
-							<SearchForm className="search-form search-form-offcanvas" placeholder={ searchPlaceholder } />
-						</div>
 					</nav>
 					<button className="header-search-toggle" type="button" aria-label={ __( '搜尋', 'chia-lin' ) }>
 						<LineIcon name="search" className="header-search-icon" />
@@ -134,7 +131,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						</a>
 					</div>
 					<button className="nav-toggle" type="button" data-nav-toggle aria-expanded={ isSelected } aria-label={ __( '開啟主選單', 'chia-lin' ) }>
-						<Icon name="menu" />
+						<LineIcon name="menu" className="nav-toggle-icon" />
 					</button>
 					<button className="nav-scrim" type="button" data-nav-scrim tabIndex="-1" aria-label={ __( '關閉主選單', 'chia-lin' ) }></button>
 				</div>

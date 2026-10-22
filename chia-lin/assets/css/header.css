@@ -59,7 +59,7 @@
 .primary-nav-close,
 .nav-toggle,
 .nav-scrim,
-.offcanvas-search,
+.offcanvas-lang,
 .nav-trigger-icon {
   display: none;
 }
@@ -180,9 +180,10 @@
   color: var(--wp--preset--color--primary);
 }
 
-/* 放大鏡、詢價清單：線條圖示（chln_line_icon()，同聯絡資訊），圖形約 22px；線比聯絡資訊（1.6）細 */
+/* 放大鏡、詢價清單（與手機的選單按鈕）：線條圖示（chln_line_icon()，同聯絡資訊），圖形約 22px；線比聯絡資訊（1.6）細 */
 .header-search-icon,
-.header-inquiry-icon {
+.header-inquiry-icon,
+.nav-toggle-icon {
   width: 1.75rem;
   height: 1.75rem;
   stroke-width: 1.25;
@@ -507,12 +508,17 @@
     grid-template-columns: 1fr;
   }
 
-  .lang-switch {
-    margin: 0 0.75rem 0 0;
+  /* 語言切換移到 offcanvas 選單底部（.offcanvas-lang） */
+  .site-header-inner > .lang-switch {
+    display: none;
+  }
+
+  .header-search-toggle {
+    margin-left: 0;
   }
 
   .header-inquiry {
-    margin: 0 0.5rem 0 0;
+    margin: 0;
   }
 
   .inquiry-toast {
@@ -522,24 +528,17 @@
     width: auto;
   }
 
-  .header-search-toggle,
-  .header-search {
-    display: none;
-  }
-
+  /* 與詢價清單同大小（2.5rem 框、線條圖示） */
   .nav-toggle {
-    display: flex;
-    align-items: center;
-    width: 1.875rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
     height: 2.5rem;
+    margin-right: -0.5rem;
     padding: 0;
     border: 0;
     background: transparent;
-  }
-
-  .nav-toggle svg {
-    width: 1.875rem;
-    height: auto;
+    color: var(--wp--preset--color--heading-text);
   }
 
   .primary-nav {
@@ -691,15 +690,20 @@
     text-decoration: none;
   }
 
-  .offcanvas-search {
+  .offcanvas-lang {
     display: block;
-    padding: 1rem;
+    padding: 1rem 1.25rem;
     background: var(--wp--preset--color--surface);
   }
 
-  .search-form-offcanvas {
-    height: 2.25rem;
-    border-color: var(--wp--preset--color--divider);
+  .offcanvas-lang .lang-switch-link:not(.is-current) {
     background: var(--wp--preset--color--white);
+  }
+}
+
+/* 600px 以下 WordPress 管理列不固定（見上方），搜尋列只要讓出 Header 的高度 */
+@media (max-width: 600px) {
+  .header-search {
+    top: 5rem;
   }
 }
