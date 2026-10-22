@@ -33,11 +33,15 @@ add_filter(
 /**
  * 區塊文字欄位輸出：RichText 只允許純文字與換行.
  *
+ * 英文在 <br> 前補一個空格：手機版標題會隱藏 <br>（home.css），
+ * 沒空格時前後兩個字會黏在一起（channels,<br>a → channels,a）；桌機換行前的空格看不見。中文不受影響.
+ *
  * @param string $value 欄位值.
  * @return string
  */
 function chln_text( $value ) {
-	return wp_kses( (string) $value, array( 'br' => array() ) );
+	$html = wp_kses( (string) $value, array( 'br' => array() ) );
+	return preg_replace( '/(?<=[!-~])(<br\s*\/?>)(?=[!-~])/', ' $1', $html );
 }
 
 /**
