@@ -148,11 +148,12 @@ function chln_term_url( $term ) {
 /**
  * 第一層藥品分類（依名稱排序），含各自的子分類.
  *
+ * @param string $lang 語言代碼（編輯器預覽用）；空字串為目前語言.
  * @return array<int,array{term:WP_Term,children:WP_Term[]}>
  */
-function chln_drug_category_tree() {
+function chln_drug_category_tree( $lang = '' ) {
 	$parents = get_terms(
-		array(
+		chln_lang_args( $lang ) + array(
 			'taxonomy'   => 'drug_category',
 			'parent'     => 0,
 			'orderby'    => 'name',
@@ -165,7 +166,7 @@ function chln_drug_category_tree() {
 	$tree = array();
 	foreach ( $parents as $parent ) {
 		$children = get_terms(
-			array(
+			chln_lang_args( $lang ) + array(
 				'taxonomy'   => 'drug_category',
 				'parent'     => $parent->term_id,
 				'orderby'    => 'name',
@@ -287,11 +288,12 @@ function chln_drug_gallery_ids( $post_id ) {
 /**
  * 已發布的藥品數（只算目前語言：Polylang 會依語言篩選查詢；wp_count_posts() 會把各語言加總）.
  *
+ * @param string $lang 語言代碼（編輯器預覽用）；空字串為目前語言.
  * @return int
  */
-function chln_drug_count() {
+function chln_drug_count( $lang = '' ) {
 	$query = new WP_Query(
-		array(
+		chln_lang_args( $lang ) + array(
 			'post_type'              => 'drug',
 			'post_status'            => 'publish',
 			'posts_per_page'         => 1,
@@ -398,10 +400,15 @@ add_action(
 						'type'    => 'boolean',
 						'default' => false,
 					),
+					'lang'     => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 				),
 				'callback'            => static function ( WP_REST_Request $request ) {
+					$lang     = (string) $request['lang'];
 					$ids      = get_posts(
-						array(
+						chln_lang_args( $lang ) + array(
 							'post_type'      => 'drug',
 							'posts_per_page' => max( 1, min( 24, (int) $request['per_page'] ) ),
 							'fields'         => 'ids',
@@ -411,7 +418,7 @@ add_action(
 					);
 					$response = rest_ensure_response( array_map( $request['detail'] ? 'chln_drug_preview' : 'chln_drug_preview_card', $ids ) );
 					// 已發布的藥品總數：編輯器預覽分頁用.
-					$response->header( 'X-Chln-Total', (string) chln_drug_count() );
+					$response->header( 'X-Chln-Total', (string) chln_drug_count( $lang ) );
 					return $response;
 				},
 			)
@@ -422,9 +429,15 @@ add_action(
 			array(
 				'methods'             => 'GET',
 				'permission_callback' => '__return_true',
-				'callback'            => static function () {
+				'args'                => array(
+					'lang' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+				'callback'            => static function ( WP_REST_Request $request ) {
 					$tree = array();
-					foreach ( chln_drug_category_tree() as $node ) {
+					foreach ( chln_drug_category_tree( (string) $request['lang'] ) as $node ) {
 						$tree[] = array(
 							'id'       => $node['term']->term_id,
 							'name'     => $node['term']->name,

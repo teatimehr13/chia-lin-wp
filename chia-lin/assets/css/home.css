@@ -666,13 +666,17 @@
   z-index: 2;
 }
 
+/* 有連結層時（前台）文字區讓點擊穿過到連結層；編輯器沒有連結層，文字可直接編輯 */
+.cta-cover ~ .cta-content {
+  pointer-events: none;
+}
+
 .cta-content {
   display: flex;
   position: relative;
   z-index: 3;
   flex-direction: column;
   align-items: flex-start;
-  pointer-events: none;
   text-shadow: 0 1px 12px color-mix(in srgb, var(--wp--preset--color--navy) 45%, transparent);
 }
 

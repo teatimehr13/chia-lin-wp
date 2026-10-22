@@ -37,6 +37,21 @@ function chln_default_lang() {
 }
 
 /**
+ * 指定語言的查詢參數（WP_Query、get_terms 的 lang，Polylang 會依此過濾）；空字串或不存在的語言不加，沿用目前語言.
+ * 用在沒有「目前語言」的 REST 請求，例如編輯器預覽（/chln/v1/drugs?lang=en）.
+ *
+ * @param string $lang 語言代碼.
+ * @return array{lang?: string}
+ */
+function chln_lang_args( $lang ) {
+	$lang = sanitize_key( (string) $lang );
+	if ( '' === $lang || ! function_exists( 'pll_languages_list' ) || ! in_array( $lang, pll_languages_list(), true ) ) {
+		return array();
+	}
+	return array( 'lang' => $lang );
+}
+
+/**
  * 各選單位置在各語言指定的選單（Polylang「選單」設定），例如 primary → { zh: 59, en: 211 }；沒有 Polylang 時為空.
  *
  * @return array<string, array<string, int>>
@@ -256,6 +271,7 @@ add_action(
 /**
  * REST 文章列表依 ?lang= 過濾：Polylang 免費版的編輯器已自動在請求加上 lang（目前編輯的語言），
  * 但伺服器端只有付費版才處理。補上後，編輯器裡最新消息、產品等預覽只列同語言的內容.
+ * 主題的預覽另外帶 chln_lang 並優先採用：網站編輯器沒有文章語言，Polylang 會再附加 lang=預設語言，蓋掉主題帶的 lang.
  */
 add_action(
 	'rest_api_init',
@@ -270,11 +286,7 @@ add_action(
 			add_filter(
 				'rest_' . $post_type . '_query',
 				static function ( $args, $request ) {
-					$lang = sanitize_key( (string) $request['lang'] );
-					if ( $lang && in_array( $lang, pll_languages_list(), true ) ) {
-						$args['lang'] = $lang;
-					}
-					return $args;
+					return chln_lang_args( (string) ( $request['chln_lang'] ?? $request['lang'] ) ) + $args;
 				},
 				10,
 				2

@@ -20,6 +20,22 @@ function chln_news_url() {
 }
 
 /**
+ * 各語言的消息列表頁標題（麵包屑用），給編輯器預覽：{ zh: '最新消息', en: 'News' }.
+ *
+ * @return array<string, string>
+ */
+function chln_editor_news_titles() {
+	$page = (int) get_option( 'page_for_posts' );
+	if ( ! $page ) {
+		return array();
+	}
+	if ( ! function_exists( 'pll_get_post_translations' ) ) {
+		return array( chln_default_lang() => get_the_title( $page ) );
+	}
+	return array_map( 'get_the_title', pll_get_post_translations( $page ) );
+}
+
+/**
  * 消息日期（2026.10.22）.
  *
  * @param int $post_id 文章 ID.

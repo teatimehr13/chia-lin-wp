@@ -4,11 +4,14 @@
 import { useEntityRecords } from '@wordpress/core-data';
 import { decodeEntities } from '@wordpress/html-entities';
 import { Icon } from './icons';
+import { useEditingLang } from './lang';
 
-/** 最新幾則已發布的文章。 */
+/** 最新幾則已發布的文章（正在編輯的語言）。 */
 export function useNews( perPage ) {
+	const lang = useEditingLang();
 	const { records } = useEntityRecords( 'postType', 'post', {
 		per_page: perPage,
+		chln_lang: lang,
 		status: 'publish',
 		_fields: 'id,date,title,excerpt',
 	} );

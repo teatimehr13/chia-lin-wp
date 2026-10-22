@@ -6,13 +6,15 @@ import { decodeEntities } from '@wordpress/html-entities';
 import { Breadcrumbs } from '../../shared/drug';
 import { preventNavigation } from '../../shared/menu';
 import { Icon } from '../../shared/icons';
+import { editorData, useEditingLang } from '../../shared/lang';
 
 /**
  * 與 render.php 相同的結構，以最新一則消息預覽。
  */
 export default function Edit( { attributes, setAttributes } ) {
 	const { homeLabel, prevLabel, nextLabel, backLabel } = attributes;
-	const { records } = useEntityRecords( 'postType', 'post', { per_page: 2, status: 'publish', _fields: 'id,date,title,content' } );
+	const lang = useEditingLang();
+	const { records } = useEntityRecords( 'postType', 'post', { per_page: 2, status: 'publish', chln_lang: lang, _fields: 'id,date,title,content' } );
 	const post = records?.[ 0 ];
 	const older = records?.[ 1 ];
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
@@ -33,7 +35,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<article { ...useBlockProps( { className: 'news-single' } ) } onClickCapture={ preventNavigation }>
 				<div className="news-single-inner">
-					<Breadcrumbs items={ [ { label: homeLabel, url: '/' }, { label: __( '最新消息', 'chia-lin' ), url: '/' }, { label: title, url: '' } ] } />
+					<Breadcrumbs items={ [ { label: homeLabel, url: '/' }, { label: editorData().newsTitles?.[ lang ] || __( '最新消息', 'chia-lin' ), url: '/' }, { label: title, url: '' } ] } />
 					<header className="news-single-header">
 						<time className="news-date has-en-font-family">{ ( post?.date || '' ).slice( 0, 10 ).replaceAll( '-', '.' ) }</time>
 						<h1 className="news-single-title">{ title }</h1>

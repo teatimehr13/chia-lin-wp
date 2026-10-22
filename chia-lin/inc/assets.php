@@ -99,6 +99,7 @@ add_action(
 					'postLang'    => chln_editor_post_lang(),
 					'menus'       => (object) chln_language_menus(),
 					'translated'  => (object) chln_editor_translated_settings(),
+					'newsTitles'  => (object) chln_editor_news_titles(),
 				)
 			) . ';'
 		);
