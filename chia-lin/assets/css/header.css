@@ -180,10 +180,10 @@
   color: var(--wp--preset--color--primary);
 }
 
-/* 與詢價清單圖示（.header-inquiry-icon）同大小 */
+/* 與詢價清單圖示看起來一樣大：放大鏡的圖形填滿整個 viewBox，詢價圖示四周有留白（22px 框內實際約 18px 高），所以放大鏡框設 18px */
 .header-search-icon {
-  width: 1.375rem;
-  height: 1.375rem;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 /* 搜尋列：固定在 Header 正下方（Header 高 5rem，登入時再讓出管理列） */
