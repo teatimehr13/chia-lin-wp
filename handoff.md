@@ -56,6 +56,7 @@
 6. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
+   - **啟用 FluentSMTP**（Brevo，寄件人 noreply@mail.itsmehenry.com）。本機刻意不啟用，所以 `wp_mail` 的信會被 Local 的 Mailpit 攔下，Gmail 收不到；上線後要實際送出一次表單，確認 Gmail 有收到，並確認信裡和 LINE 的產品縮圖都正常顯示（本機的 .local 圖片外部抓不到）。
    - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
    - 打包 ZIP 前跑完整的 parity 和 interact-check。
 

@@ -34,7 +34,8 @@ function chln_inquiry_statuses() {
 /**
  * 主題詢價表單送出後：建立詢價紀錄並推播 LINE.
  *
- * @param array $data company（單位名稱）、name、phone、email、message、drug（詢價清單「名稱 × 數量、…」，沒有時為空）、source（送出頁面網址）.
+ * @param array $data company（單位名稱）、name、phone、email、message、drug（詢價清單「名稱 × 數量、…」，沒有時為空）、
+ *                    items（詢價清單：title、qty、image 縮圖網址）、source（送出頁面網址）.
  */
 function chln_inquiry_record( $data ) {
 	$data    = wp_parse_args(
@@ -46,6 +47,7 @@ function chln_inquiry_record( $data ) {
 			'email'   => '',
 			'message' => '',
 			'drug'    => '',
+			'items'   => array(),
 			'source'  => '',
 		)
 	);
@@ -85,6 +87,7 @@ function chln_inquiry_record( $data ) {
 
 	chln_inquiry_line_card(
 		array(
+			'items'   => is_array( $data['items'] ) ? $data['items'] : array(),
 			'drug'    => $drug,
 			'company' => $company,
 			'name'    => $name,

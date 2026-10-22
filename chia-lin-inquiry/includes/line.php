@@ -128,11 +128,87 @@ function chln_inquiry_line_row( $label, $value ) {
 }
 
 /**
- * 新詢價通知卡片（與原 WPCode 片段相同的版面）.
+ * 詢價品項清單：每項一列 48px 縮圖＋「名稱 × 數量」；最多列 10 項，其餘以「另 N 項」帶過（Flex 訊息有 30KB 上限）.
+ * LINE 只接受 https 的 JPEG／PNG，其他格式或沒有精選圖片時顯示灰底方塊.
  *
- * @param array $data drug、company、name、email、phone、message.
+ * @param array $items title、qty、image.
+ * @return array
+ */
+function chln_inquiry_line_items( $items ) {
+	$max      = 10;
+	$contents = array(
+		array(
+			'type'  => 'text',
+			'text'  => '品項',
+			'size'  => 'sm',
+			'color' => '#777777',
+		),
+	);
+	foreach ( array_slice( $items, 0, $max ) as $item ) {
+		$image = (string) ( $item['image'] ?? '' );
+		$thumb = str_starts_with( $image, 'https://' ) && preg_match( '/\.(jpe?g|png)$/i', (string) wp_parse_url( $image, PHP_URL_PATH ) )
+			? array(
+				'type'        => 'image',
+				'url'         => $image,
+				'size'        => 'full',
+				'aspectMode'  => 'cover',
+				'aspectRatio' => '1:1',
+			)
+			: array(
+				'type' => 'filler',
+			);
+
+		$contents[] = array(
+			'type'     => 'box',
+			'layout'   => 'horizontal',
+			'spacing'  => 'md',
+			'margin'   => 'sm',
+			'contents' => array(
+				array(
+					'type'            => 'box',
+					'layout'          => 'vertical',
+					'width'           => '48px',
+					'height'          => '48px',
+					'flex'            => 0,
+					'backgroundColor' => '#f2f2f2',
+					'borderColor'     => '#e5e5e5',
+					'borderWidth'     => '1px',
+					'contents'        => array( $thumb ),
+				),
+				array(
+					'type'    => 'text',
+					'text'    => chln_inquiry_line_clean( $item['title'] ?? '', 60 ) . ' × ' . absint( $item['qty'] ?? 1 ),
+					'size'    => 'md',
+					'color'   => '#111111',
+					'wrap'    => true,
+					'gravity' => 'center',
+				),
+			),
+		);
+	}
+	if ( count( $items ) > $max ) {
+		$contents[] = array(
+			'type'   => 'text',
+			'text'   => sprintf( '…另 %d 項，詳見信件或後台', count( $items ) - $max ),
+			'size'   => 'sm',
+			'color'  => '#777777',
+			'margin' => 'sm',
+		);
+	}
+	return array(
+		'type'     => 'box',
+		'layout'   => 'vertical',
+		'contents' => $contents,
+	);
+}
+
+/**
+ * 新詢價通知卡片（與原 WPCode 片段相同的版面；有詢價清單時品項改為縮圖清單）.
+ *
+ * @param array $data items、drug、company、name、email、phone、message.
  */
 function chln_inquiry_line_card( $data ) {
+	$items   = array_values( (array) ( $data['items'] ?? array() ) );
 	$message = chln_inquiry_line_clean( $data['message'] ?? '', 50 );
 	$bubble  = array(
 		'type'   => 'bubble',
@@ -175,7 +251,7 @@ function chln_inquiry_line_card( $data ) {
 					'type'   => 'separator',
 					'margin' => 'md',
 				),
-				chln_inquiry_line_row( '品項', chln_inquiry_line_clean( $data['drug'] ?? '未指定品項', 200 ) ),
+				$items ? chln_inquiry_line_items( $items ) : chln_inquiry_line_row( '品項', chln_inquiry_line_clean( $data['drug'] ?? '未指定品項', 200 ) ),
 				chln_inquiry_line_row( '單位', chln_inquiry_line_clean( $data['company'] ?? '', 80 ) ),
 				chln_inquiry_line_row( '客戶', chln_inquiry_line_clean( $data['name'] ?? '未具名', 80 ) ),
 				chln_inquiry_line_row( 'Email', chln_inquiry_line_clean( $data['email'] ?? '未留', 120 ) ),

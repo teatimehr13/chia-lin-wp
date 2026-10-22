@@ -176,6 +176,7 @@ function chln_handle_inquiry() {
 		$data['items'][] = array(
 			'title' => get_the_title( $drug_id ),
 			'qty'   => min( 9999, max( 1, absint( $qty ) ) ),
+			'image' => (string) get_the_post_thumbnail_url( $drug_id, 'thumbnail' ),
 		);
 		if ( count( $data['items'] ) >= 50 ) {
 			break;
@@ -212,7 +213,7 @@ function chln_handle_inquiry() {
 	 * 詢價表單送出成功後.
 	 *
 	 * @param array $data company（單位名稱，選填）、name、phone、email、message、
-	 *                    items（詢價清單：title、qty）、drug（清單的一行文字「名稱 × 數量、…」，沒有時為空字串）、source（送出頁面網址）.
+	 *                    items（詢價清單：title、qty、image 縮圖網址，沒有精選圖片時為空字串）、drug（清單的一行文字「名稱 × 數量、…」，沒有時為空字串）、source（送出頁面網址）.
 	 */
 	do_action( 'chln_inquiry_submitted', $data );
 
@@ -231,13 +232,18 @@ function chln_inquiry_email( $data ) {
 	$row  = static function ( $label, $value ) {
 		return '<tr><td style="width:110px;padding:12px 0;border-bottom:1px solid #eeeeee;color:#777777;font-size:14px;vertical-align:top;">' . esc_html( $label ) . '</td><td style="padding:12px 0;border-bottom:1px solid #eeeeee;color:#111111;font-size:15px;line-height:1.7;vertical-align:top;">' . $value . '</td></tr>';
 	};
+	// 每個品項一列：56px 縮圖（沒有精選圖片時為灰底方塊）＋名稱 × 數量.
 	$items = array_map(
 		static function ( $item ) {
-			return esc_html( $item['title'] ) . '　×　<strong>' . esc_html( (string) $item['qty'] ) . '</strong>';
+			$thumb = empty( $item['image'] )
+				? '<div style="width:56px;height:56px;background:#f2f2f2;border:1px solid #e5e5e5;"></div>'
+				: '<img src="' . esc_url( $item['image'] ) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:cover;border:1px solid #e5e5e5;">';
+			return '<tr><td style="width:56px;padding:4px 12px 4px 0;vertical-align:middle;">' . $thumb . '</td>'
+				. '<td style="padding:4px 0;color:#111111;font-size:15px;line-height:1.5;vertical-align:middle;">' . esc_html( $item['title'] ) . '　×　<strong>' . esc_html( (string) $item['qty'] ) . '</strong></td></tr>';
 		},
 		(array) ( $data['items'] ?? array() )
 	);
-	$rows  = ( $items ? $row( __( '詢價品項', 'chia-lin' ), implode( '<br>', $items ) ) : '' )
+	$rows  = ( $items ? $row( __( '詢價品項', 'chia-lin' ), '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">' . implode( '', $items ) . '</table>' ) : '' )
 		. ( empty( $data['company'] ) ? '' : $row( __( '單位名稱', 'chia-lin' ), esc_html( $data['company'] ) ) )
 		. $row( __( '姓名', 'chia-lin' ), '<strong>' . esc_html( $data['name'] ) . '</strong>' )
 		. $row( __( '聯絡電話', 'chia-lin' ), esc_html( $data['phone'] ) )
