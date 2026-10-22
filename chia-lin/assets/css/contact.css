@@ -1,6 +1,7 @@
 /* 聯絡我們：頁面標題、詢價與聯絡（左：說明與聯絡資訊；右：詢價表單）。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
 
-/* 聯絡我們：頁面標題（英文眉標＋標題，與首頁區塊標題組相同；下方一條細線，寬度與內容寬相同） */
+/* 頁面標題（聯絡我們的「頁面標題」區塊、藥品列表的標題區共用）：英文眉標＋標題，與首頁區塊標題組相同；
+   下方一條細線，寬度與內容寬相同；標題到細線固定 2rem */
 
 .page-heading {
   padding: 0 var(--chln-gutter);
@@ -9,7 +10,7 @@
 .page-heading-inner {
   max-width: var(--chln-wide);
   margin: 0 auto;
-  padding-block: clamp(3rem, 1.9rem + 4.6vw, 5rem) clamp(2.5rem, 1.7rem + 3.3vw, 4rem);
+  padding-block: clamp(3rem, 1.9rem + 4.6vw, 5rem) 2rem;
   border-bottom: 1px solid var(--wp--preset--color--border);
 }
 
@@ -47,7 +48,7 @@
   gap: 5rem;
   max-width: var(--chln-wide);
   margin: 0 auto;
-  padding-block: 5rem var(--chln-section-space);
+  padding-block: var(--chln-heading-gap) var(--chln-section-space);
 }
 
 /* 左欄：說明與聯絡資訊 */
@@ -387,10 +388,6 @@ a.inquiry-item-name:hover {
 }
 
 @media (max-width: 767px) {
-  .inquiry-inner {
-    padding-top: 3rem;
-  }
-
   .inquiry-field {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
