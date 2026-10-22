@@ -77,6 +77,7 @@
    - Swiper 改成 npm 引入、打包成 Script Module。
    - 確認 parity 和 interact-check 怎麼處理 Interactivity API「只在前台有狀態」的元素（頁首圖示、通知、預覽一開始都是隱藏的）。
    - 更新 `STARTER.md` 和轉換規範，規則見「起手專案規則」。
+   - 起手專案定一份固定 slug（每個專案只改值、不改名，共用元件只引用這些）：顏色 `primary`、`primary-dark`、`body-text`、`muted`、`divider`、`surface`、`white`、`black`、`error`；字級 `xs`、`s`、`m`、`l`、`heading-1`～`heading-4`、`page-title`。命名規則（避開 `text`／`heading`／`border`／`link`／`background`，不用「字母＋數字」）寫進 `STARTER.md`。
 6. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
