@@ -192,6 +192,13 @@
   border-color: transparent;
 }
 
+/* 第一頁的上一頁、最後一頁的下一頁：停用 */
+.page-numbers.is-disabled {
+  color: var(--wp--preset--color--muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 a.page-numbers:hover {
   border-color: var(--wp--preset--color--primary);
   color: var(--wp--preset--color--primary);

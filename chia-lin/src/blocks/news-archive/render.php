@@ -13,17 +13,6 @@
 defined( 'ABSPATH' ) || exit;
 
 $chln_heading = wp_strip_all_tags( (string) $attributes['heading'] );
-$chln_pages   = paginate_links(
-	array(
-		'type'      => 'array',
-		'mid_size'  => 2,
-		'end_size'  => 1,
-		'prev_text' => esc_html( wp_strip_all_tags( (string) $attributes['prevLabel'] ) ),
-		'next_text' => esc_html( wp_strip_all_tags( (string) $attributes['nextLabel'] ) ),
-	)
-);
-// 省略號固定輸出「…」，與產品列表相同.
-$chln_pages  = $chln_pages ? preg_replace( '#<span class="page-numbers dots">.*?</span>#', '<span class="page-numbers dots">…</span>', $chln_pages ) : $chln_pages;
 $chln_crumbs = array(
 	array(
 		'label' => wp_strip_all_tags( (string) $attributes['homeLabel'] ),
@@ -54,15 +43,7 @@ $chln_crumbs = array(
 				wp_reset_postdata();
 				?>
 			</ul>
-			<?php if ( $chln_pages ) : ?>
-				<nav class="pagination" aria-label="<?php esc_attr_e( '分頁', 'chia-lin' ); ?>">
-					<ul class="pagination-list">
-						<?php foreach ( $chln_pages as $chln_page ) : ?>
-							<li><?php echo $chln_page; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</nav>
-			<?php endif; ?>
+			<?php echo chln_pagination( $attributes['prevLabel'], $attributes['nextLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php else : ?>
 			<p class="news-empty"><?php echo chln_text( $attributes['emptyText'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 		<?php endif; ?>

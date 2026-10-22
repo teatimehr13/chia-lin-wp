@@ -26,17 +26,6 @@ $chln_heading = is_search()
 $chln_sort    = chln_drug_current_sort();
 $chln_action  = strtok( get_pagenum_link( 1, false ), '?' );
 $chln_ing     = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
-$chln_pages   = paginate_links(
-	array(
-		'type'      => 'array',
-		'mid_size'  => 2,
-		'end_size'  => 1,
-		'prev_text' => esc_html( wp_strip_all_tags( (string) $attributes['prevLabel'] ) ),
-		'next_text' => esc_html( wp_strip_all_tags( (string) $attributes['nextLabel'] ) ),
-	)
-);
-// 省略號固定輸出「…」（中文語系的翻譯是「...」），與編輯器預覽相同.
-$chln_pages = $chln_pages ? preg_replace( '#<span class="page-numbers dots">.*?</span>#', '<span class="page-numbers dots">…</span>', $chln_pages ) : $chln_pages;
 $chln_sorts = array(
 	'newest' => $attributes['sortNewest'],
 	'oldest' => $attributes['sortOldest'],
@@ -140,15 +129,7 @@ if ( '' !== $chln_inquiry ) {
 					endwhile;
 					?>
 				</ul>
-				<?php if ( $chln_pages ) : ?>
-					<nav class="pagination" aria-label="<?php esc_attr_e( '分頁', 'chia-lin' ); ?>">
-						<ul class="pagination-list">
-							<?php foreach ( $chln_pages as $chln_page ) : ?>
-								<li><?php echo $chln_page; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
-							<?php endforeach; ?>
-						</ul>
-					</nav>
-				<?php endif; ?>
+				<?php echo chln_pagination( $attributes['prevLabel'], $attributes['nextLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php else : ?>
 				<p class="drug-empty"><?php echo chln_text( $attributes['emptyText'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 			<?php endif; ?>

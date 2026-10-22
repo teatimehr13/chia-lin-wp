@@ -80,3 +80,44 @@ function chln_search_form( $css_class, $placeholder, $with_button = true ) {
 	}
 	return $html . '</form>';
 }
+
+/**
+ * 主查詢的分頁（產品列表、消息列表共用）：paginate_links() 的頁碼，上一頁、下一頁固定顯示，
+ * 第一頁的上一頁、最後一頁的下一頁為停用（不是連結）；只有一頁時不輸出.
+ *
+ * @param string $prev_label 上一頁文字.
+ * @param string $next_label 下一頁文字.
+ * @return string
+ */
+function chln_pagination( $prev_label, $next_label ) {
+	global $wp_query;
+	$total   = (int) $wp_query->max_num_pages;
+	$current = max( 1, (int) get_query_var( 'paged' ) );
+	if ( $total < 2 ) {
+		return '';
+	}
+	$prev_label = esc_html( wp_strip_all_tags( (string) $prev_label ) );
+	$next_label = esc_html( wp_strip_all_tags( (string) $next_label ) );
+	$pages      = (array) paginate_links(
+		array(
+			'type'      => 'array',
+			'mid_size'  => 2,
+			'end_size'  => 1,
+			'prev_text' => $prev_label,
+			'next_text' => $next_label,
+		)
+	);
+	// 省略號固定輸出「…」（中文語系的翻譯是「...」），與編輯器預覽相同.
+	$pages = preg_replace( '#<span class="page-numbers dots">.*?</span>#', '<span class="page-numbers dots">…</span>', $pages );
+	if ( 1 === $current ) {
+		array_unshift( $pages, '<span class="prev page-numbers is-disabled" aria-disabled="true">' . $prev_label . '</span>' );
+	}
+	if ( $current >= $total ) {
+		$pages[] = '<span class="next page-numbers is-disabled" aria-disabled="true">' . $next_label . '</span>';
+	}
+	$html = '<nav class="pagination" aria-label="' . esc_attr__( '分頁', 'chia-lin' ) . '"><ul class="pagination-list">';
+	foreach ( $pages as $page ) {
+		$html .= '<li>' . $page . '</li>';
+	}
+	return $html . '</ul></nav>';
+}

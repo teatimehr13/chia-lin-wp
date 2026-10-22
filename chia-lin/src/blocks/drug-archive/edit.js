@@ -10,10 +10,10 @@ import { preventNavigation } from '../../shared/menu';
 const PER_PAGE = 24;
 
 /**
- * 與 paginate_links()（mid_size 2、end_size 1）第 1 頁相同的項目。
+ * 與 chln_pagination()（paginate_links() mid_size 2、end_size 1）第 1 頁相同的項目：上一頁停用。
  */
 function pageItems( totalPages ) {
-	const items = [];
+	const items = totalPages > 1 ? [ { type: 'prev' } ] : [];
 	let dots = false;
 	for ( let n = 1; n <= totalPages; n++ ) {
 		if ( n === 1 ) {
@@ -161,6 +161,11 @@ export default function Edit( { attributes, setAttributes } ) {
 										<ul className="pagination-list">
 											{ pages.map( ( item, index ) => (
 												<li key={ index }>
+													{ item.type === 'prev' && (
+														<span className="prev page-numbers is-disabled" aria-disabled="true">
+															{ prevLabel }
+														</span>
+													) }
 													{ item.type === 'current' && (
 														<span aria-current="page" className="page-numbers current">
 															{ item.n }
