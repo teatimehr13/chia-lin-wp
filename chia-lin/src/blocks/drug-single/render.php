@@ -1,7 +1,7 @@
 <?php
 /**
  * 藥品內頁（樣板組件 parts/drug-single.html）：麵包屑、圖片（左側直排縮圖切換主圖，view.js；
- * assets/js/lightbox.js 放大）、右側摘要（分類、名稱、規格與健保碼、加入詢價）、
+ * 大圖用 WordPress 內建燈箱放大）、右側摘要（分類、名稱、規格與健保碼、加入詢價）、
  * 下方產品資訊（主成分等較長的欄位）、相關產品。ACF 欄位沒填的不顯示.
  *
  * @package chia-lin
@@ -41,29 +41,20 @@ $chln_inquiry = chln_url( $attributes['inquiryUrl'] );
 if ( $chln_inquiry && chln_has_text( $attributes['inquiryLabel'] ) ) {
 	chln_use_inquiry_list();
 }
-// 圖片：主圖＋相簿。主圖由 store「chln/drug-media」（view.js）依目前的縮圖切換 src、srcset 與放大連結.
+// 圖片：主圖＋相簿，每張輸出成 WordPress 的圖片區塊（core/image）並開啟內建燈箱（點擊後展開），
+// 同一產品的圖共用 galleryId，燈箱內可切換上一張、下一張.
+// 有相簿時由 store「chln/drug-media」（view.js）依目前的縮圖只顯示其中一張.
 $chln_images = array();
 foreach ( array_merge( array( (int) get_post_thumbnail_id( $chln_id ) ), chln_drug_gallery_ids( $chln_id ) ) as $chln_image_id ) {
-	$chln_full = $chln_image_id ? wp_get_attachment_image_src( $chln_image_id, 'full' ) : false;
-	$chln_main = $chln_full ? wp_get_attachment_image_src( $chln_image_id, 'large' ) : false;
-	if ( $chln_main ) {
-		$chln_images[] = array(
-			'id'     => $chln_image_id,
-			'src'    => $chln_main[0],
-			'srcset' => (string) wp_get_attachment_image_srcset( $chln_image_id, 'large' ),
-			'full'   => $chln_full[0],
-			'alt'    => (string) get_post_meta( $chln_image_id, '_wp_attachment_image_alt', true ),
-		);
+	if ( $chln_image_id && wp_attachment_is_image( $chln_image_id ) ) {
+		$chln_images[] = $chln_image_id;
 	}
 }
-if ( count( $chln_images ) > 1 ) {
+$chln_multi = count( $chln_images ) > 1;
+if ( $chln_multi ) {
 	wp_interactivity_state(
 		'chln/drug-media',
 		array(
-			'image'     => static function () {
-				$context = wp_interactivity_get_context();
-				return $context['images'][ $context['current'] ];
-			},
 			'isCurrent' => static function () {
 				$context = wp_interactivity_get_context();
 				return $context['current'] === $context['index'];
@@ -71,59 +62,115 @@ if ( count( $chln_images ) > 1 ) {
 		)
 	);
 }
-/* translators: %s: 藥品名稱 */
-$chln_zoom_label = sprintf( __( '放大檢視 %s 圖片', 'chia-lin' ), $chln_title );
+
+/**
+ * 主圖：core/image 區塊.
+ *
+ * @param int  $id    附件 ID.
+ * @param bool $first 是否為首屏主圖.
+ * @return string
+ */
+$chln_gallery_id = 'drug-' . $chln_id;
+$chln_figure     = static function ( $id, $first ) use ( $chln_gallery_id ) {
+	$img    = wp_get_attachment_image(
+		$id,
+		'large',
+		false,
+		array(
+			'class'   => 'wp-image-' . $id,
+			'alt'     => (string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
+			'loading' => $first ? false : 'lazy',
+		)
+	);
+	$html   = '<figure class="wp-block-image size-large">' . $img . '</figure>';
+	$parsed = array(
+		'blockName'    => 'core/image',
+		'attrs'        => array(
+			'id'              => $id,
+			'sizeSlug'        => 'large',
+			'linkDestination' => 'none',
+			// 圖片以 object-fit: contain 縮在框內，燈箱展開動畫依此計算起點.
+			'scale'           => 'contain',
+			'lightbox'        => array( 'enabled' => true ),
+		),
+		'innerBlocks'  => array(),
+		'innerHTML'    => $html,
+		'innerContent' => array( $html ),
+	);
+	return ( new WP_Block( $parsed, array( 'galleryId' => $chln_gallery_id ) ) )->render();
+};
+$chln_figures = array();
+foreach ( $chln_images as $chln_index => $chln_image ) {
+	$chln_figures[] = $chln_figure( $chln_image, 0 === $chln_index );
+}
+// 燈箱的上一張／下一張：與 WordPress 相簿區塊（blocks/gallery.php）相同，外層以 core/gallery 的 context
+// 標出 galleryId，並依顯示順序寫入各圖的 order 與「第幾張／共幾張」的說明.
+if ( $chln_multi ) {
+	$chln_lightbox = wp_interactivity_state( 'core/image' );
+	$chln_order    = 0;
+	foreach ( $chln_lightbox['metadata'] ?? array() as $chln_key => $chln_meta ) {
+		if ( ( $chln_meta['galleryId'] ?? null ) !== $chln_gallery_id ) {
+			continue;
+		}
+		wp_interactivity_state(
+			'core/image',
+			array(
+				'metadata' => array(
+					$chln_key => array(
+						/* translators: 1: 第幾張, 2: 共幾張 */
+						'customAriaLabel'        => sprintf( __( '放大的圖片，第 %1$d 張，共 %2$d 張', 'chia-lin' ), $chln_order + 1, count( $chln_images ) ),
+						/* translators: 1: 第幾張, 2: 共幾張 */
+						'triggerButtonAriaLabel' => sprintf( __( '放大第 %1$d 張，共 %2$d 張', 'chia-lin' ), $chln_order + 1, count( $chln_images ) ),
+						'order'                  => $chln_order,
+					),
+				),
+			)
+		);
+		++$chln_order;
+	}
+}
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'drug-single' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="drug-detail">
 		<div class="drug-detail-inner">
 			<?php echo chln_breadcrumbs( chln_breadcrumb_items( wp_strip_all_tags( (string) $attributes['homeLabel'] ), '', '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<div class="drug-detail-grid">
+			<div
+				class="drug-detail-grid"
+				<?php if ( $chln_multi ) : ?>
+					data-wp-interactive="core/gallery"
+					<?php echo wp_interactivity_data_wp_context( array( 'galleryId' => $chln_gallery_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php endif; ?>
+			>
 				<?php if ( $chln_images ) : ?>
-					<?php $chln_multi = count( $chln_images ) > 1; ?>
 					<div
 						class="drug-media<?php echo $chln_multi ? ' has-thumbs' : ''; ?>"
 						<?php if ( $chln_multi ) : ?>
 							data-wp-interactive="chln/drug-media"
 							<?php
 							echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								array(
-									'current' => 0,
-									'images'  => $chln_images,
-								)
+								array( 'current' => 0 )
 							);
 							?>
 						<?php endif; ?>
 					>
-						<a class="drug-media-link" href="<?php echo esc_url( $chln_images[0]['full'] ); ?>" data-lightbox aria-label="<?php echo esc_attr( $chln_zoom_label ); ?>"<?php echo $chln_multi ? ' data-wp-bind--href="state.image.full"' : ''; ?>>
-							<?php
-							echo wp_get_attachment_image( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								$chln_images[0]['id'],
-								'large',
-								false,
-								array_merge(
-									array(
-										'alt'     => $chln_images[0]['alt'],
-										'loading' => false,
-									),
-									$chln_multi
-										? array(
-											'data-wp-bind--src'    => 'state.image.src',
-											'data-wp-bind--srcset' => 'state.image.srcset',
-											'data-wp-bind--alt'    => 'state.image.alt',
-										)
-										: array()
-								)
-							);
-							?>
-						</a>
+						<?php foreach ( $chln_images as $chln_index => $chln_image ) : ?>
+							<div
+								class="drug-media-frame"
+								<?php if ( $chln_multi ) : ?>
+									<?php echo wp_interactivity_data_wp_context( array( 'index' => $chln_index ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									data-wp-bind--hidden="!state.isCurrent"
+								<?php endif; ?>
+							>
+								<?php echo $chln_figures[ $chln_index ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</div>
+						<?php endforeach; ?>
 						<?php if ( $chln_multi ) : ?>
 							<ul class="drug-thumbs">
 								<?php foreach ( $chln_images as $chln_index => $chln_image ) : ?>
 									<li>
 										<?php /* translators: %d: 第幾張圖片 */ ?>
 										<button class="drug-thumb" type="button" aria-label="<?php echo esc_attr( sprintf( __( '顯示第 %d 張圖片', 'chia-lin' ), $chln_index + 1 ) ); ?>" <?php echo wp_interactivity_data_wp_context( array( 'index' => $chln_index ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-wp-on--click="actions.show" data-wp-bind--aria-pressed="state.isCurrent" data-wp-class--is-current="state.isCurrent">
-											<?php echo wp_get_attachment_image( $chln_image['id'], 'medium', false, array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php echo wp_get_attachment_image( $chln_image, 'medium', false, array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</button>
 									</li>
 								<?php endforeach; ?>

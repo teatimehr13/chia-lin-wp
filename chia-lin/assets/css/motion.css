@@ -174,8 +174,7 @@
 
 .button-light,
 .nav-trigger-icon,
-.drug-nav-icon,
-.drug-media-link img {
+.drug-nav-icon {
   transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -193,10 +192,6 @@
 .drug-card:hover {
   border-color: var(--wp--preset--color--primary);
   box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--wp--preset--color--black) 8%, transparent);
-}
-
-.drug-media-link:hover img {
-  transform: scale(1.04);
 }
 
 .arrow-link:hover::before {

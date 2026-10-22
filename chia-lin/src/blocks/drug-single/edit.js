@@ -64,9 +64,11 @@ export default function Edit( { attributes, setAttributes } ) {
 						<div className="drug-detail-grid">
 							{ images.length > 0 && (
 								<div className={ images.length > 1 ? 'drug-media has-thumbs' : 'drug-media' }>
-									<a className="drug-media-link" href="/" aria-label={ __( '放大檢視圖片', 'chia-lin' ) }>
-										<img src={ images[ 0 ].src } width={ images[ 0 ].width } height={ images[ 0 ].height } alt="" />
-									</a>
+									<div className="drug-media-frame">
+										<figure className="wp-block-image size-large">
+											<img src={ images[ 0 ].src } width={ images[ 0 ].width } height={ images[ 0 ].height } alt="" />
+										</figure>
+									</div>
 									{ images.length > 1 && (
 										<ul className="drug-thumbs">
 											{ images.map( ( image, index ) => (

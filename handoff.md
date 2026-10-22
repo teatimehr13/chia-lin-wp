@@ -56,6 +56,7 @@
 - **產品內頁改版**（`src/blocks/drug-single`）：
   - 圖片 55%｜摘要 45%（991px 以下上下排列），麵包屑到內容 2.5rem。
   - 左：主圖和卡片圖片同做法：4:3 灰底框（`--wp--preset--color--surface`），圖片縮在框內 85%（卡片 75%）；縮圖也是灰底；有相簿時縮圖直排在左側（767px 以下移到主圖下方），點縮圖換主圖：store `chln/drug-media`（`view.js`，伺服器端初始值在 `render.php` 的 `wp_interactivity_state()`）。原本的兩欄相簿已拿掉。
+  - 放大：主圖輸出成 core/image 區塊並開啟 WordPress 內建燈箱（點擊後展開，所有圖片都能點），半透明黑底、白色按鈕（`drug.css` 最後）。同一產品共用 galleryId，燈箱內可切換上一張／下一張。原本全站載入的 `assets/js/lightbox.js` 已刪除。
   - 右（無底無框，991px 以上 sticky）：分類眉標、名稱、規格／健保碼、滿版「加入詢價」（加入清單後下方顯示「前往詢價」）。
   - 下方「產品資訊」：主成分、適應症、其他、詳細介紹，全寬「欄位｜內容」。
   - 新增區塊欄位 `detailsHeading`。

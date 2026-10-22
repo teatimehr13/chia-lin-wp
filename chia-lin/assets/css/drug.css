@@ -1,4 +1,4 @@
-/* 藥品：列表（全部產品、分類、搜尋）與內頁（含圖片放大）。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
+/* 藥品：列表（全部產品、分類、搜尋）與內頁。載入順序見 inc/assets.php（base → header → home → contact → drug → pages → footer → motion） */
 
 /* 藥品列表（全部產品、分類、搜尋）：標題區、分類側欄、件數與排序、卡片、分頁 */
 /* 991px 以下側欄隱藏，改為橫向捲動的分類列 */
@@ -314,7 +314,7 @@ a.page-numbers:hover {
   align-items: start;
 }
 
-.drug-media-link {
+.drug-media-frame {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -323,9 +323,23 @@ a.page-numbers:hover {
   background: var(--wp--preset--color--surface);
 }
 
-.drug-media-link img {
+.drug-media-frame[hidden] {
+  display: none;
+}
+
+/* core/image 的 figure：框內 85%，圖片完整縮放填入（render.php 的 scale: contain 讓燈箱動畫對齊） */
+.drug-media-frame .wp-block-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 85%;
   height: 85%;
+  margin: 0;
+}
+
+.drug-media-frame .wp-block-image img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -495,35 +509,6 @@ a.page-numbers:hover {
   list-style: none;
 }
 
-.lightbox {
-  max-width: min(90vw, 60rem);
-  padding: 0;
-  border: 0;
-  background: var(--wp--preset--color--white);
-}
-
-.lightbox::backdrop {
-  background: color-mix(in srgb, var(--wp--preset--color--black) 80%, transparent);
-}
-
-.lightbox-image {
-  display: block;
-  max-height: 85vh;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 0;
-  background: var(--wp--preset--color--white);
-  font-size: 1.75rem;
-  line-height: 1;
-}
-
 @media (max-width: 991px) {
   .drug-detail-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -535,3 +520,17 @@ a.page-numbers:hover {
   }
 }
 
+
+/* WordPress 內建圖片燈箱（core/image「點擊後展開」，產品內頁主圖用）：改成半透明黑底、白色按鈕。
+   底色與按鈕顏色由 WordPress 以行內 style 依網站配色輸出，所以要用 !important 蓋過；
+   展開動畫會把 .scrim 的 opacity 動到 1，透明度放在底色上 */
+.wp-lightbox-overlay .scrim {
+  background-color: rgb(0 0 0 / 85%) !important;
+}
+
+.wp-lightbox-overlay .wp-lightbox-close-button,
+.wp-lightbox-overlay .wp-lightbox-navigation-button-prev,
+.wp-lightbox-overlay .wp-lightbox-navigation-button-next {
+  color: var(--wp--preset--color--white);
+  fill: var(--wp--preset--color--white) !important;
+}

@@ -68,7 +68,7 @@ add_action(
 				'in_footer' => true,
 			)
 		);
-		$scripts = array( 'navigation', 'motion', 'lightbox', 'drug-card' );
+		$scripts = array( 'navigation', 'motion', 'drug-card' );
 		foreach ( $scripts as $script ) {
 			$file = 'assets/js/' . $script . '.js';
 			wp_enqueue_script(
