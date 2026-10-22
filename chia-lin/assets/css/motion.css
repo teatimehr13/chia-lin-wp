@@ -172,10 +172,10 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.button-light,
+.button,
 .nav-trigger-icon,
 .drug-nav-icon {
-  transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .drug-card-media:hover img,
@@ -194,11 +194,11 @@
   box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--wp--preset--color--black) 8%, transparent);
 }
 
-.arrow-link:hover::before {
+:is(.button-arrow, .arrow-link):hover::before {
   animation: chln-line-expand 2s ease infinite;
 }
 
-.arrow-link:hover::after {
+:is(.button-arrow, .arrow-link):hover::after {
   animation: chln-arrow-appear 2s ease infinite;
 }
 

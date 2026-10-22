@@ -37,7 +37,7 @@ wp_enqueue_script( 'chln-slider' );
 			</div>
 			<?php if ( chln_has_text( $attributes['ctaLabel'] ) && $chln_url ) : ?>
 				<div class="recent-products-actions">
-					<a class="button arrow-link" href="<?php echo esc_url( $chln_url ); ?>"><?php echo chln_text( $attributes['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a class="button button-arrow" href="<?php echo esc_url( $chln_url ); ?>"><?php echo chln_text( $attributes['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				</div>
 			<?php endif; ?>
 		</div>

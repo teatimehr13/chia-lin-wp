@@ -60,6 +60,7 @@
   - 右（無底無框，991px 以上 sticky）：分類眉標、名稱、規格／健保碼、滿版「加入詢價」（加入清單後下方顯示「前往詢價」）。
   - 下方「產品資訊」：主成分、適應症、其他、詳細介紹，全寬「欄位｜內容」。
   - 新增區塊欄位 `detailsHeading`。
+- **按鈕共用樣式**（`base.css`）：`.button` 實心（滑過底色加深）、`.button-outline` 外框（滑過變實心）、`.button-arrow` 右側箭頭，可組合；實心與外框都有 1px 邊框，高度一致。原本的 `.button-light` 改名 `.button-outline`，按鈕上的 `.arrow-link` 改成 `.button-arrow`（`.arrow-link` 只留給非按鈕的文字連結）。聯絡我們的送出鈕也改用 `.button`。
 - **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
 
 ## 待辦（依優先順序）

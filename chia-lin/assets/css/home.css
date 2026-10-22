@@ -673,7 +673,7 @@
   overflow-wrap: break-word;
 }
 
-/* 收尾的主要按鈕：白底藍字、放大；滑過變藍底白字（.button-light） */
+/* 收尾的主要按鈕：白底藍字、放大；滑過變藍底白字（.button-outline） */
 .cta-content .button {
   margin-top: 2.5rem;
   padding: 1rem 4.5rem 1rem 2rem;

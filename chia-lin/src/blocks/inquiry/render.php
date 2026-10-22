@@ -75,7 +75,7 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 				<p class="inquiry-done-text"><?php echo esc_html( wp_strip_all_tags( (string) $chln_settings['success'] ) ); ?></p>
 				<div class="inquiry-done-actions">
 					<?php if ( $chln_done_url && chln_has_text( $attributes['doneLinkLabel'] ) ) : ?>
-						<a class="button arrow-link" href="<?php echo esc_url( $chln_done_url ); ?>"><?php echo chln_text( $attributes['doneLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+						<a class="button button-arrow" href="<?php echo esc_url( $chln_done_url ); ?>"><?php echo chln_text( $attributes['doneLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<?php endif; ?>
 					<?php if ( $chln_again && chln_has_text( $attributes['againLabel'] ) ) : ?>
 						<a class="inquiry-done-again" href="<?php echo esc_url( $chln_again ); ?>"><?php echo chln_text( $attributes['againLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
@@ -141,7 +141,7 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 				<label for="inquiry-website"><?php esc_html_e( '網站（請留空）', 'chia-lin' ); ?></label>
 				<input type="text" id="inquiry-website" name="website" tabindex="-1" autocomplete="off">
 			</div>
-			<button class="inquiry-submit" type="submit"><?php echo chln_text( $attributes['submitLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+			<button class="button inquiry-submit" type="submit"><?php echo chln_text( $attributes['submitLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</form>
 		<?php endif; ?>
 	</div>

@@ -66,7 +66,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 								<RichText
 									{ ...plainText }
 									tagName="a"
-									className="button arrow-link"
+									className="button button-arrow"
 									value={ ctaLabel }
 									onChange={ ( value ) => setAttributes( { ctaLabel: value } ) }
 									placeholder={ __( '按鈕文字', 'chia-lin' ) }

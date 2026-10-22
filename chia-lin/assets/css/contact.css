@@ -312,22 +312,14 @@ a.inquiry-item-name:hover {
   display: none;
 }
 
+/* 送出鈕：共用的 .button（base.css），這裡只調大小與位置 */
 .inquiry-submit {
-  display: block;
+  display: flex;
   min-width: 15rem;
   /* 對齊輸入框那一欄（欄位名稱 11rem＋間距 1.5rem） */
   margin: 3rem 0 0 12.5rem;
   padding: 1rem 4.5rem;
-  border: 0;
-  background: var(--wp--preset--color--primary);
-  color: var(--wp--preset--color--white);
-  font-size: var(--chln-fs-s);
-  letter-spacing: 1px;
   line-height: 1.15;
-}
-
-.inquiry-submit:hover {
-  background: var(--wp--preset--color--primary-dark);
 }
 
 /* 送出後導回 #inquiry-form：捲動位置留出 Header 與管理列 */

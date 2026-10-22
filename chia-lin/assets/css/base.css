@@ -130,12 +130,18 @@ button {
 
 /* 共用元件：按鈕（箭頭）、區段標題組、搜尋框、麵包屑、藥品卡片 */
 
+/* 按鈕（<a> 或 <button> 都可以）：
+     .button                 實心：品牌藍底白字，滑過底色加深
+     .button .button-outline 外框：白底黑字藍框，滑過變藍底白字
+     再加 .button-arrow       右側附箭頭（線＋箭頭，滑過時動畫，見 motion.css）
+   實心與外框都有 1px 邊框，兩種按鈕高度一致 */
 .button {
   display: inline-flex;
   position: relative;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 3.5rem 0.75rem 1.75rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--wp--preset--color--primary);
   background: var(--wp--preset--color--primary);
   color: var(--wp--preset--color--white);
   font-size: var(--chln-fs-s);
@@ -143,18 +149,28 @@ button {
   text-align: center;
 }
 
-.button-light {
-  border: 1px solid var(--wp--preset--color--primary);
+.button:hover {
+  border-color: var(--wp--preset--color--primary-dark);
+  background: var(--wp--preset--color--primary-dark);
+}
+
+.button-outline {
   background: var(--wp--preset--color--white);
   color: var(--wp--preset--color--black);
 }
 
-.button-light:hover {
+.button-outline:hover {
+  border-color: var(--wp--preset--color--primary);
   background: var(--wp--preset--color--primary);
   color: var(--wp--preset--color--white);
 }
 
-.arrow-link::before {
+.button-arrow {
+  padding-right: 3.5rem;
+}
+
+/* 箭頭：按鈕的 .button-arrow；.arrow-link 是同樣的箭頭，給非按鈕的連結用 */
+:is(.button-arrow, .arrow-link)::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -165,7 +181,7 @@ button {
   transform-origin: left;
 }
 
-.arrow-link::after {
+:is(.button-arrow, .arrow-link)::after {
   content: "";
   position: absolute;
   top: 50%;

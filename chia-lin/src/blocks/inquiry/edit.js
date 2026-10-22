@@ -115,7 +115,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<label htmlFor="inquiry-website">{ __( '網站（請留空）', 'chia-lin' ) }</label>
 							<input type="text" id="inquiry-website" tabIndex="-1" readOnly />
 						</div>
-						<RichText { ...plainText } tagName="button" className="inquiry-submit" value={ submitLabel } onChange={ set( 'submitLabel' ) } placeholder={ __( '按鈕文字', 'chia-lin' ) } />
+						<RichText { ...plainText } tagName="button" className="button inquiry-submit" value={ submitLabel } onChange={ set( 'submitLabel' ) } placeholder={ __( '按鈕文字', 'chia-lin' ) } />
 					</form>
 				</div>
 			</section>
