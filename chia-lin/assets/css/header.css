@@ -180,11 +180,12 @@
   color: var(--wp--preset--color--primary);
 }
 
-/* 放大鏡、詢價清單：線條圖示（chln_line_icon()，同聯絡資訊），圖形約 22px */
+/* 放大鏡、詢價清單：線條圖示（chln_line_icon()，同聯絡資訊），圖形約 22px；線比聯絡資訊（1.6）細 */
 .header-search-icon,
 .header-inquiry-icon {
   width: 1.75rem;
   height: 1.75rem;
+  stroke-width: 1.25;
 }
 
 /* 搜尋列：固定在 Header 正下方（Header 高 5rem，登入時再讓出管理列） */
