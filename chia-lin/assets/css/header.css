@@ -180,9 +180,10 @@
   color: var(--wp--preset--color--primary);
 }
 
+/* 與詢價清單圖示（.header-inquiry-icon）同大小 */
 .header-search-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 /* 搜尋列：固定在 Header 正下方（Header 高 5rem，登入時再讓出管理列） */
@@ -255,33 +256,41 @@
   height: 1.25rem;
 }
 
-/* 語言切換（inc/i18n.php 的 chln_language_switcher()）：中文 / EN，目前語言主色 */
+/* 語言切換（inc/i18n.php 的 chln_language_switcher()）：相連的兩顆直角按鈕（同網站按鈕），目前語言實心、另一顆外框 */
 .lang-switch {
   display: flex;
   align-items: center;
-  gap: 0.375rem;
   margin-left: 0.75rem;
   padding-left: 1rem;
   border-left: 1px solid var(--wp--preset--color--divider);
-  font-size: var(--wp--preset--font-size--s);
 }
 
 .lang-switch-link {
-  color: var(--wp--preset--color--muted);
-  transition: color 0.2s ease;
-}
-
-.lang-switch-link:hover,
-.lang-switch-link.is-current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--wp--preset--color--primary);
   color: var(--wp--preset--color--primary);
+  font-size: var(--wp--preset--font-size--xs);
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch-link + .lang-switch-link {
+  margin-left: -1px;
 }
 
 .lang-switch-link.is-current {
-  font-weight: 500;
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--white);
 }
 
-.lang-switch-sep {
-  color: var(--wp--preset--color--divider);
+.lang-switch-link:not(.is-current):hover {
+  background: color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent);
 }
 
 /* 詢價清單（Interactivity API store「chln/inquiry」）：圖示＋件數，清單是空的時候 hidden */

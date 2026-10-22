@@ -195,7 +195,7 @@ function chln_language_switcher() {
 		$current = ! empty( $language['current_lang'] );
 		$links[] = '<a class="lang-switch-link' . ( $current ? ' is-current' : '' ) . '" href="' . esc_url( $language['url'] ) . '" hreflang="' . esc_attr( $language['locale'] ) . '" lang="' . esc_attr( $language['locale'] ) . '"' . ( $current ? ' aria-current="true"' : '' ) . '>' . esc_html( $label ) . '</a>';
 	}
-	return '<nav class="lang-switch" aria-label="' . esc_attr__( '語言', 'chia-lin' ) . '">' . implode( '<span class="lang-switch-sep" aria-hidden="true">/</span>', $links ) . '</nav>';
+	return '<nav class="lang-switch" aria-label="' . esc_attr__( '語言', 'chia-lin' ) . '">' . implode( '', $links ) . '</nav>';
 }
 
 /**
