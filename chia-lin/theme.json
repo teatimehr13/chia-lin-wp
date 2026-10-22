@@ -56,11 +56,6 @@
           "color": "#000000"
         },
         {
-          "slug": "rule-dark",
-          "name": "深色分隔線（服務項目）",
-          "color": "#b3b3b3"
-        },
-        {
           "slug": "surface",
           "name": "淺灰底（圖片框、頁尾、分類膠囊）",
           "color": "#f8f8f8"

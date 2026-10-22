@@ -510,12 +510,12 @@
 }
 
 .service-item {
-  border-top: 1px solid var(--wp--preset--color--rule-dark);
+  border-top: 1px solid var(--wp--preset--color--divider);
   counter-increment: service;
 }
 
 .service-item:last-child {
-  border-bottom: 1px solid var(--wp--preset--color--rule-dark);
+  border-bottom: 1px solid var(--wp--preset--color--divider);
 }
 
 /* 大而淡的細字編號｜名稱｜說明（滑過時整列白底、編號變深） */
