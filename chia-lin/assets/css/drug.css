@@ -206,11 +206,36 @@ a.page-numbers:hover {
     display: none;
   }
 
+  /* 分類列：原生橫向捲動（drug-archive.js：左右還有內容時加 is-more-start／is-more-end，邊緣 2rem 淡出；滑鼠可拖曳） */
   .drug-pills {
+    --fade-start: 0px;
+    --fade-end: 0px;
     display: block;
     margin: 0.5rem 0;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  }
+
+  .drug-pills.is-more-start {
+    --fade-start: 2rem;
+  }
+
+  .drug-pills.is-more-end {
+    --fade-end: 2rem;
+  }
+
+  @media (pointer: fine) {
+    .drug-pills {
+      cursor: grab;
+    }
+
+    .drug-pills.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
   }
 
   .drug-pills::-webkit-scrollbar {
