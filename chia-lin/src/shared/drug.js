@@ -36,8 +36,8 @@ export function useDrugCategories() {
 	return tree;
 }
 
-/** 與 chln_drug_card() 相同（兩個文字都空時為精簡卡）。 */
-export function DrugCard( { drug, ingredientLabel } ) {
+/** 與 chln_drug_card() 相同（兩個文字都空時為精簡卡）；inquiryLabel 有值時在底部加「加入詢價」按鈕（列表頁）。 */
+export function DrugCard( { drug, ingredientLabel, inquiryLabel = '' } ) {
 	return (
 		<article className="drug-card" data-title={ drug.title }>
 			<a className="drug-card-media" href="/" tabIndex="-1" aria-hidden="true">
@@ -48,6 +48,11 @@ export function DrugCard( { drug, ingredientLabel } ) {
 					<a className="drug-card-title-link" href="/">{ drug.title }</a>
 				</h3>
 				<p className="drug-card-ingredient">{ ingredientLabel + ( drug.fields?.ingredient || '' ) }</p>
+				{ inquiryLabel && (
+					<button className="drug-card-add" type="button">
+						{ inquiryLabel }
+					</button>
+				) }
 			</div>
 		</article>
 	);

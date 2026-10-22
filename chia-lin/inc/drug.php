@@ -3,14 +3,14 @@
  * 藥品（CPT drug、分類 drug_category）：列表頁、查詢、卡片、麵包屑、相關產品與編輯器預覽資料.
  *
  * 文章類型與分類由 Custom Post Type UI 外掛註冊；這裡只處理前台呈現：
- * 開啟 /products/ 全部產品列表、網站搜尋只搜藥品、每頁 12 篇、排序、相關產品.
+ * 開啟 /products/ 全部產品列表、網站搜尋只搜藥品、每頁 24 篇（4 欄 × 6 列）、排序、相關產品.
  *
  * @package chia-lin
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const CHLN_DRUG_PER_PAGE = 12;
+const CHLN_DRUG_PER_PAGE = 24;
 
 /**
  * 主成分的 ACF 欄位與其他產品資訊欄位（依前台顯示順序）.
@@ -181,16 +181,46 @@ function chln_drug_category_tree() {
 }
 
 /**
+ * 分類（含子分類）中已發布的藥品數；同時屬於父、子分類的藥品只算一次.
+ *
+ * @param WP_Term $term 分類.
+ * @return int
+ */
+function chln_drug_term_total( $term ) {
+	$query = new WP_Query(
+		array(
+			'post_type'              => 'drug',
+			'post_status'            => 'publish',
+			'posts_per_page'         => 1,
+			'fields'                 => 'ids',
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- 側欄每個第一層分類一次.
+			'tax_query'              => array(
+				array(
+					'taxonomy'         => 'drug_category',
+					'terms'            => $term->term_id,
+					'include_children' => true,
+				),
+			),
+		)
+	);
+	return (int) $query->found_posts;
+}
+
+/**
  * 藥品卡片（首頁最新品項、列表、相關產品共用）.
  *
- * 整張卡由名稱連結延伸覆蓋（點卡片任何位置都進產品頁）.
+ * 整張卡由名稱連結延伸覆蓋（點卡片任何位置都進產品頁）；加入詢價按鈕疊在連結上方.
  *
  * @param int    $post_id          藥品 ID.
  * @param string $ingredient_label 主成分前綴文字.
  * @param bool   $lazy             圖片是否延遲載入（首頁輪播只有幾張，且卡片會從畫面外滑入，不延遲）.
+ * @param string $inquiry_label    卡片底部「加入詢價」按鈕文字（Interactivity API store「chln/inquiry」，
+ *                                 呼叫端須先 chln_use_inquiry_list()）；空字串時不輸出按鈕.
  * @return string
  */
-function chln_drug_card( $post_id, $ingredient_label, $lazy = true ) {
+function chln_drug_card( $post_id, $ingredient_label, $lazy = true, $inquiry_label = '' ) {
 	$link       = get_permalink( $post_id );
 	$title      = get_the_title( $post_id );
 	$ingredient = trim( (string) get_post_meta( $post_id, 'ingredient', true ) );
@@ -209,6 +239,19 @@ function chln_drug_card( $post_id, $ingredient_label, $lazy = true ) {
 	$html .= '<div class="drug-card-body">';
 	$html .= '<h3 class="drug-card-title"><a class="drug-card-title-link" href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';
 	$html .= '<p class="drug-card-ingredient">' . esc_html( $ingredient_label . $ingredient ) . '</p>';
+	if ( '' !== $inquiry_label ) {
+		$context = array(
+			'item' => array(
+				'id'    => (int) $post_id,
+				'title' => $title,
+				'url'   => $link,
+				'image' => (string) get_the_post_thumbnail_url( $post_id, 'thumbnail' ),
+			),
+		);
+		/* translators: %s: 藥品名稱 */
+		$aria  = sprintf( __( '將 %s 加入詢價清單', 'chia-lin' ), $title );
+		$html .= '<button class="drug-card-add" type="button" data-wp-interactive="chln/inquiry" ' . wp_interactivity_data_wp_context( $context ) . ' data-wp-init="callbacks.init" data-wp-on--click="actions.add" aria-label="' . esc_attr( $aria ) . '">' . esc_html( $inquiry_label ) . '</button>';
+	}
 	$html .= '</div></article>';
 	return $html;
 }
@@ -392,6 +435,7 @@ add_action(
 						$tree[] = array(
 							'id'       => $node['term']->term_id,
 							'name'     => $node['term']->name,
+							'total'    => chln_drug_term_total( $node['term'] ),
 							'children' => array_map(
 								static function ( $child ) {
 									return array(

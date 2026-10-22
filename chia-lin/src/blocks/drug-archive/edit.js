@@ -2,12 +2,12 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl } from '@wordpress/components';
 import { plainText } from '../../shared/text';
-import { SearchForm } from '../../shared/site';
 import { Breadcrumbs, DrugCard, useDrugCategories, useDrugs } from '../../shared/drug';
 import { Icon } from '../../shared/icons';
 import { preventNavigation } from '../../shared/menu';
 
-const PER_PAGE = 12;
+// 與 inc/drug.php 的 CHLN_DRUG_PER_PAGE 相同。
+const PER_PAGE = 24;
 
 /**
  * 與 paginate_links()（mid_size 2、end_size 1）第 1 頁相同的項目。
@@ -39,21 +39,23 @@ function LabelControl( { label, value, onChange, help } ) {
 }
 
 /**
- * 與 render.php 相同的結構。編輯器以「全部產品」第 1 頁預覽（最新上架的 12 篇）；前台依網址顯示分類或搜尋結果。
+ * 與 render.php 相同的結構。編輯器以「全部產品」第 1 頁預覽（最新上架的 24 篇）；前台依網址顯示分類或搜尋結果。
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { sidebarTitle, searchPlaceholder, heading, searchHeading, sortPlaceholder, sortNewest, sortOldest, emptyText, homeLabel, allLabel, searchLabel, ingredientLabel, prevLabel, nextLabel } = attributes;
+	const { sidebarTitle, eyebrow, heading, searchHeading, countLabel, inquiryLabel, sortPlaceholder, sortNewest, sortOldest, emptyText, homeLabel, allLabel, searchLabel, ingredientLabel, prevLabel, nextLabel } = attributes;
 	const { items, total } = useDrugs( PER_PAGE );
 	const tree = useDrugCategories();
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
 	const pages = pageItems( Math.ceil( total / PER_PAGE ) );
+	const [ countBefore, countAfter ] = countLabel.split( '%s' );
 
 	return (
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( '固定文字', 'chia-lin' ) }>
-					<LabelControl label={ __( '側欄搜尋框提示文字', 'chia-lin' ) } value={ searchPlaceholder } onChange={ set( 'searchPlaceholder' ) } />
 					<LabelControl label={ __( '搜尋結果標題', 'chia-lin' ) } value={ searchHeading } onChange={ set( 'searchHeading' ) } help={ __( '%s 會換成搜尋的關鍵字。', 'chia-lin' ) } />
+					<LabelControl label={ __( '件數', 'chia-lin' ) } value={ countLabel } onChange={ set( 'countLabel' ) } help={ __( '%s 會換成這一頁條件下的產品總數。', 'chia-lin' ) } />
+					<LabelControl label={ __( '卡片「加入詢價」按鈕', 'chia-lin' ) } value={ inquiryLabel } onChange={ set( 'inquiryLabel' ) } help={ __( '留空時不顯示按鈕。', 'chia-lin' ) } />
 					<LabelControl label={ __( '排序提示文字', 'chia-lin' ) } value={ sortPlaceholder } onChange={ set( 'sortPlaceholder' ) } />
 					<LabelControl label={ __( '排序：新→舊', 'chia-lin' ) } value={ sortNewest } onChange={ set( 'sortNewest' ) } />
 					<LabelControl label={ __( '排序：舊→新', 'chia-lin' ) } value={ sortOldest } onChange={ set( 'sortOldest' ) } />
@@ -67,6 +69,11 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 			<div { ...useBlockProps( { className: 'drug-archive' } ) } onClickCapture={ preventNavigation }>
+				<header className="page-heading-inner drug-archive-heading">
+					<Breadcrumbs items={ [ { label: homeLabel, url: '/' }, { label: allLabel, url: '' } ] } />
+					<RichText { ...plainText } tagName="p" className="page-heading-eyebrow has-en-font-family" value={ eyebrow } onChange={ set( 'eyebrow' ) } placeholder={ __( '英文眉標（留空不顯示）', 'chia-lin' ) } />
+					<RichText { ...plainText } tagName="h1" className="page-heading-title" value={ heading } onChange={ set( 'heading' ) } placeholder={ __( '標題', 'chia-lin' ) } />
+				</header>
 				<div className="drug-archive-inner">
 					<aside className="drug-sidebar" aria-labelledby="drug-sidebar-title">
 						<RichText
@@ -79,29 +86,37 @@ export default function Edit( { attributes, setAttributes } ) {
 							placeholder={ __( '側欄標題', 'chia-lin' ) }
 						/>
 						<ul className="drug-nav">
+							{ allLabel && (
+								<li className="drug-nav-item">
+									<a className="drug-nav-parent is-active" href="/">
+										<Icon name="chevron-right" className="drug-nav-icon" />
+										{ allLabel }
+										<span className="drug-nav-count">{ total }</span>
+									</a>
+								</li>
+							) }
 							{ tree.map( ( node ) => (
 								<li className="drug-nav-item" key={ node.id }>
 									<a className="drug-nav-parent" href="/">
 										<Icon name="chevron-right" className="drug-nav-icon" />
 										{ node.name }
+										<span className="drug-nav-count">{ node.total }</span>
 									</a>
 								</li>
 							) ) }
 						</ul>
-						<span className="drug-sidebar-rule" aria-hidden="true"></span>
-						<SearchForm className="drug-search" placeholder={ searchPlaceholder } withButton={ false } />
 					</aside>
 					<div className="drug-main">
-						<Breadcrumbs items={ [ { label: homeLabel, url: '/' }, { label: allLabel, url: '' } ] } />
 						<div className="drug-main-head">
-							<RichText
-								{ ...plainText }
-								tagName="h1"
-								className="section-title drug-main-title"
-								value={ heading }
-								onChange={ set( 'heading' ) }
-								placeholder={ __( '標題', 'chia-lin' ) }
-							/>
+							<p className="drug-count">
+								{ countBefore }
+								{ countAfter !== undefined && (
+									<>
+										<strong>{ total }</strong>
+										{ countAfter }
+									</>
+								) }
+							</p>
 							<form className="drug-sort" onSubmit={ ( event ) => event.preventDefault() }>
 								<label className="screen-reader-text" htmlFor="drug-sort-select">
 									{ sortPlaceholder }
@@ -118,6 +133,13 @@ export default function Edit( { attributes, setAttributes } ) {
 						</div>
 						<nav className="drug-pills" aria-label={ sidebarTitle }>
 							<ul className="drug-pills-list">
+								{ allLabel && (
+									<li>
+										<a className="drug-pill is-active" href="/">
+											{ allLabel }
+										</a>
+									</li>
+								) }
 								{ tree.map( ( node ) => (
 									<li key={ node.id }>
 										<a className="drug-pill" href="/">
@@ -132,7 +154,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ul className="drug-grid">
 									{ items.map( ( drug ) => (
 										<li key={ drug.id }>
-											<DrugCard drug={ drug } ingredientLabel={ ingredientLabel } />
+											<DrugCard drug={ drug } ingredientLabel={ ingredientLabel } inquiryLabel={ inquiryLabel } />
 										</li>
 									) ) }
 								</ul>

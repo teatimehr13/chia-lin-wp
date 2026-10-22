@@ -374,3 +374,30 @@ button {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+
+/* 加入詢價（列表頁）：貼齊卡片底部，同一排的按鈕高度一致；疊在名稱連結的延伸範圍之上 */
+.drug-card-ingredient:has(+ .drug-card-add) {
+  margin-bottom: 0.75rem;
+}
+
+.drug-card-add {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--wp--preset--color--primary);
+  background: var(--wp--preset--color--white);
+  color: var(--wp--preset--color--primary);
+  font-size: var(--chln-fs-xs);
+  cursor: pointer;
+}
+
+.drug-card-add::before {
+  content: "＋ ";
+}
+
+.drug-card-add:hover {
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--white);
+}

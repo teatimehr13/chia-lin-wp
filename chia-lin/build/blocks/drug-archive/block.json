@@ -5,7 +5,7 @@
   "title": "藥品列表",
   "category": "chln",
   "icon": "grid-view",
-  "description": "全部產品、藥品分類與搜尋結果的版面：分類側欄、麵包屑、排序、藥品卡片與分頁。內容自動產生，這裡只編輯固定文字。",
+  "description": "全部產品、藥品分類與搜尋結果的版面：標題區（麵包屑、眉標、標題）、分類側欄（含品項數）、件數與排序、藥品卡片（加入詢價）與分頁。內容自動產生，這裡只編輯固定文字。",
   "textdomain": "chia-lin",
   "supports": {
     "html": false,
@@ -16,7 +16,8 @@
     "reusable": false,
     "inserter": false,
     "className": false,
-    "customClassName": false
+    "customClassName": false,
+    "interactivity": true
   },
   "attributes": {
     "align": {
@@ -28,15 +29,25 @@
       "role": "content",
       "default": "產品分類"
     },
-    "searchPlaceholder": {
+    "eyebrow": {
       "type": "string",
       "role": "content",
-      "default": "尋找產品"
+      "default": "products"
     },
     "heading": {
       "type": "string",
       "role": "content",
       "default": "產品介紹"
+    },
+    "countLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "共 %s 項產品"
+    },
+    "inquiryLabel": {
+      "type": "string",
+      "role": "content",
+      "default": "加入詢價"
     },
     "searchHeading": {
       "type": "string",
@@ -95,5 +106,6 @@
     }
   },
   "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
   "render": "file:./render.php"
 }

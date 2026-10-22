@@ -1,10 +1,10 @@
-# 交接（2026-10-21）
+# 交接（2026-10-22）
 
 ## 環境
 
 - **主題原始碼**：`C:\Users\a5432\projects\chia-lin-wp\chia-lin`（junction 到 Local 站 `chia-lin-new`，https://chia-lin-new.local）
 - **詢價外掛**：`chia-lin-inquiry`（symlink 到 plugins）
-- **git**：repo 是 `C:\Users\a5432\projects\chia-lin-wp`，分支 main，最新 commit `fb72aa0`
+- **git**：repo 是 `C:\Users\a5432\projects\chia-lin-wp`，分支 main（最新 commit 用 `git log -1` 看）
   - commit 時用 `git -c core.autocrlf=false commit`
 - **建置**：`npm run build`（`wp-scripts` 加 `--experimental-modules`，`webpack.config.js` 另外加了共用模組 `src/modules/*.js`）
 - **wp-cli**：
@@ -39,6 +39,20 @@
   - 左欄：說明加聯絡資訊（有項目符號）（不固定，跟著頁面捲動）。
   - 右欄：「欄位｜輸入」表單，詢價品項是第一列，「*必填」用藍字。
   - 拿掉了四張卡片（`contact-info` 區塊已刪除）和大地圖。
+
+## 這輪完成的（10/22）
+
+- **詢價通知**：LINE 卡片與通知信的品項改成「縮圖＋名稱 × 數量」（LINE 最多列 10 項，只接受 https 的 JPG／PNG）。
+- **詢價表單**：焦點藍框；必填沒填或 Email 格式錯誤時紅框＋欄位下方提示（`src/blocks/inquiry/view.js`）。
+- **聯絡我們**：左欄 sticky 拿掉。
+- **頁首選單**：有網址的父項目（產品介紹）文字連到該頁（/products/），旁邊的箭頭展開子選單；手機版兩者並排。
+- **產品列表頁改版**：
+  - 標題區與聯絡我們共用 `.page-heading-inner`（麵包屑、PRODUCTS、產品介紹、細線）；標題到細線固定 2rem，細線到內容是 `--chln-heading-gap`（桌機 3rem、767px 以下 2rem）。
+  - 側欄拿掉外框與搜尋框；最上面「全部產品」，各分類顯示含子分類的品項數（`chln_drug_term_total()`）。
+  - 件數「共 N 項產品」＋排序同一列；每頁 24 項。
+  - 卡片底部「加入詢價」（只在列表頁，對齊卡片底部、滑過按鈕才實心）；卡片滑過藍框＋陰影（全站卡片）。
+  - 手機分類列：原生橫向捲動、滑鼠拖曳、左右淡出。
+- **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
 
 ## 待辦（依優先順序）
 
@@ -76,3 +90,5 @@
 - 有共用狀態的互動（清單、篩選、跨區塊 UI）用 Interactivity API；單純的效果（輪播、動畫、開關）用原生 JS 或套件。
 - 外部套件用 npm 引入，打包進模組。
 - 通知（Toast）、彈出框（Popover）自己寫，不另外裝套件。
+- 畫面一律由 PHP（`render.php`）產生；需要不重載換頁（分類、分頁、篩選）時用 Interactivity Router：在 PHP 標出 `data-wp-router-region`，view module 只決定攔哪些連結，不在 JS 組畫面。
+- 橫向捲動的標籤列（分類 pill 等）用原生捲動，不用輪播套件。
