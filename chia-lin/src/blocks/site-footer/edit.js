@@ -4,7 +4,7 @@ import { PanelBody, Notice } from '@wordpress/components';
 import { useMenuTree, preventNavigation } from '../../shared/menu';
 import { plainText } from '../../shared/text';
 import { BlockImage, ImageSettings, ImageToolbarMenu } from '../../shared/image';
-import { SiteLogo, useContact } from '../../shared/site';
+import { SiteLogo, useContact, translatedFieldHelp } from '../../shared/site';
 import { Icon } from '../../shared/icons';
 
 // 與 render.php 的 item_classes 相同。
@@ -39,15 +39,18 @@ function FooterMenu( { items } ) {
 	);
 }
 
-/** 聯絡資訊（網站設定，與聯絡頁共用）。 */
-function ContactItem( { tagName, value, onChange, placeholder } ) {
-	return <RichText { ...plainText } tagName={ tagName } value={ value } onChange={ onChange } placeholder={ placeholder } />;
+/** 聯絡資訊（網站設定，與聯絡頁共用）；locked 為其他語言的翻譯，唯讀。 */
+function ContactItem( { tagName: Tag, value, onChange, placeholder, locked } ) {
+	if ( locked ) {
+		return <Tag title={ translatedFieldHelp() }>{ value }</Tag>;
+	}
+	return <RichText { ...plainText } tagName={ Tag } value={ value } onChange={ onChange } placeholder={ placeholder } />;
 }
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { contactTitle, qrCode, qrLine, copyright } = attributes;
 	const items = useMenuTree( 'footer' );
-	const [ contact, setContact ] = useContact();
+	const [ contact, setContact, lockedContact ] = useContact();
 
 	return (
 		<>
@@ -91,7 +94,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ContactItem tagName="a" value={ contact.email } onChange={ ( value ) => setContact( 'email', value ) } placeholder={ __( 'Email', 'chia-lin' ) } />
 								</li>
 								<li>
-									<ContactItem tagName="span" value={ contact.address } onChange={ ( value ) => setContact( 'address', value ) } placeholder={ __( '地址', 'chia-lin' ) } />
+									<ContactItem tagName="span" value={ contact.address } onChange={ ( value ) => setContact( 'address', value ) } placeholder={ __( '地址', 'chia-lin' ) } locked={ lockedContact.includes( 'address' ) } />
 								</li>
 							</ul>
 						</div>

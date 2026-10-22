@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl, TextareaControl } from '@wordpress/components';
 import { plainText } from '../../shared/text';
-import { useContact, useInquirySettings } from '../../shared/site';
+import { useContact, useInquirySettings, translatedFieldHelp } from '../../shared/site';
 import { LineIcon } from '../../shared/icons';
 
 // 與 chln_inquiry_fields() 相同的順序。
@@ -28,8 +28,8 @@ const INFOS = [
  */
 export default function Edit( { attributes, setAttributes } ) {
 	const { submitLabel, invalidMessage, errorMessage, requiredLabel } = attributes;
-	const [ contact, setContact ] = useContact();
-	const [ settings, setSettings ] = useInquirySettings();
+	const [ contact, setContact, lockedContact ] = useContact();
+	const [ settings, setSettings, lockedSettings ] = useInquirySettings();
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
 
 	return (
@@ -67,7 +67,15 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ settings.recipient }
 						onChange={ ( value ) => setSettings( 'recipient', value ) }
 					/>
-					<TextareaControl __nextHasNoMarginBottom label={ __( '成功訊息', 'chia-lin' ) } value={ settings.success } onChange={ ( value ) => setSettings( 'success', value ) } rows={ 2 } />
+					<TextareaControl
+						__nextHasNoMarginBottom
+						label={ __( '成功訊息', 'chia-lin' ) }
+						help={ lockedSettings.includes( 'success' ) ? translatedFieldHelp() : undefined }
+						readOnly={ lockedSettings.includes( 'success' ) }
+						value={ settings.success }
+						onChange={ ( value ) => setSettings( 'success', value ) }
+						rows={ 2 }
+					/>
 					<TextareaControl __nextHasNoMarginBottom label={ __( '欄位未填完整時的訊息', 'chia-lin' ) } value={ invalidMessage } onChange={ set( 'invalidMessage' ) } rows={ 2 } />
 					<TextareaControl __nextHasNoMarginBottom label={ __( '送出失敗時的訊息', 'chia-lin' ) } value={ errorMessage } onChange={ set( 'errorMessage' ) } rows={ 2 } />
 				</PanelBody>
@@ -83,7 +91,11 @@ export default function Edit( { attributes, setAttributes } ) {
 									<LineIcon name={ info.key } className="inquiry-contact-icon" />
 									<span className="screen-reader-text">{ attributes[ info.labelKey ] }</span>
 									<span className="inquiry-contact-value">
-										<RichText { ...plainText } tagName="span" value={ contact[ info.key ] } onChange={ ( value ) => setContact( info.key, value ) } placeholder={ __( '內容（留空不顯示）', 'chia-lin' ) } />
+										{ lockedContact.includes( info.key ) ? (
+											<span title={ translatedFieldHelp() }>{ contact[ info.key ] }</span>
+										) : (
+											<RichText { ...plainText } tagName="span" value={ contact[ info.key ] } onChange={ ( value ) => setContact( info.key, value ) } placeholder={ __( '內容（留空不顯示）', 'chia-lin' ) } />
+										) }
 										{ info.key === 'address' && attributes.mapLinkLabel && (
 											<a className="inquiry-map-link" href="/">
 												{ attributes.mapLinkLabel } →

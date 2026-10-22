@@ -10,6 +10,7 @@ import { decodeEntities } from '@wordpress/html-entities';
 import { RichText } from '@wordpress/block-editor';
 import { plainText } from './text';
 import { Icon } from './icons';
+import { editorData, useEditingLang } from './lang';
 
 export const CONTACT_DEFAULTS = {
 	phone: '02-8511-0508',
@@ -23,13 +24,22 @@ export const INQUIRY_DEFAULTS = {
 	success: '已收到您的訊息，我們將於兩個工作日內回覆。',
 };
 
-/** 網站設定中的物件欄位：回傳 [ 值, 更新單一欄位 ]。 */
+/**
+ * 網站設定中的物件欄位：回傳 [ 值, 更新單一欄位, 唯讀欄位 ]。
+ * 編輯其他語言時，有翻譯的欄位（地址、成功訊息）顯示翻譯且唯讀：設定存的是預設語言的原文，
+ * 翻譯在「語言 → 翻譯字串」修改。
+ */
 function useSiteObject( name, defaults ) {
 	const [ value, setValue ] = useEntityProp( 'root', 'site', name );
+	const lang = useEditingLang();
 	const current = { ...defaults, ...( value || {} ) };
+	const translated = editorData().translated?.[ lang ]?.[ name ] || {};
 	const update = ( key, next ) => setValue( { ...current, [ key ]: next } );
-	return [ current, update ];
+	return [ { ...current, ...translated }, update, Object.keys( translated ) ];
 }
+
+/** 唯讀欄位的提示。 */
+export const translatedFieldHelp = () => __( '這是翻譯後的文字，請到「語言 → 翻譯字串」修改。', 'chia-lin' );
 
 export const useContact = () => useSiteObject( 'chln_contact', CONTACT_DEFAULTS );
 export const useInquirySettings = () => useSiteObject( 'chln_inquiry', INQUIRY_DEFAULTS );

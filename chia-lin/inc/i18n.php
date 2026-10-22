@@ -37,6 +37,55 @@ function chln_default_lang() {
 }
 
 /**
+ * 各選單位置在各語言指定的選單（Polylang「選單」設定），例如 primary → { zh: 59, en: 211 }；沒有 Polylang 時為空.
+ *
+ * @return array<string, array<string, int>>
+ */
+function chln_language_menus() {
+	$options = get_option( 'polylang' );
+	$menus   = $options['nav_menus'][ get_stylesheet() ] ?? array();
+	return is_array( $menus ) ? array_map( static fn( $by_lang ) => array_map( 'intval', (array) $by_lang ), $menus ) : array();
+}
+
+/**
+ * 編輯器中正在編輯的文章語言（Polylang）；網站編輯器、沒有 Polylang 時為空，由編輯器腳本依範本組件名稱判斷.
+ *
+ * @return string
+ */
+function chln_editor_post_lang() {
+	$post = get_post();
+	if ( ! $post || ! function_exists( 'pll_get_post_language' ) ) {
+		return '';
+	}
+	return (string) pll_get_post_language( $post->ID );
+}
+
+/**
+ * 網站設定中依語言翻譯的文字（地址、詢價成功訊息），給編輯器顯示：{ en: { chln_contact: { address: … }, chln_inquiry: { success: … } } }.
+ * 這些欄位存的是預設語言的原文，其他語言在編輯器中唯讀，翻譯到「語言 → 翻譯字串」修改.
+ *
+ * @return array<string, array<string, array<string, string>>>
+ */
+function chln_editor_translated_settings() {
+	if ( ! function_exists( 'pll_translate_string' ) ) {
+		return array();
+	}
+	$contact = wp_parse_args( (array) get_option( 'chln_contact', array() ), chln_contact_defaults() );
+	$inquiry = wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
+	$out     = array();
+	foreach ( pll_languages_list() as $lang ) {
+		if ( chln_default_lang() === $lang ) {
+			continue;
+		}
+		foreach ( chln_translatable_contact_keys() as $key ) {
+			$out[ $lang ]['chln_contact'][ $key ] = pll_translate_string( (string) $contact[ $key ], $lang );
+		}
+		$out[ $lang ]['chln_inquiry']['success'] = pll_translate_string( (string) $inquiry['success'], $lang );
+	}
+	return $out;
+}
+
+/**
  * 目前語言的首頁網址（中文 /、英文 /en/）加上路徑.
  *
  * @param string $path 以 / 開頭的路徑，可含 #錨點.
@@ -202,4 +251,34 @@ add_action(
 		}
 	},
 	20
+);
+
+/**
+ * REST 文章列表依 ?lang= 過濾：Polylang 免費版的編輯器已自動在請求加上 lang（目前編輯的語言），
+ * 但伺服器端只有付費版才處理。補上後，編輯器裡最新消息、產品等預覽只列同語言的內容.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		if ( ! function_exists( 'pll_is_translated_post_type' ) ) {
+			return;
+		}
+		foreach ( get_post_types( array( 'show_in_rest' => true ) ) as $post_type ) {
+			if ( ! pll_is_translated_post_type( $post_type ) ) {
+				continue;
+			}
+			add_filter(
+				'rest_' . $post_type . '_query',
+				static function ( $args, $request ) {
+					$lang = sanitize_key( (string) $request['lang'] );
+					if ( $lang && in_array( $lang, pll_languages_list(), true ) ) {
+						$args['lang'] = $lang;
+					}
+					return $args;
+				},
+				10,
+				2
+			);
+		}
+	}
 );
