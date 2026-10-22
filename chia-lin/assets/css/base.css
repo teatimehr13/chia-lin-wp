@@ -33,7 +33,7 @@
   --chln-fs-h4: clamp(1.375rem, 1.1806rem + 0.829vw, 1.84375rem);
   --chln-space-16: clamp(2rem, 1rem + 3.3333vw, 4rem);
   --chln-space-24: clamp(3rem, 1.5rem + 5vw, 6rem);
-  /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：手機 56px 起，約 1010px 寬以上 120px */
+  /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：768px 寬約 98px，約 1010px 寬以上 120px；767px 以下見下方固定 48px */
   --chln-section-space: clamp(3.5rem, 1.643rem + 9.286vw, 7.5rem);
   --chln-gutter: 1.25rem;
   --chln-wide: 80rem;
