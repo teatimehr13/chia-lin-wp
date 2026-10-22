@@ -113,6 +113,11 @@
   padding-top: var(--chln-heading-gap);
 }
 
+/* 標題區已有底線，清單第一則不再畫上線 */
+.news-archive-inner .news-item:first-child {
+  border-top: 0;
+}
+
 @media (max-width: 991px) {
   .news-archive {
     padding-bottom: 5rem;
