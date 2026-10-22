@@ -50,12 +50,7 @@
   padding-block: 5rem var(--chln-section-space);
 }
 
-/* 左欄：說明與聯絡資訊，捲動時固定在畫面上：Header（5rem）與管理列之下再留 2.5rem */
-.inquiry-side {
-  position: sticky;
-  top: calc(5rem + var(--wp-admin--admin-bar--height, 0px) + 2.5rem);
-}
-
+/* 左欄：說明與聯絡資訊 */
 .inquiry-side-title {
   margin: 0 0 1rem;
   font-size: 1.625rem;
@@ -388,10 +383,6 @@ a.inquiry-item-name:hover {
   .inquiry-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
-  }
-
-  .inquiry-side {
-    position: static;
   }
 }
 
