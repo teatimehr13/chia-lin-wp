@@ -133,7 +133,7 @@
 /* 內頁：寬度 60rem（960px）置中；日期與標題下方細線；內文是後台編輯的區塊內容 */
 
 .news-single {
-  padding: 0 var(--chln-gutter) var(--chln-space-16);
+  padding: 0 var(--chln-gutter) var(--chln-space-24);
 }
 
 .news-single-inner {
@@ -143,22 +143,22 @@
 }
 
 .news-single-header {
-  margin-block: 2.5rem;
-  padding-bottom: 2rem;
+  margin-block: var(--chln-space-16);
+  padding-bottom: 2.5rem;
   border-bottom: 1px solid var(--wp--preset--color--divider);
 }
 
 .news-single-title {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
   font-size: var(--wp--preset--font-size--page-title);
 }
 
 .news-single-content {
-  line-height: 1.9;
+  line-height: 2;
 }
 
 .news-single-content > * + * {
-  margin-top: 1.25em;
+  margin-top: 1.5em;
 }
 
 .news-single-content :is(h2, h3, h4) {
@@ -189,8 +189,8 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 1.5rem;
-  margin-top: 4rem;
-  padding-top: 2rem;
+  margin-top: var(--chln-space-24);
+  padding-top: 2.5rem;
   border-top: 1px solid var(--wp--preset--color--divider);
 }
 
