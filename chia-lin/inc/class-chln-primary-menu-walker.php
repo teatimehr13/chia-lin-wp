@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * subitem、sublink、description（子項目的「描述」）、all（「查看全部」連結）.
  * all_label：「查看全部」文字，連到父項目網址；空字串時不輸出.
  * 下拉按鈕帶一個箭頭圖示（nav-trigger-icon），手機選單展開子項目時使用.
+ * 有子項目的第一層：有網址時輸出「連結＋只有箭頭的 trigger 按鈕」，沒有網址時整個項目就是 trigger 按鈕.
  */
 class Chln_Primary_Menu_Walker extends Walker_Nav_Menu {
 
@@ -84,8 +85,17 @@ class Chln_Primary_Menu_Walker extends Walker_Nav_Menu {
 
 		$this->parents[] = $item;
 		$submenu_id      = 'nav-submenu-' . $item->ID;
+		$trigger         = ' type="button" data-nav-trigger aria-expanded="false" aria-controls="' . esc_attr( $submenu_id ) . '" data-state="closed"';
 		$output         .= '<li' . chln_menu_class( $args, 'item' ) . ' data-nav-item>';
-		$output         .= '<button' . chln_menu_class( $args, 'trigger' ) . ' type="button" data-nav-trigger aria-expanded="false" aria-controls="' . esc_attr( $submenu_id ) . '" data-state="closed">' . $title . chln_icon( 'arrow-down', 'nav-trigger-icon' ) . '</button>';
+		if ( $link ) {
+			// 有網址的父項目：文字是連結（例如產品介紹 → /products/），旁邊的箭頭按鈕展開子選單.
+			/* translators: %s: 選單項目名稱 */
+			$label   = sprintf( __( '展開「%s」子選單', 'chia-lin' ), wp_strip_all_tags( $title ) );
+			$output .= '<a' . chln_menu_class( $args, 'link' ) . $link . '>' . $title . '</a>';
+			$output .= '<button' . chln_menu_class( $args, 'trigger' ) . $trigger . ' aria-label="' . esc_attr( $label ) . '">' . chln_icon( 'arrow-down', 'nav-trigger-icon' ) . '</button>';
+		} else {
+			$output .= '<button' . chln_menu_class( $args, 'trigger' ) . $trigger . '>' . $title . chln_icon( 'arrow-down', 'nav-trigger-icon' ) . '</button>';
+		}
 		$output         .= '<div' . chln_menu_class( $args, 'submenu' ) . ' id="' . esc_attr( $submenu_id ) . '" data-nav-submenu data-state="closed" inert>';
 	}
 

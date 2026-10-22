@@ -36,10 +36,21 @@ function PrimaryMenu( { items, isOpen } ) {
 			{ items.map( ( item ) =>
 				item.children.length ? (
 					<li className={ MENU_CLASSES.item } data-nav-item data-state={ state } key={ item.id }>
-						<button className={ MENU_CLASSES.trigger } type="button" data-nav-trigger aria-expanded={ isOpen } data-state={ state }>
-							{ item.title }
-							<Icon name="arrow-down" className="nav-trigger-icon" />
-						</button>
+						{ item.url ? (
+							<>
+								<a className={ MENU_CLASSES.link } href={ item.url }>
+									{ item.title }
+								</a>
+								<button className={ MENU_CLASSES.trigger } type="button" data-nav-trigger aria-expanded={ isOpen } data-state={ state } aria-label={ item.title }>
+									<Icon name="arrow-down" className="nav-trigger-icon" />
+								</button>
+							</>
+						) : (
+							<button className={ MENU_CLASSES.trigger } type="button" data-nav-trigger aria-expanded={ isOpen } data-state={ state }>
+								{ item.title }
+								<Icon name="arrow-down" className="nav-trigger-icon" />
+							</button>
+						) }
 						<div className={ MENU_CLASSES.submenu } data-nav-submenu data-state={ state }>
 							<ul className={ MENU_CLASSES.submenuList }>
 								{ item.children.map( ( child ) => (

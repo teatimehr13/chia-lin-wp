@@ -84,8 +84,33 @@
 .primary-nav-link:hover,
 .primary-nav-link[aria-current="page"],
 .primary-nav-trigger:hover,
-.primary-nav-trigger[data-state="open"] {
+.primary-nav-trigger[data-state="open"],
+.primary-nav-item[data-state="open"] > .primary-nav-link {
   color: var(--wp--preset--color--primary);
+}
+
+/* 有網址的父項目（產品介紹）：文字是連結，滑過時展開下拉；只有箭頭的展開按鈕平常隱藏，鍵盤移到時才顯示 */
+.primary-nav-link + .primary-nav-trigger:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.primary-nav-link + .primary-nav-trigger:focus-visible {
+  margin-left: 0.375rem;
+}
+
+.primary-nav-link + .primary-nav-trigger .nav-trigger-icon {
+  display: block;
+  width: 0.575rem;
+  height: auto;
+}
+
+.primary-nav-item[data-nav-item] {
+  display: flex;
+  align-items: center;
 }
 
 .mega-menu {
@@ -467,6 +492,34 @@
 
   .primary-nav-trigger[data-state="open"] .nav-trigger-icon {
     transform: rotate(180deg);
+  }
+
+  /* 有網址的父項目：左邊文字連到該頁，右邊箭頭按鈕展開子選單（中間一條細線分隔） */
+  .primary-nav-item[data-nav-item] {
+    flex-wrap: wrap;
+  }
+
+  .primary-nav-item[data-nav-item] > .primary-nav-link {
+    flex: 1;
+    width: auto;
+  }
+
+  .primary-nav-link + .primary-nav-trigger:not(:focus-visible),
+  .primary-nav-link + .primary-nav-trigger:focus-visible {
+    position: static;
+    justify-content: center;
+    align-self: stretch;
+    width: 3.25rem;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border-left: 1px solid var(--wp--preset--color--surface);
+    clip-path: none;
+  }
+
+  .primary-nav-item[data-nav-item] > .mega-menu {
+    flex-basis: 100%;
   }
 
   .mega-menu {
