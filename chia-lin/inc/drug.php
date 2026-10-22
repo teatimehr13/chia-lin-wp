@@ -210,7 +210,9 @@ function chln_drug_card( $post_id, $ingredient_label, $lazy = true, $inquiry_lab
 	$html .= '<a class="drug-card-media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $image . '</a>';
 	$html .= '<div class="drug-card-body">';
 	$html .= '<h3 class="drug-card-title"><a class="drug-card-title-link" href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';
-	$html .= '<p class="drug-card-ingredient">' . esc_html( $ingredient_label . $ingredient ) . '</p>';
+	// 英文前綴（Ingredients:）與內容之間空一格；中文前綴（【主成分】）直接接上.
+	$separator = preg_match( '/[A-Za-z:]$/', $ingredient_label ) ? ' ' : '';
+	$html     .= '<p class="drug-card-ingredient">' . esc_html( $ingredient_label . $separator . $ingredient ) . '</p>';
 	if ( '' !== $inquiry_label ) {
 		$context = array(
 			'item' => array(

@@ -60,7 +60,7 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 					<?php if ( '' !== $chln_value ) : ?>
 						<li>
 							<?php echo chln_line_icon( $chln_icon, 'inquiry-contact-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span class="screen-reader-text"><?php echo chln_text( $chln_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>：</span>
+							<span class="screen-reader-text"><?php echo chln_text( $chln_label ) . esc_html__( '：', 'chia-lin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<span class="inquiry-contact-value">
 								<?php echo $chln_url ? '<a href="' . esc_url( $chln_url ) . '">' . esc_html( $chln_value ) . '</a>' : esc_html( $chln_value ); ?>
 								<?php if ( $chln_is_address && chln_has_text( $attributes['mapLinkLabel'] ) ) : ?>
@@ -111,7 +111,7 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 				data-wp-init="callbacks.init"
 				data-wp-bind--hidden="!state.hasItems"
 			>
-				<p class="inquiry-label"><span><?php echo chln_text( $attributes['itemsLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><span class="inquiry-items-count">（<span data-wp-text="state.count">0</span>）</span></p>
+				<p class="inquiry-label"><span><?php echo chln_text( $attributes['itemsLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><span class="inquiry-items-count"><?php esc_html_e( '（', 'chia-lin' ); ?><span data-wp-text="state.count">0</span><?php esc_html_e( '）', 'chia-lin' ); ?></span></p>
 				<div class="inquiry-items-body">
 					<ul class="inquiry-items-list" id="inquiry-items-list">
 						<template data-wp-each--item="state.items" data-wp-each-key="context.item.id">

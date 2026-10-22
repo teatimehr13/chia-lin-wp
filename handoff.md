@@ -65,8 +65,9 @@
 - **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組｜說明在上，下方四張卡片（991px 以下兩欄、767px 以下一欄；白底細框＋淡陰影、圓角同產品卡片，滑過框線變藍）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem，暫時的示意圖），由 `chln/service-item` 的 `icon` 欄位選。
 - **最新消息**（WordPress 原生文章）：列表 `/news/`（`home.php` → `parts/news-archive.html`，`chln/news-archive`）、單篇（`single.php` → `parts/news-single.html`，`chln/news-single`：日期、標題、內文、上一則｜回列表｜下一則）、首頁區塊 `chln/recent-news`（最新 5 則，沒有文章時整段不顯示）。共用輸出在 `inc/news.php`，樣式在 `assets/css/news.css`。純文字列表、不分類。首頁「下方接行動呼籲的較大留白」從最新品項移到最新消息。文章網址目前是 `/%postname%/`（例如 `/news-sample-3/`）。
 - **多語言（進行中，Polylang 免費版）**：中文預設（網址不變）、英文 `/en/`。`inc/i18n.php`：`chln_template_part()` 依語言挑 `parts/*-en.html`、`chln_url()` 把站內路徑換成目前語言的頁面、`chln_home_url()`、頁首語言切換 `chln_language_switcher()`。程式字串英文在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）。地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文、品名用中文版。`chln_drug_count()` 只算目前語言。
-  - 已完成：語言設定、英文樣板組件、英文首頁（2522）／聯絡（2523，/en/contact-us/）／消息頁（2524，/en/latest-news/）、英文選單（211、212）、43 個英文藥品分類、5 篇英文示範消息。
-  - **待辦**：175 項藥品的英文版（名稱、ACF 欄位；醫藥內容上線前須藥師確認）；英文首頁 175+ 目前顯示 0+；手機版與後台編輯器檢查。
+  - 已完成：語言設定、英文樣板組件、英文首頁（2522）／聯絡（2523，/en/contact-us/）／消息頁（2524，/en/latest-news/）、英文選單（211、212）、43 個英文藥品分類、5 篇英文示範消息、175 項藥品英文版（網址 /en/drug/…，名稱為「廠牌拼音＋學名＋劑型」，圖片、分類、排序照中文版）。
+  - 英文頁面的殘留中文已清掉：產品附圖替代文字改「名稱 image N」、CPT 名稱與分類名稱在英文頁面改用翻譯、頁尾 QR code 替代文字、聯絡頁全形標點。手機 390px 無橫向捲軸（英文數據說明在手機縮成 13px 並可斷字）。
+  - **待辦**：藥品英文是示範稿，醫藥內容（主成分、用法、適應症）與廠牌英文名稱上線前須藥師／嘉林確認：對照表 `backups/db-content-2026-10/drugs-translation-review.csv`（Excel 可開）。後台編輯器未檢查。新增藥品時要在後台另外建立英文版（Polylang「+」）。
 - **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
 
 ## 待辦（依優先順序）
@@ -103,6 +104,7 @@
   - 首頁（447）在最新品項與行動呼籲之間插入 `<!-- wp:chln/recent-news /-->`（修改前備份 `backups/db-content-2026-10/home-447-before-news.html`）。
   - 主選單（59）在「關於我們」後加「最新消息」；頁尾選單（60）「關於嘉林」下、「產品介紹」後加「最新消息」。
   - 首頁四個服務卡片加了 `icon`、`eyebrow`（DISTRIBUTION、SUPPLEMENTS、WEIGHT CARE、OEM）欄位（修改前備份 `backups/db-content-2026-10/home-447-before-service-icons.html`）。
+  - Polylang：設定（語言 zh／en、網址、要翻譯的內容）、英文頁面 2522～2524、英文選單 211／212、43 個英文分類、5 篇英文消息、175 項英文藥品、翻譯字串（地址、詢價成功訊息）。上線時整個資料庫一起搬最省事；只搬部分時以上都要包含。
   - 「Hello world!」（1）移到垃圾桶；5 篇示範消息（2512～2516）上線前刪除。
 - **備份**：修改前的內容在 `backups/db-content-2026-10/`（不進 git）。
 - **主視覺說明的新文案**：只改了區塊的預設值（`hero/block.json`），首頁本身用預設值，不用搬資料庫。

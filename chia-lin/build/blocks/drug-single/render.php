@@ -71,14 +71,19 @@ if ( $chln_multi ) {
  * @return string
  */
 $chln_gallery_id = 'drug-' . $chln_id;
-$chln_figure     = static function ( $id, $first ) use ( $chln_gallery_id ) {
+$chln_figure     = static function ( $id, $first, $index ) use ( $chln_gallery_id, $chln_title ) {
+	// 圖片各語言共用，替代文字是中文；其他語言改用「名稱 圖片 N」.
+	$alt = chln_lang() === chln_default_lang()
+		? (string) get_post_meta( $id, '_wp_attachment_image_alt', true )
+		/* translators: 1: 藥品名稱, 2: 第幾張 */
+		: sprintf( __( '%1$s 圖片 %2$d', 'chia-lin' ), $chln_title, $index + 1 );
 	$img    = wp_get_attachment_image(
 		$id,
 		'large',
 		false,
 		array(
 			'class'   => 'wp-image-' . $id,
-			'alt'     => (string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
+			'alt'     => $alt,
 			'loading' => $first ? false : 'lazy',
 		)
 	);
@@ -101,7 +106,7 @@ $chln_figure     = static function ( $id, $first ) use ( $chln_gallery_id ) {
 };
 $chln_figures = array();
 foreach ( $chln_images as $chln_index => $chln_image ) {
-	$chln_figures[] = $chln_figure( $chln_image, 0 === $chln_index );
+	$chln_figures[] = $chln_figure( $chln_image, 0 === $chln_index, $chln_index );
 }
 // 燈箱的上一張／下一張：與 WordPress 相簿區塊（blocks/gallery.php）相同，外層以 core/gallery 的 context
 // 標出 galleryId，並依顯示順序寫入各圖的 order 與「第幾張／共幾張」的說明.

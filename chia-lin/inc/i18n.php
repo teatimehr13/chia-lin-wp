@@ -135,6 +135,42 @@ function chln_language_switcher() {
 }
 
 /**
+ * 產品列表的頁面標題（瀏覽器分頁）：藥品的類型名稱由 CPT UI 設定為中文，改用可翻譯的字串.
+ */
+add_filter(
+	'post_type_archive_title',
+	static function ( $title, $post_type ) {
+		return 'drug' === $post_type ? __( '藥品', 'chia-lin' ) : $title;
+	},
+	10,
+	2
+);
+
+/**
+ * 藥品與藥品分類的類型名稱（CPT UI 設定為中文，出現在訂閱來源標題等處）：其他語言改用翻譯.
+ */
+add_action(
+	'wp',
+	static function () {
+		if ( chln_lang() === chln_default_lang() ) {
+			return;
+		}
+		$drug = get_post_type_object( 'drug' );
+		if ( $drug ) {
+			$drug->labels->name          = __( '藥品', 'chia-lin' );
+			$drug->labels->singular_name = __( '藥品', 'chia-lin' );
+			$drug->label                 = $drug->labels->name;
+		}
+		$category = get_taxonomy( 'drug_category' );
+		if ( $category ) {
+			$category->labels->name          = __( '藥品分類', 'chia-lin' );
+			$category->labels->singular_name = __( '藥品分類', 'chia-lin' );
+			$category->label                 = $category->labels->name;
+		}
+	}
+);
+
+/**
  * 聯絡資訊中要依語言翻譯的欄位（電話、Email 不分語言）.
  *
  * @return string[]

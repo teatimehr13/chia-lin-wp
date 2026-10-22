@@ -110,3 +110,21 @@ msgstr "Other"
 
 msgid "詳細介紹"
 msgstr "Details"
+
+msgid "藥品"
+msgstr "Products"
+
+msgid "藥品分類"
+msgstr "Product categories"
+
+msgid "%1$s 圖片 %2$d"
+msgstr "%1$s image %2$d"
+
+msgid "："
+msgstr ": "
+
+msgid "（"
+msgstr " ("
+
+msgid "）"
+msgstr ")"
