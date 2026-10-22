@@ -67,14 +67,15 @@ function chln_section_intro( $eyebrow, $heading, $id ) {
  * @param string $css_class       form 的 class.
  * @param string $placeholder 提示文字.
  * @param bool   $with_button 是否顯示搜尋按鈕.
+ * @param bool   $autofocus   輸入框加 autofocus（Header 的搜尋 popover：打開時游標直接在輸入框）.
  * @return string
  */
-function chln_search_form( $css_class, $placeholder, $with_button = true ) {
+function chln_search_form( $css_class, $placeholder, $with_button = true, $autofocus = false ) {
 	$id   = wp_unique_id( 'search-' );
 	$html = '<form class="' . esc_attr( $css_class ) . '" role="search" method="get" action="' . esc_url( chln_home_url() ) . '">';
 	// 搜尋只搜藥品（inc/drug.php）.
 	$html .= '<label class="screen-reader-text" for="' . esc_attr( $id ) . '">' . esc_html__( '搜尋產品', 'chia-lin' ) . '</label>';
-	$html .= '<input class="search-input" type="search" id="' . esc_attr( $id ) . '" name="s" value="' . esc_attr( get_search_query() ) . '" placeholder="' . esc_attr( $placeholder ) . '">';
+	$html .= '<input class="search-input" type="search" id="' . esc_attr( $id ) . '" name="s" value="' . esc_attr( get_search_query() ) . '" placeholder="' . esc_attr( $placeholder ) . '"' . ( $autofocus ? ' autofocus' : '' ) . '>';
 	if ( $with_button ) {
 		$html .= '<button class="search-submit" type="submit" aria-label="' . esc_attr__( '搜尋', 'chia-lin' ) . '">' . chln_icon( 'search', 'search-icon' ) . '</button>';
 	}

@@ -93,6 +93,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
 						label={ __( '搜尋框提示文字', 'chia-lin' ) }
+						help={ __( '顯示在點放大鏡後展開的搜尋列，以及手機選單底部的搜尋框。', 'chia-lin' ) }
 						value={ searchPlaceholder }
 						onChange={ ( value ) => setAttributes( { searchPlaceholder: value } ) }
 					/>
@@ -123,7 +124,9 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							<SearchForm className="search-form search-form-offcanvas" placeholder={ searchPlaceholder } />
 						</div>
 					</nav>
-					<SearchForm className="search-form search-form-header" placeholder={ searchPlaceholder } />
+					<button className="header-search-toggle" type="button" aria-label={ __( '搜尋', 'chia-lin' ) }>
+						<Icon name="search" className="header-search-icon" />
+					</button>
 					<div className="header-inquiry">
 						<a className="header-inquiry-link" href="/" aria-label={ inquiryLabel }>
 							<Icon name="inquiry" className="header-inquiry-icon" />
