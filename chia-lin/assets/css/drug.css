@@ -8,6 +8,10 @@
 }
 
 /* 標題區：沿用聯絡我們的 .page-heading-inner（contact.css：上下留白、下方細線），上方多了麵包屑 */
+.drug-archive-heading {
+  padding-top: var(--chln-crumb-top);
+}
+
 .drug-archive-heading .breadcrumbs {
   margin-bottom: 1.25rem;
 }
@@ -56,14 +60,6 @@
   height: 0.75rem;
   margin-right: 0.625rem;
   opacity: 0.35;
-}
-
-.drug-nav-count {
-  margin-left: auto;
-  padding-left: 0.75rem;
-  color: var(--chln-muted);
-  font-size: var(--chln-fs-xs);
-  font-weight: 400;
 }
 
 .drug-nav-parent.is-expanded .drug-nav-icon {
@@ -288,7 +284,7 @@ a.page-numbers:hover {
   }
 }
 
-/* 藥品內頁：圖片與相簿、產品資訊、相關產品 */
+/* 藥品內頁：圖片（左側直排縮圖）、右側摘要與加入詢價、下方產品資訊、相關產品 */
 
 .drug-detail {
   padding: 0 var(--chln-gutter) var(--chln-space-16);
@@ -297,55 +293,87 @@ a.page-numbers:hover {
 .drug-detail-inner {
   max-width: var(--chln-wide);
   margin: 0 auto;
+  padding-top: var(--chln-crumb-top);
+}
+
+/* 圖片 55%、摘要 45%；991px 以下上下排列 */
+.drug-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
+  align-items: start;
+  column-gap: 3rem;
   padding-top: 2.5rem;
 }
 
-.drug-detail-grid {
+/* 主圖與卡片圖片相同做法（base.css 的 .drug-card-media）：4:3 灰底框，圖片完整縮在框內
+   （主圖較大，縮到 85%；卡片是 75%），直的、橫的圖都放得下；有相簿時縮圖直排在左側（767px 以下移到主圖下方） */
+.drug-media.has-thumbs {
   display: grid;
-  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
-  column-gap: 2.5rem;
-  padding-top: 1.25rem;
-}
-
-.drug-media-main {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid var(--wp--preset--color--border);
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
 }
 
 .drug-media-link {
-  display: block;
-  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 4 / 3;
-  padding: 1.5rem;
+  overflow: hidden;
+  background: var(--wp--preset--color--surface);
 }
 
 .drug-media-link img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+.drug-thumbs {
+  display: grid;
+  gap: 0.75rem;
+  order: -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 縮圖：同樣灰底；平常不加框，目前顯示的那張藍框 */
+.drug-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  background: var(--wp--preset--color--surface);
+  cursor: pointer;
+}
+
+.drug-thumb:hover,
+.drug-thumb.is-current {
+  border-color: var(--wp--preset--color--primary);
+}
+
+.drug-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.drug-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
+/* 右側摘要：991px 以上捲動時固定在 Header 下方 */
+@media (min-width: 992px) {
+  .drug-info {
+    position: sticky;
+    top: calc(5rem + var(--wp-admin--admin-bar--height, 0px) + 2rem);
+  }
 }
 
-.drug-gallery-link {
-  display: block;
-  padding: 1rem;
-  border: 1px solid var(--wp--preset--color--border);
-}
-
-.drug-gallery-link img {
-  display: block;
-  width: 100%;
+.drug-eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--wp--preset--color--primary);
+  font-size: var(--chln-fs-s);
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 
 .drug-title {
@@ -375,28 +403,21 @@ a.page-numbers:hover {
   margin: 0;
 }
 
-.drug-field.is-multiline .drug-field-value {
-  white-space: pre-line;
-}
-
-.drug-field.is-long .drug-field-value {
-  line-height: 1.75;
-}
-
 /* 加入詢價（Interactivity API store「chln/inquiry」）：按鈕＋已加入時的提示與前往詢價連結 */
 .drug-inquiry {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
   margin-top: 2rem;
+}
+
+.drug-inquiry-add {
+  justify-content: center;
+  width: 100%;
 }
 
 .drug-inquiry-status {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 0;
+  margin: 1rem 0 0;
   color: var(--chln-muted);
   font-size: var(--chln-fs-s);
 }
@@ -409,10 +430,46 @@ a.page-numbers:hover {
   color: var(--wp--preset--color--primary);
 }
 
+/* 產品資訊：主成分等較長的欄位，全寬，欄位名稱欄較寬 */
+.drug-details {
+  margin-top: var(--chln-space-16);
+}
+
+.drug-details-title {
+  font-size: var(--chln-fs-h4);
+}
+
+.drug-details .drug-fields {
+  margin-top: 1.25rem;
+}
+
+.drug-details .drug-field {
+  grid-template-columns: 10rem minmax(0, 1fr);
+}
+
+.drug-details .drug-field-value {
+  white-space: pre-line;
+  line-height: 1.85;
+}
+
 @media (max-width: 767px) {
-  .drug-field {
+  .drug-field,
+  .drug-details .drug-field {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
+  }
+
+  .drug-detail-grid {
+    padding-top: 1.5rem;
+  }
+
+  .drug-media.has-thumbs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .drug-thumbs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    order: 0;
   }
 }
 
@@ -470,7 +527,7 @@ a.page-numbers:hover {
 @media (max-width: 991px) {
   .drug-detail-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    gap: 2rem;
   }
 
   .drug-related-grid {
@@ -478,8 +535,3 @@ a.page-numbers:hover {
   }
 }
 
-@media (max-width: 767px) {
-  .drug-detail-inner {
-    padding-top: 1.25rem;
-  }
-}

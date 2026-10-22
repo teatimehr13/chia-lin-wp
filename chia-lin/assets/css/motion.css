@@ -195,7 +195,7 @@
   box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--wp--preset--color--black) 8%, transparent);
 }
 
-.drug-media-main:hover img {
+.drug-media-link:hover img {
   transform: scale(1.04);
 }
 

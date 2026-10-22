@@ -91,7 +91,6 @@ export default function Edit( { attributes, setAttributes } ) {
 									<a className="drug-nav-parent is-active" href="/">
 										<Icon name="chevron-right" className="drug-nav-icon" />
 										{ allLabel }
-										<span className="drug-nav-count">{ total }</span>
 									</a>
 								</li>
 							) }
@@ -100,7 +99,6 @@ export default function Edit( { attributes, setAttributes } ) {
 									<a className="drug-nav-parent" href="/">
 										<Icon name="chevron-right" className="drug-nav-icon" />
 										{ node.name }
-										<span className="drug-nav-count">{ node.total }</span>
 									</a>
 								</li>
 							) ) }

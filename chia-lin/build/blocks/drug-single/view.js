@@ -1,0 +1,1 @@
+import{getContext as t,store as e}from"@wordpress/interactivity";e("chln/drug-media",{state:{get image(){const e=t();return e.images[e.current]},get isCurrent(){const e=t();return e.current===e.index}},actions:{show(){const e=t();e.current=e.index}}});

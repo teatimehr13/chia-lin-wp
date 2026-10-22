@@ -37,6 +37,8 @@
   --chln-section-space: clamp(3.5rem, 1.643rem + 9.286vw, 7.5rem);
   /* 頁面標題（.page-heading-inner）的分隔線到下方內容：聯絡我們、藥品列表共用；767px 以下 2rem */
   --chln-heading-gap: 3rem;
+  /* 頁首到麵包屑：藥品列表、藥品內頁共用；767px 以下 1.25rem */
+  --chln-crumb-top: 2.5rem;
   --chln-gutter: 1.25rem;
   --chln-wide: 80rem;
   --chln-muted: color-mix(in srgb, var(--wp--preset--color--black) 42%, transparent);
@@ -48,6 +50,7 @@
     /* 手機的區塊上下留白固定 48px */
     --chln-section-space: 3rem;
     --chln-heading-gap: 2rem;
+    --chln-crumb-top: 1.25rem;
   }
 }
 

@@ -181,34 +181,6 @@ function chln_drug_category_tree() {
 }
 
 /**
- * 分類（含子分類）中已發布的藥品數；同時屬於父、子分類的藥品只算一次.
- *
- * @param WP_Term $term 分類.
- * @return int
- */
-function chln_drug_term_total( $term ) {
-	$query = new WP_Query(
-		array(
-			'post_type'              => 'drug',
-			'post_status'            => 'publish',
-			'posts_per_page'         => 1,
-			'fields'                 => 'ids',
-			'update_post_meta_cache' => false,
-			'update_post_term_cache' => false,
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- 側欄每個第一層分類一次.
-			'tax_query'              => array(
-				array(
-					'taxonomy'         => 'drug_category',
-					'terms'            => $term->term_id,
-					'include_children' => true,
-				),
-			),
-		)
-	);
-	return (int) $query->found_posts;
-}
-
-/**
  * 藥品卡片（首頁最新品項、列表、相關產品共用）.
  *
  * 整張卡由名稱連結延伸覆蓋（點卡片任何位置都進產品頁）；加入詢價按鈕疊在連結上方.
@@ -435,7 +407,6 @@ add_action(
 						$tree[] = array(
 							'id'       => $node['term']->term_id,
 							'name'     => $node['term']->name,
-							'total'    => chln_drug_term_total( $node['term'] ),
 							'children' => array_map(
 								static function ( $child ) {
 									return array(

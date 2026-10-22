@@ -5,7 +5,7 @@
   "title": "藥品內頁",
   "category": "chln",
   "icon": "media-document",
-  "description": "藥品內頁的版面：麵包屑、圖片與相簿、產品資訊（ACF 欄位，沒填的不顯示）與相關產品。內容自動產生，這裡只編輯固定文字。",
+  "description": "藥品內頁的版面：麵包屑、圖片（縮圖切換）、摘要與加入詢價、產品資訊（ACF 欄位，沒填的不顯示）與相關產品。內容自動產生，這裡只編輯固定文字。",
   "textdomain": "chia-lin",
   "supports": {
     "html": false,
@@ -54,6 +54,11 @@
       "role": "content",
       "default": "詳細介紹"
     },
+    "detailsHeading": {
+      "type": "string",
+      "role": "content",
+      "default": "產品資訊"
+    },
     "relatedHeading": {
       "type": "string",
       "role": "content",
@@ -91,5 +96,6 @@
     }
   },
   "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
   "render": "file:./render.php"
 }

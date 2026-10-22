@@ -79,7 +79,7 @@ if ( '' !== $chln_inquiry ) {
 			<ul class="drug-nav">
 				<?php if ( $chln_all_url && '' !== $chln_all_label ) : ?>
 					<li class="drug-nav-item">
-						<a class="drug-nav-parent<?php echo $chln_all_current ? ' is-active' : ''; ?>" href="<?php echo esc_url( $chln_all_url ); ?>"<?php echo $chln_all_current ? ' aria-current="page"' : ''; ?>><?php echo chln_icon( 'chevron-right', 'drug-nav-icon' ) . esc_html( $chln_all_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="drug-nav-count"><?php echo esc_html( number_format_i18n( (int) wp_count_posts( 'drug' )->publish ) ); ?></span></a>
+						<a class="drug-nav-parent<?php echo $chln_all_current ? ' is-active' : ''; ?>" href="<?php echo esc_url( $chln_all_url ); ?>"<?php echo $chln_all_current ? ' aria-current="page"' : ''; ?>><?php echo chln_icon( 'chevron-right', 'drug-nav-icon' ) . esc_html( $chln_all_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					</li>
 				<?php endif; ?>
 				<?php foreach ( $chln_tree as $chln_node ) : ?>
@@ -88,7 +88,7 @@ if ( '' !== $chln_inquiry ) {
 					$chln_expanded = $chln_current && $chln_current->parent === $chln_node['term']->term_id;
 					?>
 					<li class="drug-nav-item">
-						<a class="drug-nav-parent<?php echo $chln_open ? ' is-active' : ''; ?><?php echo $chln_expanded ? ' is-expanded' : ''; ?>" href="<?php echo esc_url( chln_term_url( $chln_node['term'] ) ); ?>"<?php echo $chln_current && $chln_current->term_id === $chln_node['term']->term_id ? ' aria-current="page"' : ''; ?>><?php echo chln_icon( 'chevron-right', 'drug-nav-icon' ) . esc_html( $chln_node['term']->name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="drug-nav-count"><?php echo esc_html( number_format_i18n( chln_drug_term_total( $chln_node['term'] ) ) ); ?></span></a>
+						<a class="drug-nav-parent<?php echo $chln_open ? ' is-active' : ''; ?><?php echo $chln_expanded ? ' is-expanded' : ''; ?>" href="<?php echo esc_url( chln_term_url( $chln_node['term'] ) ); ?>"<?php echo $chln_current && $chln_current->term_id === $chln_node['term']->term_id ? ' aria-current="page"' : ''; ?>><?php echo chln_icon( 'chevron-right', 'drug-nav-icon' ) . esc_html( $chln_node['term']->name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 						<?php if ( $chln_open && $chln_node['children'] ) : ?>
 							<ul class="drug-nav-children">
 								<?php foreach ( $chln_node['children'] as $chln_child ) : ?>
