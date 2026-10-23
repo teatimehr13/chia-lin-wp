@@ -1,8 +1,11 @@
 <?php
 /**
- * 詢價文章類型（inquiry）：只在後台使用，前台不公開.
+ * 詢價紀錄（文章類型 inquiry）：只在後台使用，前台不公開.
  *
- * @package chia-lin-inquiry
+ * 每筆的欄位存在 inquiry_{欄位名稱}，另外有 inquiry_items（詢價清單的一行文字「名稱 × 數量、…」）、
+ * inquiry_status、inquiry_note（內部備註）、inquiry_time、inquiry_source（送出頁面）.
+ *
+ * @package site-inquiry
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -38,3 +41,18 @@ add_action(
 		);
 	}
 );
+
+/**
+ * 詢價紀錄的標題：有詢價清單時「品項 — 姓名」，否則只有姓名.
+ *
+ * @param string $items 詢價清單文字.
+ * @param string $name  姓名.
+ * @return string
+ */
+function site_inquiry_title( $items, $name ) {
+	$name = '' !== $name ? $name : '未具名';
+	if ( ! site_inquiry_item_post_types() ) {
+		return $name;
+	}
+	return sprintf( '%s — %s', '' !== $items ? $items : '未指定品項', $name );
+}

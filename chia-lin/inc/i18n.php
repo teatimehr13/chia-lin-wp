@@ -76,18 +76,22 @@ function chln_editor_post_lang() {
 }
 
 /**
- * 網站設定中依語言翻譯的文字（地址、詢價成功訊息），給編輯器顯示：{ en: { chln_contact: { address: … }, chln_inquiry: { success: … } } }.
+ * 網站設定中依語言翻譯的文字（地址、詢價成功訊息），給編輯器顯示：{ en: { chln_contact: { address: … }, site_inquiry: { success: … } } }.
  * 這些欄位存的是預設語言的原文，其他語言在編輯器中唯讀，翻譯到「語言 → 翻譯字串」修改.
  *
  * @return array<string, array<string, array<string, string>>>
  */
 function chln_editor_translated_settings() {
-	if ( ! function_exists( 'pll_translate_string' ) ) {
+	if ( ! function_exists( 'pll_translate_string' ) || ! function_exists( 'pll_languages_list' ) ) {
 		return array();
 	}
 	$contact = wp_parse_args( (array) get_option( 'chln_contact', array() ), chln_contact_defaults() );
-	$inquiry = wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
-	$out     = array();
+	// 詢價成功訊息是外掛「詢價表單」的設定（site_inquiry），外掛沒有啟用時略過.
+	$success = '';
+	if ( function_exists( 'site_inquiry_raw_settings' ) ) {
+		$success = (string) site_inquiry_raw_settings()['success'];
+	}
+	$out = array();
 	foreach ( pll_languages_list() as $lang ) {
 		if ( chln_default_lang() === $lang ) {
 			continue;
@@ -95,7 +99,9 @@ function chln_editor_translated_settings() {
 		foreach ( chln_translatable_contact_keys() as $key ) {
 			$out[ $lang ]['chln_contact'][ $key ] = pll_translate_string( (string) $contact[ $key ], $lang );
 		}
-		$out[ $lang ]['chln_inquiry']['success'] = pll_translate_string( (string) $inquiry['success'], $lang );
+		if ( '' !== $success ) {
+			$out[ $lang ]['site_inquiry']['success'] = pll_translate_string( $success, $lang );
+		}
 	}
 	return $out;
 }
@@ -244,7 +250,8 @@ function chln_translatable_contact_keys() {
 }
 
 /**
- * 網站設定的文字（聯絡資訊的地址、詢價成功訊息）給「語言 → 翻譯字串」翻譯；chln_contact()、chln_inquiry_settings() 依目前語言取翻譯.
+ * 網站設定的文字（聯絡資訊的地址）給「語言 → 翻譯字串」翻譯；chln_contact() 依目前語言取翻譯.
+ * 詢價成功訊息由外掛「詢價表單」登記與翻譯.
  */
 add_action(
 	'init',
@@ -258,11 +265,6 @@ add_action(
 			if ( '' !== $value ) {
 				pll_register_string( 'chln_contact_' . $key, $value, 'chia-lin', false );
 			}
-		}
-		// 詢價表單送出成功的訊息（網站設定）.
-		$inquiry = wp_parse_args( (array) get_option( 'chln_inquiry', array() ), chln_inquiry_defaults() );
-		if ( '' !== (string) $inquiry['success'] ) {
-			pll_register_string( 'chln_inquiry_success', (string) $inquiry['success'], 'chia-lin', true );
 		}
 	},
 	20

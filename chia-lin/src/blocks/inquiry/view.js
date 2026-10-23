@@ -1,7 +1,7 @@
 /**
  * 詢價表單的必填檢查（render.php 的表單設了 novalidate，不用瀏覽器預設提示）：
  * 送出時逐一檢查必填欄位，未填或 Email 格式錯誤就把框線變紅（aria-invalid）並在欄位下方顯示提示，
- * 游標移到第一個有問題的欄位；改正後提示立即消失。伺服器端仍會再驗證一次（chln_handle_inquiry）。
+ * 游標移到第一個有問題的欄位；改正後提示立即消失。伺服器端仍會再驗證一次（外掛「詢價表單」）。
  */
 const form = document.querySelector( '.inquiry-form[novalidate]' );
 

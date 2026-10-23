@@ -1,7 +1,7 @@
 <?php
 /**
  * 詢價與聯絡：左欄說明與聯絡資訊（網站設定的聯絡資訊，與 Footer 共用），右欄詢價表單.
- * 表單每列「欄位名稱｜輸入」，第一列為詢價清單（有加入產品時才顯示）；送到 admin-post.php（chln_handle_inquiry），導回本頁 #inquiry-form：
+ * 表單每列「欄位名稱｜輸入」，第一列為詢價清單（有加入產品時才顯示）；送出由外掛「詢價表單」（site-inquiry）處理，導回本頁 #inquiry-form：
  * 成功時右欄改為完成區塊（成功訊息、繼續瀏覽產品、再填寫一份），失敗或欄位不完整時訊息顯示在表單上方.
  *
  * @package chia-lin
@@ -11,30 +11,20 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// 外掛沒有啟用時不輸出（表單無法送出）.
+if ( ! function_exists( 'site_inquiry_fields' ) ) {
+	return;
+}
+
 $chln_contact  = chln_contact();
-$chln_settings = chln_inquiry_settings();
-// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只讀取送出結果顯示訊息.
-$chln_status   = isset( $_GET['inquiry'] ) ? sanitize_key( wp_unslash( $_GET['inquiry'] ) ) : '';
+$chln_settings = site_inquiry_settings();
+$chln_status   = site_inquiry_status();
 // 詢價清單（Interactivity API store「chln/inquiry」，inc/interactivity.php）.
 chln_use_inquiry_list();
 // 失敗與欄位不完整的訊息（成功時改顯示完成區塊）.
 $chln_messages = array(
 	'invalid' => $attributes['invalidMessage'],
 	'error'   => $attributes['errorMessage'],
-);
-$chln_types    = array(
-	'company' => 'text',
-	'name'    => 'text',
-	'phone'   => 'tel',
-	'email'   => 'email',
-	'message' => 'textarea',
-);
-$chln_auto     = array(
-	'company' => 'organization',
-	'name'    => 'name',
-	'phone'   => 'tel',
-	'email'   => 'email',
-	'message' => 'off',
 );
 $chln_tel      = chln_tel_url( $chln_contact['phone'] );
 $chln_infos    = array(
@@ -88,9 +78,8 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 			</div>
 		<?php else : ?>
 		<?php // 必填檢查由 view.js 處理（novalidate 關掉瀏覽器預設提示）：未填或格式錯誤時框線變紅，欄位下方顯示提示. ?>
-		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate data-required-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['requiredError'] ) ); ?>" data-email-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['emailError'] ) ); ?>">
-			<input type="hidden" name="action" value="chln_inquiry">
-			<?php wp_nonce_field( 'chln_inquiry', 'chln_inquiry_nonce', false ); ?>
+		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( site_inquiry_form_action() ); ?>" novalidate data-required-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['requiredError'] ) ); ?>" data-email-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['emailError'] ) ); ?>">
+			<?php site_inquiry_form_fields( __( '網站（請留空）', 'chia-lin' ) ); ?>
 			<?php if ( isset( $chln_messages[ $chln_status ] ) ) : ?>
 				<p class="inquiry-message" role="alert"><?php echo esc_html( wp_strip_all_tags( (string) $chln_messages[ $chln_status ] ) ); ?></p>
 			<?php endif; ?>
@@ -126,14 +115,19 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 					<button class="inquiry-items-toggle" type="button" aria-controls="inquiry-items-list" data-wp-bind--hidden="!state.hasMore" data-wp-bind--aria-expanded="context.expanded" data-wp-on--click="actions.toggleItems" data-wp-text="state.toggleText"></button>
 				</div>
 			</div>
-			<?php foreach ( chln_inquiry_fields() as $chln_name => list( $chln_label_key, $chln_is_required ) ) : ?>
+			<?php // 欄位依外掛的 site_inquiry_fields()；欄位名稱是區塊的 {name}Label，沒有時用外掛的名稱. ?>
+			<?php foreach ( site_inquiry_fields() as $chln_name => $chln_field ) : ?>
+				<?php
+				$chln_is_required = (bool) $chln_field['required'];
+				$chln_label       = $attributes[ $chln_name . 'Label' ] ?? $chln_field['label'];
+				?>
 				<div class="inquiry-field">
-					<label class="inquiry-label" for="inquiry-<?php echo esc_attr( $chln_name ); ?>"><span><?php echo chln_text( $attributes[ $chln_label_key ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php if ( $chln_is_required && $chln_required ) : ?><span class="inquiry-required" aria-hidden="true"><?php echo $chln_required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php endif; ?></label>
+					<label class="inquiry-label" for="inquiry-<?php echo esc_attr( $chln_name ); ?>"><span><?php echo chln_text( $chln_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php if ( $chln_is_required && $chln_required ) : ?><span class="inquiry-required" aria-hidden="true"><?php echo $chln_required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><?php endif; ?></label>
 					<div class="inquiry-control">
-						<?php if ( 'textarea' === $chln_types[ $chln_name ] ) : ?>
+						<?php if ( 'textarea' === $chln_field['type'] ) : ?>
 							<textarea class="inquiry-input inquiry-textarea" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>"<?php echo $chln_is_required ? ' required aria-describedby="inquiry-' . esc_attr( $chln_name ) . '-error"' : ''; ?>></textarea>
 						<?php else : ?>
-							<input class="inquiry-input" type="<?php echo esc_attr( $chln_types[ $chln_name ] ); ?>" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>" autocomplete="<?php echo esc_attr( $chln_auto[ $chln_name ] ); ?>"<?php echo $chln_is_required ? ' required aria-describedby="inquiry-' . esc_attr( $chln_name ) . '-error"' : ''; ?>>
+							<input class="inquiry-input" type="<?php echo esc_attr( $chln_field['type'] ); ?>" id="inquiry-<?php echo esc_attr( $chln_name ); ?>" name="<?php echo esc_attr( $chln_name ); ?>" autocomplete="<?php echo esc_attr( $chln_field['autocomplete'] ); ?>"<?php echo $chln_is_required ? ' required aria-describedby="inquiry-' . esc_attr( $chln_name ) . '-error"' : ''; ?>>
 						<?php endif; ?>
 						<?php if ( $chln_is_required ) : ?>
 							<p class="inquiry-error" id="inquiry-<?php echo esc_attr( $chln_name ); ?>-error" hidden></p>
@@ -141,10 +135,6 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 					</div>
 				</div>
 			<?php endforeach; ?>
-			<div class="inquiry-trap" aria-hidden="true">
-				<label for="inquiry-website"><?php esc_html_e( '網站（請留空）', 'chia-lin' ); ?></label>
-				<input type="text" id="inquiry-website" name="website" tabindex="-1" autocomplete="off">
-			</div>
 			<button class="button inquiry-submit" type="submit"><?php echo chln_text( $attributes['submitLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</form>
 		<?php endif; ?>

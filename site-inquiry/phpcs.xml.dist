@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="site-inquiry">
+	<description>詢價表單外掛的 PHPCS 設定（用主題的 vendor 執行：vendor/bin/phpcs --standard=&lt;外掛&gt;/phpcs.xml.dist &lt;外掛&gt;）</description>
+	<file>.</file>
+	<arg name="extensions" value="php"/>
+	<arg value="s"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="8.0-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="site_inquiry"/>
+				<element value="SITE_INQUIRY"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="site-inquiry"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- 後台與通知的文字直接寫中文（給網站管理者看），不經翻譯函式 -->
+</ruleset>

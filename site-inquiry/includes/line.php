@@ -2,21 +2,21 @@
 /**
  * LINE Messaging API 推播：詢價 Flex 卡片與純文字錯誤通知.
  *
- * @package chia-lin-inquiry
+ * @package site-inquiry
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * 推播設定（wp-config.php 的 CHLN_LINE_TOKEN、CHLN_LINE_TO）；沒有設定時回傳 null.
+ * 推播設定（wp-config.php 的 SITE_INQUIRY_LINE_TOKEN、SITE_INQUIRY_LINE_TO）；沒有設定時回傳 null.
  *
  * @return array{token:string,to:string[]}|null
  */
-function chln_inquiry_line_config() {
-	$token = defined( 'CHLN_LINE_TOKEN' ) ? trim( (string) constant( 'CHLN_LINE_TOKEN' ) ) : '';
-	$to    = defined( 'CHLN_LINE_TO' ) ? array_filter( array_map( 'trim', explode( ',', (string) constant( 'CHLN_LINE_TO' ) ) ) ) : array();
+function site_inquiry_line_config() {
+	$token = defined( 'SITE_INQUIRY_LINE_TOKEN' ) ? trim( (string) constant( 'SITE_INQUIRY_LINE_TOKEN' ) ) : '';
+	$to    = defined( 'SITE_INQUIRY_LINE_TO' ) ? array_filter( array_map( 'trim', explode( ',', (string) constant( 'SITE_INQUIRY_LINE_TO' ) ) ) ) : array();
 	if ( '' === $token || ! $to ) {
-		chln_inquiry_log( 'wp-config.php 沒有設定 CHLN_LINE_TOKEN／CHLN_LINE_TO，略過 LINE 推播' );
+		site_inquiry_log( 'wp-config.php 沒有設定 SITE_INQUIRY_LINE_TOKEN／SITE_INQUIRY_LINE_TO，略過 LINE 推播' );
 		return null;
 	}
 	return array(
@@ -31,8 +31,8 @@ function chln_inquiry_line_config() {
  * @param array  $message LINE message 物件.
  * @param string $channel 記錄用名稱.
  */
-function chln_inquiry_line_send( $message, $channel ) {
-	$config = chln_inquiry_line_config();
+function site_inquiry_line_send( $message, $channel ) {
+	$config = site_inquiry_line_config();
 	if ( ! $config ) {
 		return;
 	}
@@ -55,12 +55,12 @@ function chln_inquiry_line_send( $message, $channel ) {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
-			chln_inquiry_log( sprintf( '[%s] %s 失敗（WP_Error）：%s', $channel, $to, $response->get_error_message() ) );
+			site_inquiry_log( sprintf( '[%s] %s 失敗（WP_Error）：%s', $channel, $to, $response->get_error_message() ) );
 			continue;
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( $code < 200 || $code >= 300 ) {
-			chln_inquiry_log( sprintf( '[%s] %s 失敗（HTTP %d）：%s', $channel, $to, $code, wp_remote_retrieve_body( $response ) ) );
+			site_inquiry_log( sprintf( '[%s] %s 失敗（HTTP %d）：%s', $channel, $to, $code, wp_remote_retrieve_body( $response ) ) );
 		}
 	}
 }
@@ -70,8 +70,8 @@ function chln_inquiry_line_send( $message, $channel ) {
  *
  * @param string $text 內容.
  */
-function chln_inquiry_line_text( $text ) {
-	chln_inquiry_line_send(
+function site_inquiry_line_text( $text ) {
+	site_inquiry_line_send(
 		array(
 			'type' => 'text',
 			'text' => $text,
@@ -87,7 +87,7 @@ function chln_inquiry_line_text( $text ) {
  * @param int    $max_length 最大長度.
  * @return string
  */
-function chln_inquiry_line_clean( $text, $max_length = 80 ) {
+function site_inquiry_line_clean( $text, $max_length = 80 ) {
 	$text = trim( (string) preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $text ) ) );
 	if ( '' === $text ) {
 		return '—';
@@ -102,7 +102,7 @@ function chln_inquiry_line_clean( $text, $max_length = 80 ) {
  * @param string $value 內容.
  * @return array
  */
-function chln_inquiry_line_row( $label, $value ) {
+function site_inquiry_line_row( $label, $value ) {
 	return array(
 		'type'     => 'box',
 		'layout'   => 'baseline',
@@ -134,7 +134,7 @@ function chln_inquiry_line_row( $label, $value ) {
  * @param array $items title、qty、image.
  * @return array
  */
-function chln_inquiry_line_items( $items ) {
+function site_inquiry_line_items( $items ) {
 	$max      = 10;
 	$contents = array(
 		array(
@@ -177,7 +177,7 @@ function chln_inquiry_line_items( $items ) {
 				),
 				array(
 					'type'    => 'text',
-					'text'    => chln_inquiry_line_clean( $item['title'] ?? '', 60 ) . ' × ' . absint( $item['qty'] ?? 1 ),
+					'text'    => site_inquiry_line_clean( $item['title'] ?? '', 60 ) . ' × ' . absint( $item['qty'] ?? 1 ),
 					'size'    => 'md',
 					'color'   => '#111111',
 					'wrap'    => true,
@@ -203,25 +203,79 @@ function chln_inquiry_line_items( $items ) {
 }
 
 /**
- * 新詢價通知卡片（與原 WPCode 片段相同的版面；有詢價清單時品項改為縮圖清單）.
+ * 一個欄位在卡片中的區塊：多行文字（textarea）標籤在上、內容在下並截短；其他欄位為一列.
  *
- * @param array $data items、drug、company、name、email、phone、message.
+ * @param array  $field 欄位定義.
+ * @param string $value 內容.
+ * @return array
  */
-function chln_inquiry_line_card( $data ) {
-	$items   = array_values( (array) ( $data['items'] ?? array() ) );
-	$message = chln_inquiry_line_clean( $data['message'] ?? '', 50 );
-	$bubble  = array(
+function site_inquiry_line_field( $field, $value ) {
+	if ( 'textarea' !== $field['type'] ) {
+		return site_inquiry_line_row( $field['label'], site_inquiry_line_clean( $value, 120 ) );
+	}
+	return array(
+		'type'     => 'box',
+		'layout'   => 'vertical',
+		'margin'   => 'md',
+		'contents' => array(
+			array(
+				'type'  => 'text',
+				'text'  => $field['label'],
+				'size'  => 'sm',
+				'color' => '#777777',
+			),
+			array(
+				'type'   => 'text',
+				'text'   => site_inquiry_line_clean( $value, 50 ),
+				'size'   => 'md',
+				'color'  => '#111111',
+				'wrap'   => true,
+				'margin' => 'sm',
+			),
+		),
+	);
+}
+
+/**
+ * 新詢價通知卡片：標題列（品牌名稱）、品項（有詢價清單時為縮圖清單）、各欄位.
+ *
+ * @param array $data 送出的資料（site_inquiry_handle() 的 $data）.
+ */
+function site_inquiry_line_card( $data ) {
+	$brand    = site_inquiry_brand();
+	$items    = array_values( (array) ( $data['items'] ?? array() ) );
+	$contents = array(
+		array(
+			'type'   => 'text',
+			'text'   => '詢價資料',
+			'weight' => 'bold',
+			'size'   => 'lg',
+			'color'  => '#111111',
+		),
+		array(
+			'type'   => 'separator',
+			'margin' => 'md',
+		),
+	);
+	if ( site_inquiry_item_post_types() ) {
+		$contents[] = $items ? site_inquiry_line_items( $items ) : site_inquiry_line_row( '品項', '未指定品項' );
+	}
+	foreach ( site_inquiry_fields() as $name => $field ) {
+		$contents[] = site_inquiry_line_field( $field, (string) ( $data['fields'][ $name ] ?? '' ) );
+	}
+
+	$bubble = array(
 		'type'   => 'bubble',
 		'size'   => 'mega',
 		'header' => array(
 			'type'            => 'box',
 			'layout'          => 'vertical',
-			'backgroundColor' => '#1956af',
+			'backgroundColor' => $brand['line_color'],
 			'paddingAll'      => '20px',
 			'contents'        => array(
 				array(
 					'type'  => 'text',
-					'text'  => '嘉林藥品',
+					'text'  => '' !== $brand['name'] ? $brand['name'] : '網站',
 					'color' => '#FFFFFF',
 					'size'  => 'sm',
 				),
@@ -239,45 +293,7 @@ function chln_inquiry_line_card( $data ) {
 			'type'     => 'box',
 			'layout'   => 'vertical',
 			'spacing'  => 'md',
-			'contents' => array(
-				array(
-					'type'   => 'text',
-					'text'   => '詢價資料',
-					'weight' => 'bold',
-					'size'   => 'lg',
-					'color'  => '#111111',
-				),
-				array(
-					'type'   => 'separator',
-					'margin' => 'md',
-				),
-				$items ? chln_inquiry_line_items( $items ) : chln_inquiry_line_row( '品項', chln_inquiry_line_clean( $data['drug'] ?? '未指定品項', 200 ) ),
-				chln_inquiry_line_row( '單位', chln_inquiry_line_clean( $data['company'] ?? '', 80 ) ),
-				chln_inquiry_line_row( '客戶', chln_inquiry_line_clean( $data['name'] ?? '未具名', 80 ) ),
-				chln_inquiry_line_row( 'Email', chln_inquiry_line_clean( $data['email'] ?? '未留', 120 ) ),
-				chln_inquiry_line_row( '電話', chln_inquiry_line_clean( $data['phone'] ?? '未留', 40 ) ),
-				array(
-					'type'     => 'box',
-					'layout'   => 'vertical',
-					'margin'   => 'md',
-					'contents' => array(
-						array(
-							'type'  => 'text',
-							'text'  => '留言',
-							'size'  => 'sm',
-							'color' => '#777777',
-						),
-						array(
-							'type'   => 'text',
-							'text'   => $message,
-							'size'   => 'md',
-							'color'  => '#111111',
-							'wrap'   => true,
-							'margin' => 'sm',
-						),
-					),
-				),
-			),
+			'contents' => $contents,
 		),
 		'footer' => array(
 			'type'     => 'box',
@@ -296,7 +312,7 @@ function chln_inquiry_line_card( $data ) {
 		),
 	);
 
-	chln_inquiry_line_send(
+	site_inquiry_line_send(
 		array(
 			'type'     => 'flex',
 			'altText'  => '新詢價通知',

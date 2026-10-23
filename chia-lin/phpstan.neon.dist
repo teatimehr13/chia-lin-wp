@@ -6,6 +6,9 @@ parameters:
     phpVersion: 80000
     paths:
         - .
+    # 外掛「詢價表單」（repo 的 site-inquiry/）：主題呼叫它的函式，只讀取不分析
+    scanDirectories:
+        - ../site-inquiry
     # (?) 表示資料夾不存在時略過
     excludePaths:
         analyseAndScan:

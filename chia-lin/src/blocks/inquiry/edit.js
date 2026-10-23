@@ -1,11 +1,13 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, TextControl, TextareaControl } from '@wordpress/components';
+import { PanelBody, TextControl, TextareaControl, Notice } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
 import { plainText } from '../../shared/text';
 import { useContact, useInquirySettings, translatedFieldHelp } from '../../shared/site';
 import { LineIcon } from '../../shared/icons';
 
-// 與 chln_inquiry_fields() 相同的順序。
+// 與外掛「詢價表單」的 site_inquiry_fields() 相同的順序（外掛預設欄位）。
 const FIELDS = [
 	{ name: 'company', labelKey: 'companyLabel', type: 'text', required: false },
 	{ name: 'name', labelKey: 'nameLabel', type: 'text', required: true },
@@ -31,10 +33,20 @@ export default function Edit( { attributes, setAttributes } ) {
 	const [ contact, setContact, lockedContact ] = useContact();
 	const [ settings, setSettings, lockedSettings ] = useInquirySettings();
 	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
+	// 網站設定已載入但沒有 site_inquiry：外掛「詢價表單」沒有啟用，前台不會輸出這個區塊。
+	const pluginMissing = useSelect( ( select ) => {
+		const site = select( coreStore ).getEntityRecord( 'root', 'site' );
+		return !! site && ! ( 'site_inquiry' in site );
+	}, [] );
 
 	return (
 		<>
 			<InspectorControls>
+				{ pluginMissing && (
+					<Notice status="warning" isDismissible={ false }>
+						{ __( '外掛「詢價表單」沒有啟用：前台不會顯示這個區塊，表單也無法送出。', 'chia-lin' ) }
+					</Notice>
+				) }
 				<PanelBody title={ __( '表單', 'chia-lin' ) }>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '必填標記', 'chia-lin' ) } value={ requiredLabel } onChange={ set( 'requiredLabel' ) } />
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '必填未填的提示', 'chia-lin' ) } help={ __( '送出時必填欄位是空的，框線變紅並在欄位下方顯示這段文字。', 'chia-lin' ) } value={ attributes.requiredError } onChange={ set( 'requiredError' ) } />
@@ -107,6 +119,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						</ul>
 					</div>
 					<form className="inquiry-form" onSubmit={ ( event ) => event.preventDefault() }>
+						<div className="inquiry-trap" aria-hidden="true">
+							<label htmlFor="inquiry-website">{ __( '網站（請留空）', 'chia-lin' ) }</label>
+							<input type="text" id="inquiry-website" tabIndex="-1" readOnly />
+						</div>
 						<div className="inquiry-field inquiry-items">
 							<RichText { ...plainText } tagName="p" className="inquiry-label" value={ attributes.itemsLabel } onChange={ set( 'itemsLabel' ) } placeholder={ __( '清單標題', 'chia-lin' ) } />
 							<p className="inquiry-items-note">{ __( '（前台依訪客加入的產品列出，清單是空的時候不顯示這一列）', 'chia-lin' ) }</p>
@@ -130,10 +146,6 @@ export default function Edit( { attributes, setAttributes } ) {
 								</div>
 							</div>
 						) ) }
-						<div className="inquiry-trap" aria-hidden="true">
-							<label htmlFor="inquiry-website">{ __( '網站（請留空）', 'chia-lin' ) }</label>
-							<input type="text" id="inquiry-website" tabIndex="-1" readOnly />
-						</div>
 						<RichText { ...plainText } tagName="button" className="button inquiry-submit" value={ submitLabel } onChange={ set( 'submitLabel' ) } placeholder={ __( '按鈕文字', 'chia-lin' ) } />
 					</form>
 				</div>

@@ -3,14 +3,14 @@
 ## 環境
 
 - **主題原始碼**：`C:\Users\a5432\projects\chia-lin-wp\chia-lin`（junction 到 Local 站 `chia-lin-new`，https://chia-lin-new.local）
-- **詢價外掛**：`chia-lin-inquiry`（symlink 到 plugins）
+- **詢價外掛**：`site-inquiry`（junction 到 plugins）。通用外掛，原始版本在 `dev-tools/plugins/site-inquiry/`，改外掛時兩邊同步。負責送出處理、通知信、後台詢價紀錄、LINE；主題只負責表單外觀，嘉林的設定在 `inc/site-info.php` 的 filter（詢價清單接受藥品、品牌名稱與顏色）。
 - **git**：repo 是 `C:\Users\a5432\projects\chia-lin-wp`，分支 main（最新 commit 用 `git log -1` 看）
   - commit 時用 `git -c core.autocrlf=false commit`
 - **建置**：`npm run build`（`wp-scripts` 加 `--experimental-modules`，`webpack.config.js` 另外加了共用模組 `src/modules/*.js`）
 - **wp-cli**：
   - Local 的 PHP 8.2 要加 `-d extension=mysqli` 等參數，並指定 `mysqli.default_port=10091`
   - 首頁是 post 447，聯絡我們是 post 555
-- **注意**：本機 `wp-config.php` 有設定 LINE 推播（`CHLN_LINE_TOKEN`）。實際送出詢價表單會推播到真的 LINE，測試時要先關掉 hook。
+- **注意**：本機 `wp-config.php` 有設定 LINE 推播（`SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`）。實際送出詢價表單會推播到真的 LINE，測試時先用 mu-plugin 攔下 `pre_http_request`（api.line.me）與 `pre_wp_mail`，測完刪掉。
 
 ## 合作方式
 
@@ -96,6 +96,12 @@
    - **刪掉示範消息**（中文 2512～2516、2729，英文 2547～2551、2730，標題開頭「【示範】」／「[Sample]」），換成實際公告；沒有公告時首頁最新消息區段會自動隱藏。
 
 ## 資料庫裡的修改（不在 git，上線時要搬）
+
+- **詢價外掛換成 site-inquiry（2026-10-23）**：正式站若已裝舊的 `chia-lin-inquiry`，上線時要：
+  1. 停用並刪除 `chia-lin-inquiry`，上傳並啟用 `site-inquiry`。
+  2. `wp-config.php` 的 `CHLN_LINE_TOKEN`／`CHLN_LINE_TO` 改名為 `SITE_INQUIRY_LINE_TOKEN`／`SITE_INQUIRY_LINE_TO`（值不變）。
+  3. 舊詢價紀錄的品項欄位改名：postmeta `inquiry_drug` → `inquiry_items`（只限 post_type `inquiry`）。
+  4. 設定改存在網站設定 `site_inquiry`（`recipient`、`success`）；本機已設好，搬資料庫時一起帶過去，或在聯絡頁區塊側欄重新填。
 
 - **首頁（447）**：
   - 數據說明改成：年經驗、在庫品項、運銷認證、藥廠代工

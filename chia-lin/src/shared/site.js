@@ -1,6 +1,6 @@
 /**
  * 網站層級的資料（編輯器）：Logo、聯絡資訊、詢價設定，與前台讀同一個來源。
- * 聯絡資訊與詢價設定是網站設定（inc/site-info.php），以 useEntityProp 讀寫：
+ * 聯絡資訊（inc/site-info.php）與詢價設定（外掛「詢價表單」）是網站設定，以 useEntityProp 讀寫：
  * 在 Footer 或聯絡頁任一處修改，存檔時一起儲存，兩邊同步。
  */
 import { __ } from '@wordpress/i18n';
@@ -19,8 +19,9 @@ export const CONTACT_DEFAULTS = {
 	address: '新北市三重區新北大道二段139巷29號',
 };
 
+// 外掛「詢價表單」的設定（site_inquiry）；實際值一律來自網站設定，這裡只在載入前暫用.
 export const INQUIRY_DEFAULTS = {
-	recipient: 'itsmehenryleee@gmail.com',
+	recipient: '',
 	success: '已收到您的訊息，我們將於兩個工作日內回覆。',
 };
 
@@ -42,7 +43,7 @@ function useSiteObject( name, defaults ) {
 export const translatedFieldHelp = () => __( '這是翻譯後的文字，請到「語言 → 翻譯字串」修改。', 'chia-lin' );
 
 export const useContact = () => useSiteObject( 'chln_contact', CONTACT_DEFAULTS );
-export const useInquirySettings = () => useSiteObject( 'chln_inquiry', INQUIRY_DEFAULTS );
+export const useInquirySettings = () => useSiteObject( 'site_inquiry', INQUIRY_DEFAULTS );
 
 /** 與 chln_tel_url() 相同。 */
 export const telUrl = ( phone ) => {
