@@ -4,6 +4,7 @@
 
 - **主題原始碼**：`C:\Users\a5432\projects\chia-lin-wp\chia-lin`（junction 到 Local 站 `chia-lin-new`，https://chia-lin-new.local）
 - **詢價外掛**：`site-inquiry`（junction 到 plugins）。通用外掛，原始版本在 `dev-tools/plugins/site-inquiry/`，改外掛時兩邊同步。負責送出處理、通知信、後台詢價紀錄、LINE；主題只負責表單外觀，嘉林的設定在 `inc/site-info.php` 的 filter（詢價清單接受藥品、品牌名稱與顏色）。
+- **型錄資料外掛**：`site-catalog`（junction 到 plugins）。藥品 `drug`、分類 `drug_category`、ACF 欄位群組「產品資訊」都存在 `site-catalog/acf-json/`，取代 CPT UI；相簿欄位 `extra_images` 寫在 `site-catalog/config.php`，取代 custom-gallery-metabox。改結構時在 ACF 後台修改，JSON 會自動更新，記得 commit。通用版在 `dev-tools/plugins/site-catalog/`。
 - **git**：repo 是 `C:\Users\a5432\projects\chia-lin-wp`，分支 main（最新 commit 用 `git log -1` 看）
   - commit 時用 `git -c core.autocrlf=false commit`
 - **建置**：`npm run build`（`wp-scripts` 加 `--experimental-modules`，`webpack.config.js` 另外加了共用模組 `src/modules/*.js`）
@@ -102,6 +103,8 @@
   2. `wp-config.php` 的 `CHLN_LINE_TOKEN`／`CHLN_LINE_TO` 改名為 `SITE_INQUIRY_LINE_TOKEN`／`SITE_INQUIRY_LINE_TO`（值不變）。
   3. 舊詢價紀錄的品項欄位改名：postmeta `inquiry_drug` → `inquiry_items`（只限 post_type `inquiry`）。
   4. 設定改存在網站設定 `site_inquiry`（`recipient`、`success`）；本機已設好，搬資料庫時一起帶過去，或在聯絡頁區塊側欄重新填。
+- **型錄資料改用 site-catalog（2026-10-23）**：上傳並啟用 `site-catalog`（要先啟用 ACF），停用並刪除 Custom Post Type UI、Custom Gallery Meta Box，然後到「設定 → 永久連結」按儲存。資料（文章、欄位值、相簿）都不用搬，鍵名沒變。
+  - 本機的 CPT UI、custom-gallery-metabox 目前只停用、還沒刪除（確認沒問題後再刪）。
 
 - **首頁（447）**：
   - 數據說明改成：年經驗、在庫品項、運銷認證、藥廠代工
@@ -115,7 +118,7 @@
   - 首頁四個服務卡片加了 `icon`、`eyebrow`（DISTRIBUTION、SUPPLEMENTS、WEIGHT CARE、OEM）欄位（修改前備份 `backups/db-content-2026-10/home-447-before-service-icons.html`）。
   - Polylang：設定（語言 zh／en、網址、要翻譯的內容）、英文頁面 2522～2524、英文選單 211／212、43 個英文分類、5 篇英文消息、175 項英文藥品、翻譯字串（地址、詢價成功訊息）。上線時整個資料庫一起搬最省事；只搬部分時以上都要包含。
   - 「Hello world!」（1）移到垃圾桶；示範消息（中 2512～2516、2729，英 2547～2551、2730）上線前刪除。
-  - CPT UI 的藥品、藥品分類標籤填入中文（2026-10-23；原本空白，後台顯示「Edit 藥品」這類英文）；Polylang 設定精靈提示已關閉。都存在資料庫，搬資料庫時一併帶過去。
+  - 藥品、藥品分類的後台標籤填入中文（2026-10-23，當時在 CPT UI，現已轉到 site-catalog 的 ACF JSON；原本空白，後台顯示「Edit 藥品」這類英文）；Polylang 設定精靈提示已關閉。都存在資料庫，搬資料庫時一併帶過去。
   - 「設定 → 閱讀」每頁篇數改為 5（2026-10-23）：消息列表每頁 5 則，超過時出現分頁；藥品列表的每頁篇數由主題另外指定，不受影響。搬資料庫時一併帶過去。
 - **備份**：修改前的內容在 `backups/db-content-2026-10/`（不進 git）。
 - **主視覺說明的新文案**：只改了區塊的預設值（`hero/block.json`），首頁本身用預設值，不用搬資料庫。

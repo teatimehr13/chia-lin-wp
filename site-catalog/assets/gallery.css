@@ -1,0 +1,52 @@
+.site-catalog-gallery-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.site-catalog-gallery-list li {
+	position: relative;
+	width: 100px;
+	margin: 0;
+	cursor: move;
+}
+
+.site-catalog-gallery-list img {
+	display: block;
+	width: 100px;
+	height: 100px;
+	object-fit: cover;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+}
+
+.site-catalog-gallery-edit {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	text-align: center;
+}
+
+.site-catalog-gallery-remove {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgb(0 0 0 / 0.65);
+	color: #fff;
+	font-size: 14px;
+	line-height: 22px;
+	cursor: pointer;
+}
+
+.site-catalog-gallery-list .ui-sortable-placeholder {
+	width: 100px;
+	height: 100px;
+	border: 1px dashed #8c8f94;
+	visibility: visible !important;
+}

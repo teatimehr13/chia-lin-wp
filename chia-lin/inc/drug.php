@@ -2,8 +2,8 @@
 /**
  * 藥品（CPT drug、分類 drug_category）：列表頁、查詢、卡片、麵包屑、相關產品與編輯器預覽資料.
  *
- * 文章類型與分類由 Custom Post Type UI 外掛註冊；這裡只處理前台呈現：
- * 開啟 /products/ 全部產品列表、網站搜尋只搜藥品、每頁 24 篇（4 欄 × 6 列）、排序、相關產品.
+ * 文章類型、分類、欄位由外掛「型錄資料」（site-catalog，ACF 的 acf-json）註冊，含 /products/ 全部產品列表與
+ * /products/<分類>/ 網址；這裡只處理前台呈現：網站搜尋只搜藥品、每頁 24 篇（4 欄 × 6 列）、排序、相關產品.
  *
  * @package chia-lin
  */
@@ -27,19 +27,6 @@ function chln_drug_fields() {
 		'dosage'        => __( '詳細介紹', 'chia-lin' ),
 	);
 }
-
-add_filter(
-	'register_post_type_args',
-	static function ( $args, $post_type ) {
-		if ( 'drug' === $post_type ) {
-			// 全部產品列表 /products/；分類網址 /products/<分類>/ 由 CPT UI 設定.
-			$args['has_archive'] = 'products';
-		}
-		return $args;
-	},
-	10,
-	2
-);
 
 /**
  * 是否為藥品列表類頁面（全部產品、藥品分類、網站搜尋）.
@@ -272,7 +259,7 @@ function chln_drug_related_ids( $post_id, $count = 4 ) {
 }
 
 /**
- * 藥品相簿（custom-gallery-metabox 外掛的 extra_images，只取媒體庫附件）.
+ * 藥品相簿（外掛「型錄資料」的相簿欄位 extra_images，只取媒體庫的圖片）.
  *
  * @param int $post_id 藥品 ID.
  * @return int[]
