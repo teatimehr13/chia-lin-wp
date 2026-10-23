@@ -49,12 +49,12 @@ dev-tools 的工具直接執行，用法如下，**不要讀工具的原始碼**
 ```
 npm install && npm run build                       # 區塊建置（src → build）
 composer install
-node C:\Users\a5432\dev-tools\images.mjs <設計稿>/assets --out assets/images --used <設計稿>/index.html <設計稿>/*.css   # 只在圖片不符合規範時
+node C:\Users\a5432\projects\dev-tools\images.mjs <設計稿>/assets --out assets/images --used <設計稿>/index.html <設計稿>/*.css   # 只在圖片不符合規範時
 composer phpcbf; composer check                    # 先自動修正格式，再檢查
-node C:\Users\a5432\dev-tools\playground.mjs .     # 背景執行，等輸出 READY http://127.0.0.1:9400 home=<ID>
-node C:\Users\a5432\dev-tools\parity-run.mjs theme-check.json --site http://127.0.0.1:9400 --out ../parity-out
-node C:\Users\a5432\dev-tools\interact-check.mjs theme-check.json --site http://127.0.0.1:9400 --out ../parity-out
-node C:\Users\a5432\dev-tools\static-compare.mjs theme-check.json --site http://127.0.0.1:9400 --out ../parity-out
+node C:\Users\a5432\projects\dev-tools\playground.mjs .     # 背景執行，等輸出 READY http://127.0.0.1:9400 home=<ID>
+node C:\Users\a5432\projects\dev-tools\parity-run.mjs theme-check.json --site http://127.0.0.1:9400 --out ../parity-out
+node C:\Users\a5432\projects\dev-tools\interact-check.mjs theme-check.json --site http://127.0.0.1:9400 --out ../parity-out
+node C:\Users\a5432\projects\dev-tools\static-compare.mjs theme-check.json --site http://127.0.0.1:9400 --out ../parity-out
 composer build                                     # 交付 ZIP（輸出到專案資料夾的 dist/）
-python C:\Users\a5432\dev-tools\report.py . --zip <ZIP> --parity ../parity-out --out ../交付報告.md
+python C:\Users\a5432\projects\dev-tools\report.py . --zip <ZIP> --parity ../parity-out --out ../交付報告.md
 ```

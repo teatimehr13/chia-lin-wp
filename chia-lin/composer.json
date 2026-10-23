@@ -30,7 +30,7 @@
         "phpcs": "phpcs",
         "phpcbf": "phpcbf",
         "phpstan": "phpstan analyse --no-progress",
-        "theme-check": "python C:/Users/a5432/dev-tools/theme-check.py .",
+        "theme-check": "python C:/Users/a5432/projects/dev-tools/theme-check.py .",
         "check": [
             "@lint",
             "@phpcs",
