@@ -116,6 +116,7 @@
   - 數據說明改成：年經驗、在庫品項、運銷認證、藥廠代工
   - about 主圖改用附件 2503（`delivery-truck.webp`）
   - 區塊順序已調整
+- **英文首頁（2522）**：服務項目的說明（summary）拿掉（2026-10-27；中文版用區塊預設值，預設值已改成空白，不用搬）。修改前備份 `backups/db-content-2026-10/home-en-2522-before-services-summary.html`。
 - **聯絡我們（555）**：拿掉 `chln/contact-info` 區塊。
 - **最新消息**：
   - 新頁面「最新消息」（2510，slug `news`），「設定 → 閱讀」的文章頁設為它（`page_for_posts`）。

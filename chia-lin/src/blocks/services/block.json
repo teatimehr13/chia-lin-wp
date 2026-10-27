@@ -19,7 +19,7 @@
 		"align": { "type": "string", "default": "full" },
 		"eyebrow": { "type": "string", "role": "content", "default": "our services" },
 		"heading": { "type": "string", "role": "content", "default": "服務項目" },
-		"summary": { "type": "string", "role": "content", "default": "以合規流程與穩定供應為基礎，提供從藥品經銷到產品開發的完整服務。" }
+		"summary": { "type": "string", "role": "content", "default": "" }
 	},
 	"editorScript": "file:./index.js",
 	"render": "file:./render.php"
