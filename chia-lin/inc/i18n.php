@@ -172,6 +172,39 @@ function chln_template_part( $slug ) {
 }
 
 /**
+ * 語言切換上顯示的文字：中文「中文」、英文「EN」，其他語言用代碼大寫.
+ *
+ * @param string $slug 語言代碼.
+ * @return string
+ */
+function chln_language_label( $slug ) {
+	$labels = array(
+		'zh' => '中文',
+		'en' => 'EN',
+	);
+	return $labels[ $slug ] ?? strtoupper( $slug );
+}
+
+/**
+ * 編輯器的語言切換預覽（src/blocks/site-header/edit.js）：各語言的代碼與顯示文字；少於兩種語言時為空.
+ *
+ * @return array<int, array{slug: string, label: string}>
+ */
+function chln_editor_languages() {
+	$slugs = function_exists( 'pll_languages_list' ) ? pll_languages_list() : array();
+	if ( count( $slugs ) < 2 ) {
+		return array();
+	}
+	return array_map(
+		static fn( $slug ) => array(
+			'slug'  => $slug,
+			'label' => chln_language_label( $slug ),
+		),
+		$slugs
+	);
+}
+
+/**
  * 語言切換（頁首）：各語言連到目前頁面的翻譯，沒有翻譯時連到該語言的首頁.
  *
  * @return string
@@ -190,14 +223,9 @@ function chln_language_switcher() {
 	if ( ! is_array( $languages ) || count( $languages ) < 2 ) {
 		return '';
 	}
-	// 顯示文字：中文「中文」、英文「EN」.
-	$labels = array(
-		'zh' => '中文',
-		'en' => 'EN',
-	);
-	$links  = array();
+	$links = array();
 	foreach ( $languages as $language ) {
-		$label   = $labels[ $language['slug'] ] ?? strtoupper( $language['slug'] );
+		$label   = chln_language_label( $language['slug'] );
 		$current = ! empty( $language['current_lang'] );
 		$links[] = '<a class="lang-switch-link' . ( $current ? ' is-current' : '' ) . '" href="' . esc_url( $language['url'] ) . '" hreflang="' . esc_attr( $language['locale'] ) . '" lang="' . esc_attr( $language['locale'] ) . '"' . ( $current ? ' aria-current="true"' : '' ) . '>' . esc_html( $label ) . '</a>';
 	}

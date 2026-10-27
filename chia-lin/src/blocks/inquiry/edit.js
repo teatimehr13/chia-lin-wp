@@ -101,7 +101,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ INFOS.map( ( info ) => (
 								<li key={ info.key }>
 									<LineIcon name={ info.key } className="inquiry-contact-icon" />
-									<span className="screen-reader-text">{ attributes[ info.labelKey ] }</span>
+									<span className="screen-reader-text">{ attributes[ info.labelKey ] + __( '：', 'chia-lin' ) }</span>
 									<span className="inquiry-contact-value">
 										{ lockedContact.includes( info.key ) ? (
 											<span title={ translatedFieldHelp() }>{ contact[ info.key ] }</span>

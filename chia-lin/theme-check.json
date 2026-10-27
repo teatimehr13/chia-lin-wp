@@ -11,7 +11,11 @@
       ".header-inquiry",
       ".inquiry-toast",
       ".drug-inquiry-status",
-      ".inquiry-items"
+      ".inquiry-items",
+      ".header-search",
+      ".inquiry-error",
+      ".cta-cover",
+      ".lightbox-trigger"
     ],
     "targets": [
       {
@@ -28,7 +32,14 @@
           ".services",
           ".cta"
         ],
-        "ignoreRules": []
+        "ignoreRules": [
+          {
+            "prefix": ".hero .hero-badges",
+            "reason": "沒有徽章時前台不輸出這一列，編輯器保留（未選取時隱藏，選取時顯示新增區）"
+          }
+        ],
+        "ignoreElements": ".product-slider",
+        "css": ":root { --wp-admin--admin-bar--height: 0px !important; }"
       },
       {
         "name": "page-contact",
@@ -40,7 +51,8 @@
           ".page-heading",
           ".inquiry"
         ],
-        "ignoreRules": []
+        "ignoreRules": [],
+        "frontSetup": "doc.querySelectorAll('.inquiry-items').forEach((e) => { e.hidden = false; });"
       },
       {
         "name": "header",
@@ -50,7 +62,8 @@
         "header": ".site-header",
         "sections": [
           ".site-header"
-        ]
+        ],
+        "frontSetup": "doc.querySelectorAll('.header-inquiry').forEach((e) => { e.hidden = false; });"
       },
       {
         "name": "footer",
@@ -81,6 +94,12 @@
         "sections": [
           ".drug-detail",
           ".drug-related"
+        ],
+        "ignoreRules": [
+          {
+            "prefix": ".drug-detail .wp-lightbox-container",
+            "reason": "WordPress 內建燈箱只在前台包一層容器，編輯器沒有"
+          }
         ]
       },
       {

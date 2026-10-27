@@ -2,3 +2,14 @@
    編輯器專用：只放編輯操作需要的樣式（例如收合元件在編輯器依序展開）。
    版面與外觀一律沿用 main.css；每段註明原因與對應的規範條目。
    ========================================================================== */
+
+/* 產品內頁右欄：編輯器沒有固定的 Header，sticky 會把右欄推到 top 的位置，跟前台差幾 px；編輯器不固定 */
+.drug-detail .drug-info {
+  position: static;
+}
+
+/* 主視覺徽章：前台沒有徽章時不輸出這一列；編輯器在選取主視覺時才顯示空的新增區，
+   沒選取時跟前台一樣不佔空間 */
+.hero:not(.is-selected):not(.has-child-selected) .hero-badges:not(:has([data-type="chln/hero-badge"])) {
+  display: none;
+}

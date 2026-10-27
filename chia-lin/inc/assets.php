@@ -88,7 +88,7 @@ add_action(
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
-		// 編輯器腳本以此取得主題內建預設圖的網址（src/shared/image.js）、各語言的選單（src/shared/menu.js）.
+		// 編輯器腳本以此取得主題內建預設圖的網址（src/shared/image.js）、各語言的選單（src/shared/menu.js）、語言切換預覽（site-header）.
 		wp_register_script( 'chln-editor-data', false, array(), CHLN_VERSION, true );
 		wp_add_inline_script(
 			'chln-editor-data',
@@ -98,6 +98,7 @@ add_action(
 					'defaultLang' => chln_default_lang(),
 					'postLang'    => chln_editor_post_lang(),
 					'menus'       => (object) chln_language_menus(),
+					'languages'   => chln_editor_languages(),
 					'translated'  => (object) chln_editor_translated_settings(),
 					'newsTitles'  => (object) chln_editor_news_titles(),
 				)

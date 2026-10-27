@@ -52,7 +52,7 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 							<?php echo chln_line_icon( $chln_icon, 'inquiry-contact-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span class="screen-reader-text"><?php echo chln_text( $chln_label ) . esc_html__( '：', 'chia-lin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<span class="inquiry-contact-value">
-								<?php echo $chln_url ? '<a href="' . esc_url( $chln_url ) . '">' . esc_html( $chln_value ) . '</a>' : esc_html( $chln_value ); ?>
+								<?php echo $chln_url ? '<a href="' . esc_url( $chln_url ) . '">' . esc_html( $chln_value ) . '</a>' : '<span>' . esc_html( $chln_value ) . '</span>'; ?>
 								<?php if ( $chln_is_address && chln_has_text( $attributes['mapLinkLabel'] ) ) : ?>
 									<a class="inquiry-map-link" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $chln_contact['address'] ) ); ?>" target="_blank" rel="noopener"><?php echo chln_text( $attributes['mapLinkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> →</a>
 								<?php endif; ?>

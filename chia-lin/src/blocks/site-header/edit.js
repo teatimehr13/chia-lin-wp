@@ -4,6 +4,7 @@ import { PanelBody, TextControl, Notice } from '@wordpress/components';
 import { useMenuTree, preventNavigation } from '../../shared/menu';
 import { SiteLogo } from '../../shared/site';
 import { Icon, LineIcon } from '../../shared/icons';
+import { editorData, useEditingLang } from '../../shared/lang';
 
 // 與 render.php 的 item_classes 相同。
 const MENU_CLASSES = {
@@ -75,9 +76,29 @@ function PrimaryMenu( { items, isOpen } ) {
 	);
 }
 
+/**
+ * 與 chln_language_switcher() 相同的結構；正在編輯的語言（header-en 為英文）標為目前語言。
+ */
+function LanguageSwitcher( { lang } ) {
+	const languages = editorData().languages || [];
+	if ( languages.length < 2 ) {
+		return null;
+	}
+	return (
+		<nav className="lang-switch" aria-label={ __( '語言', 'chia-lin' ) }>
+			{ languages.map( ( language ) => (
+				<a className={ language.slug === lang ? 'lang-switch-link is-current' : 'lang-switch-link' } href="/" key={ language.slug } aria-current={ language.slug === lang ? 'true' : undefined }>
+					{ language.label }
+				</a>
+			) ) }
+		</nav>
+	);
+}
+
 export default function Edit( { attributes, setAttributes, isSelected } ) {
 	const { searchPlaceholder, inquiryLabel, inquiryUrl, inquiryGoLabel, inquiryMoreLabel, inquiryAddedLabel } = attributes;
 	const items = useMenuTree( 'primary' );
+	const lang = useEditingLang();
 	const blockProps = useBlockProps( {
 		className: 'site-header',
 		'data-nav': '',
@@ -120,7 +141,11 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							<Icon name="close" />
 						</button>
 						<PrimaryMenu items={ items } isOpen={ isSelected } />
+						<div className="offcanvas-lang">
+							<LanguageSwitcher lang={ lang } />
+						</div>
 					</nav>
+					<LanguageSwitcher lang={ lang } />
 					<button className="header-search-toggle" type="button" aria-label={ __( '搜尋', 'chia-lin' ) }>
 						<LineIcon name="search" className="header-search-icon" />
 					</button>
