@@ -121,7 +121,7 @@
   3. 舊詢價紀錄的品項欄位改名：postmeta `inquiry_drug` → `inquiry_items`（只限 post_type `inquiry`）。
   4. 設定改存在網站設定 `site_inquiry`（`recipient`、`success`）；本機已設好，搬資料庫時一起帶過去，或在聯絡頁區塊側欄重新填。
 - **型錄資料改用 site-catalog（2026-10-23）**：上傳並啟用 `site-catalog`（要先啟用 ACF），停用並刪除 Custom Post Type UI、Custom Gallery Meta Box，然後到「設定 → 永久連結」按儲存。資料（文章、欄位值、相簿）都不用搬，鍵名沒變。
-  - 本機的 CPT UI、custom-gallery-metabox 目前只停用、還沒刪除（確認沒問題後再刪）。
+  - 本機的 CPT UI、custom-gallery-metabox 已刪除（2026-10-27）。兩個外掛都沒有解除安裝程式，刪除不會動到資料；刪除後藥品 350 篇、相簿欄位 `extra_images` 213 筆都還在。
 
 - **首頁（447）**：
   - 數據說明改成：年經驗、在庫品項、運銷認證、藥廠代工
