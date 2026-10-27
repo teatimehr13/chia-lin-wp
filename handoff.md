@@ -1,4 +1,4 @@
-# 交接（2026-10-22）
+# 交接（2026-10-22，2026-10-27 更新待辦）
 
 ## 環境
 
@@ -83,11 +83,9 @@
    - 欄位範例提示的文案
    - 左欄的服務時間、LINE QR code
    - 隱私權同意勾選（隱私權頁目前是草稿）
-5. **整理回 dev-tools 起手專案**：
-   - Swiper 改成 npm 引入、打包成 Script Module。
-   - 確認 parity 和 interact-check 怎麼處理 Interactivity API「只在前台有狀態」的元素（頁首圖示、通知、預覽一開始都是隱藏的）。
-   - 更新 `STARTER.md` 和轉換規範，規則見「起手專案規則」。
-   - 起手專案定一份固定 slug（每個專案只改值、不改名，共用元件只引用這些）：顏色 `primary`、`primary-dark`、`body-text`、`muted`、`divider`、`surface`、`white`、`black`、`error`；字級 `xs`、`s`、`m`、`l`、`heading-1`～`heading-4`、`page-title`。命名規則（避開 `text`／`heading`／`border`／`link`／`background`，不用「字母＋數字」）寫進 `STARTER.md`。
+5. **整理回 dev-tools 起手專案**：大部分已在 2026-10-23 完成（Swiper 改 npm＋Script Module、`STARTER.md` 與規範、固定的顏色／字級 slug 與命名規則），細節見 `dev-tools/更新紀錄.md`。還沒做的：
+   - 確認 parity 和 interact-check 怎麼處理 Interactivity API「只在前台有狀態」的元素（頁首圖示、通知、預覽一開始都是隱藏的）。目前檢查工具沒有專門處理，只能在設定裡用 `ignoreElements`／`frontSetup`。
+   - 嘉林自己要不要改成起手專案的新寫法（選單、輪播），以及加檢查專用帳號 `wp-check`：還沒決定。
 6. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
