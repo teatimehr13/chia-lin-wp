@@ -13,6 +13,14 @@
   - 首頁是 post 447，聯絡我們是 post 555
 - **注意**：本機 `wp-config.php` 有設定 LINE 推播（`SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`）。實際送出詢價表單會推播到真的 LINE，測試時先用 mu-plugin 攔下 `pre_http_request`（api.line.me）與 `pre_wp_mail`，測完刪掉。
 
+## 檢查工具（2026-10-27 接上新版）
+
+- 帳號：Local 網站的管理員 `wp-check`（使用者 ID 6），帳密在專案根目錄 `.wp-check.json`（不進 git）。上線前刪掉這個帳號。
+- 執行（在 dev-tools 資料夾）：`node parity-run.mjs <嘉林>/chia-lin/theme-check.json --parallel 1`、`node interact-check.mjs <嘉林>/chia-lin/theme-check.json`。兩個不要同時跑，Local 會逾時（502）。
+- 2026-10-27 結果：parity 全部一致；interact-check 只有「手機選單」失敗，因為嘉林的手機選單是舊的 offcanvas 寫法，工具找的是起手專案的 popover（`data-nav` 結構不同），不是壞掉。
+- `theme-check.json` 的 `parity.frontOnly`：只在前台出現的元素（詢價圖示、通知、「前往詢價」、品項列、搜尋列、錯誤提示、行動呼籲的整塊連結、燈箱按鈕）。各目標的略過與 `frontSetup` 都寫了原因；首頁量測時把管理列高度當 0（主視覺高度用 100vh 減管理列）。
+- 沒有設定 `modules`：嘉林的 class 名稱和 dev-tools 模組不同，模組的互動檢查不適用。
+
 ## 合作方式
 
 - **文案、設計**：修改前先跟使用者討論，確認後才改。
@@ -63,7 +71,7 @@
   - 新增區塊欄位 `detailsHeading`。
 - **按鈕共用樣式**（`base.css`）：`.button` 實心（滑過底色加深）、`.button-outline` 外框（滑過變實心）、`.button-arrow` 右側箭頭，可組合；實心與外框都有 1px 邊框，高度一致。原本的 `.button-light` 改名 `.button-outline`，按鈕上的 `.arrow-link` 改成 `.button-arrow`（`.arrow-link` 只留給非按鈕的文字連結）。聯絡我們的送出鈕也改用 `.button`。
 - **theme.json**：顏色、字級都在 theme.json，CSS 直接用 `--wp--preset--color--*`、`--wp--preset--font-size--*`（xs、s、m、l、heading-1～4、page-title）。間距、寬度、會隨斷點改變的值留在 `base.css` 的 `--chln-*`。色票 slug 避開 WordPress 通用 class：`text`→`body-text`、`heading`→`heading-text`、`border`→`divider`（`has-text-color` 等是 WordPress 自己會加的 class）；字級 slug 不要「字母＋數字」（`h1` 會被轉成 `h-1`）。
-- **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組｜說明在上，下方四張卡片（991px 以下兩欄、767px 以下一欄；白底細框＋淡陰影、圓角同產品卡片，滑過框線變藍）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem，暫時的示意圖），由 `chln/service-item` 的 `icon` 欄位選。
+- **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組｜說明在上，下方四張卡片（991px 以下兩欄、767px 以下一欄；白底細框＋淡陰影、圓角同產品卡片，滑過框線變藍）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem；2026-10-27 照 FTL feature 插圖風格重畫：主體淡藍白漸層、無外框與底影，點綴用 `#1956af`→`#124688` 漸層，手寫 SVG），由 `chln/service-item` 的 `icon` 欄位選。
 - **最新消息**（WordPress 原生文章）：列表 `/news/`（`home.php` → `parts/news-archive.html`，`chln/news-archive`）、單篇（`single.php` → `parts/news-single.html`，`chln/news-single`：日期、標題、內文、上一則｜回列表｜下一則）、首頁區塊 `chln/recent-news`（最新 5 則，沒有文章時整段不顯示）。共用輸出在 `inc/news.php`，樣式在 `assets/css/news.css`。純文字列表、不分類。首頁「下方接行動呼籲的較大留白」從最新品項移到最新消息。文章網址目前是 `/%postname%/`（例如 `/news-sample-3/`）。
 - **Header 搜尋改放大鏡**（2026-10-23）：一排 Logo｜選單｜中文 / EN（相連的兩顆直角按鈕，目前語言實心）｜放大鏡｜詢價清單（清單空的時候隱藏，放最右邊才不會讓其他項目位移），放大鏡與詢價清單用線條圖示 `chln_line_icon()`（同聯絡資訊），選單間距 30→44px 隨寬度放大。放大鏡用原生 `popover`（`popovertarget="header-search"`），Header 正下方展開搜尋列，開關、Esc、點外面關閉、焦點都由瀏覽器處理，不用腳本；輸入框 `autofocus`（`chln_search_form()` 第 4 個參數）；滑入動畫用 `@starting-style`（motion.css）。991px 以下：Header 為 Logo｜放大鏡｜詢價清單｜選單按鈕（三個同為線條圖示 28px、線寬 1.25），語言切換移到 offcanvas 選單底部（`.offcanvas-lang`），offcanvas 裡原本的搜尋框拿掉（改用放大鏡）。600px 以下登入時管理列不固定，搜尋列固定在 5rem，頁面最上方未捲動時會蓋到 Header 一點（只影響登入狀態）。Safari 17 以前不支援 popover（點了沒反應），可接受。
 - **多語言（進行中，Polylang 免費版）**：中文預設（網址不變）、英文 `/en/`。`inc/i18n.php`：`chln_template_part()` 依語言挑 `parts/*-en.html`、`chln_url()` 把站內路徑換成目前語言的頁面、`chln_home_url()`、頁首語言切換 `chln_language_switcher()`。程式字串英文在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）。地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文、品名用中文版。`chln_drug_count()` 只算目前語言。
@@ -84,8 +92,8 @@
    - 左欄的服務時間、LINE QR code
    - 隱私權同意勾選（隱私權頁目前是草稿）
 5. **整理回 dev-tools 起手專案**：大部分已在 2026-10-23 完成（Swiper 改 npm＋Script Module、`STARTER.md` 與規範、固定的顏色／字級 slug 與命名規則），細節見 `dev-tools/更新紀錄.md`。還沒做的：
-   - 確認 parity 和 interact-check 怎麼處理 Interactivity API「只在前台有狀態」的元素（頁首圖示、通知、預覽一開始都是隱藏的）。目前檢查工具沒有專門處理，只能在設定裡用 `ignoreElements`／`frontSetup`。
-   - 嘉林自己要不要改成起手專案的新寫法（選單、輪播），以及加檢查專用帳號 `wp-check`：還沒決定。
+   - ~~parity／interact-check 處理只在前台出現的元素~~（dev-tools 已做；嘉林已接上，見下方「檢查工具」）。
+   - 嘉林自己要不要改成起手專案的新寫法（選單、輪播）：還沒決定。
 6. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。

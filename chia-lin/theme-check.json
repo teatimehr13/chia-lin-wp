@@ -51,7 +51,13 @@
           ".page-heading",
           ".inquiry"
         ],
-        "ignoreRules": [],
+        "ignoreRules": [
+          {
+            "prefix": ".inquiry ",
+            "maxWidth": 767,
+            "reason": "手機版詢價品項列上下排，編輯器多一行說明（前台依訪客加入的產品列出），下面的欄位因此低一行；桌機、平板照常比對"
+          }
+        ],
         "frontSetup": "doc.querySelectorAll('.inquiry-items').forEach((e) => { e.hidden = false; });"
       },
       {

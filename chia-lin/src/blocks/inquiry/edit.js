@@ -125,7 +125,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						</div>
 						<div className="inquiry-field inquiry-items">
 							<RichText { ...plainText } tagName="p" className="inquiry-label" value={ attributes.itemsLabel } onChange={ set( 'itemsLabel' ) } placeholder={ __( '清單標題', 'chia-lin' ) } />
-							<p className="inquiry-items-note">{ __( '（前台依訪客加入的產品列出，清單是空的時候不顯示這一列）', 'chia-lin' ) }</p>
+							<p className="inquiry-items-note">{ __( '（前台列出訪客加入的產品，清單空時不顯示）', 'chia-lin' ) }</p>
 						</div>
 						{ FIELDS.map( ( field ) => (
 							<div className="inquiry-field" key={ field.name }>
