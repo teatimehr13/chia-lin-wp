@@ -53,3 +53,18 @@
   padding: 0;
   list-style: none;
 }
+
+/* 文字頁（例如隱私權政策）：「設計版面」模板＋頁面標題區塊（chln/page-heading）＋群組區塊（class page-prose）。
+   內文與最新消息內頁相同（news.css）；左緣對齊頁面標題的內容寬，寬度 60rem 方便閱讀 */
+.page-prose {
+  padding: var(--chln-heading-gap) var(--chln-gutter) var(--chln-space-24);
+}
+
+.page-prose > * {
+  max-width: 60rem;
+  margin-left: max(0px, calc((100% - var(--chln-wide)) / 2));
+}
+
+.page-prose > h2:first-child {
+  margin-top: 0;
+}

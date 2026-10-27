@@ -96,8 +96,19 @@
   height: 0.875rem;
 }
 
-.copyright {
-  align-self: center;
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+
+.footer-privacy {
+  color: inherit;
+}
+
+.footer-privacy:hover {
+  color: var(--wp--preset--color--primary);
 }
 
 @media (max-width: 991px) {
@@ -142,7 +153,8 @@
     margin-left: -0.9375rem;
   }
 
-  .copyright {
-    align-self: flex-start;
+  .footer-legal {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

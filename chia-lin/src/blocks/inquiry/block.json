@@ -41,6 +41,7 @@
 		"emailLabel": { "type": "string", "role": "content", "default": "Email" },
 		"messageLabel": { "type": "string", "role": "content", "default": "留言及問題" },
 		"submitLabel": { "type": "string", "role": "content", "default": "送出" },
+		"privacyNote": { "type": "string", "role": "content", "default": "送出即表示您同意本公司依隱私權政策使用您填寫的資料，僅用於回覆詢價。" },
 		"requiredError": { "type": "string", "role": "content", "default": "請填寫此欄位。" },
 		"emailError": { "type": "string", "role": "content", "default": "Email 格式不正確，例如 name@example.com。" },
 		"invalidMessage":{ "type": "string", "role": "content", "default": "請完整填寫所有欄位，並確認 Email 格式正確。" },

@@ -53,3 +53,20 @@ function chln_text( $value ) {
 function chln_has_text( $value ) {
 	return '' !== trim( wp_strip_all_tags( (string) $value ) );
 }
+
+/**
+ * 詢價表單的隱私權說明：文字中第一個「隱私權政策」（英文頁為翻譯）換成連到隱私權政策頁的連結；沒有該頁時只輸出文字.
+ *
+ * @param string $value 欄位值.
+ * @return string
+ */
+function chln_privacy_note( $value ) {
+	$html  = chln_text( $value );
+	$url   = get_privacy_policy_url();
+	$label = esc_html__( '隱私權政策', 'chia-lin' );
+	$at    = $url ? strpos( $html, $label ) : false;
+	if ( false === $at ) {
+		return $html;
+	}
+	return substr_replace( $html, '<a href="' . esc_url( $url ) . '">' . $label . '</a>', $at, strlen( $label ) );
+}

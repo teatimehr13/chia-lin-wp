@@ -147,6 +147,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							</div>
 						) ) }
 						<RichText { ...plainText } tagName="button" className="button inquiry-submit" value={ submitLabel } onChange={ set( 'submitLabel' ) } placeholder={ __( '按鈕文字', 'chia-lin' ) } />
+						<RichText { ...plainText } tagName="p" className="inquiry-privacy" value={ attributes.privacyNote } onChange={ set( 'privacyNote' ) } placeholder={ __( '隱私權說明（文字中的「隱私權政策」會連到隱私權政策頁；留空不顯示）', 'chia-lin' ) } />
 					</form>
 				</div>
 			</section>

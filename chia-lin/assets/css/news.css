@@ -130,7 +130,7 @@
   }
 }
 
-/* 內頁：寬度 60rem（960px）置中；日期與標題下方細線；內文是後台編輯的區塊內容 */
+/* 內頁：寬度 60rem（960px）置中；日期與標題下方細線；內文是後台編輯的區塊內容（內文樣式與一般文字頁 .page-prose 共用，pages.css） */
 
 .news-single {
   padding: 0 var(--chln-gutter) var(--chln-space-24);
@@ -153,33 +153,33 @@
   font-size: var(--wp--preset--font-size--page-title);
 }
 
-.news-single-content {
+:is(.news-single-content, .page-prose) {
   line-height: 2;
 }
 
-.news-single-content > * + * {
+:is(.news-single-content, .page-prose) > * + * {
   margin-top: 1.5em;
 }
 
-.news-single-content :is(h2, h3, h4) {
+:is(.news-single-content, .page-prose) :is(h2, h3, h4) {
   margin-top: 2em;
   font-size: var(--wp--preset--font-size--heading-4);
 }
 
-.news-single-content :is(h3, h4) {
+:is(.news-single-content, .page-prose) :is(h3, h4) {
   font-size: var(--wp--preset--font-size--l);
 }
 
-.news-single-content a {
+:is(.news-single-content, .page-prose) a {
   color: var(--wp--preset--color--primary);
   text-decoration: underline;
 }
 
-.news-single-content :is(ul, ol) {
+:is(.news-single-content, .page-prose) :is(ul, ol) {
   padding-left: 1.5em;
 }
 
-.news-single-content figure {
+:is(.news-single-content, .page-prose) figure {
   margin-inline: 0;
 }
 

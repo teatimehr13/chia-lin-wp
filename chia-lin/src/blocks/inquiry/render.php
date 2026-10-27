@@ -136,6 +136,9 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 				</div>
 			<?php endforeach; ?>
 			<button class="button inquiry-submit" type="submit"><?php echo chln_text( $attributes['submitLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+			<?php if ( chln_has_text( $attributes['privacyNote'] ) ) : ?>
+				<p class="inquiry-privacy"><?php echo chln_privacy_note( $attributes['privacyNote'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+			<?php endif; ?>
 		</form>
 		<?php endif; ?>
 	</div>

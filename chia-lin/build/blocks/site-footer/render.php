@@ -72,9 +72,15 @@ $chln_qrs     = array_filter(
 				<li><?php echo chln_icon( 'instagram', 'social-icon social-icon-instagram' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 				<li><?php echo chln_icon( 'line', 'social-icon social-icon-line' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 			</ul>
-			<?php if ( chln_has_text( $attributes['copyright'] ) ) : ?>
-				<p class="copyright"><?php echo chln_text( $attributes['copyright'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
-			<?php endif; ?>
+			<div class="footer-legal">
+				<?php // 隱私權政策：「設定 → 隱私權」指定的已發佈頁面（Polylang 依語言換成翻譯）；沒有時不顯示. ?>
+				<?php if ( get_privacy_policy_url() ) : ?>
+					<a class="footer-privacy" href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( '隱私權政策', 'chia-lin' ); ?></a>
+				<?php endif; ?>
+				<?php if ( chln_has_text( $attributes['copyright'] ) ) : ?>
+					<p class="copyright"><?php echo chln_text( $attributes['copyright'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+				<?php endif; ?>
+			</div>
 		</div>
 	</div>
 </footer>

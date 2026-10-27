@@ -56,6 +56,14 @@
             "prefix": ".inquiry ",
             "maxWidth": 767,
             "reason": "手機版詢價品項列上下排，編輯器多一行說明（前台依訪客加入的產品列出），下面的欄位因此低一行；桌機、平板照常比對"
+          },
+          {
+            "prefix": ".inquiry t:送出即表示",
+            "reason": "前台把說明中的「隱私權政策」換成連結（chln_privacy_note()），文字被拆成兩段；編輯器是一整段純文字"
+          },
+          {
+            "prefix": ".inquiry t:隱私權政策",
+            "reason": "前台把說明中的「隱私權政策」換成連結（chln_privacy_note()），文字被拆成兩段；編輯器是一整段純文字"
           }
         ],
         "frontSetup": "doc.querySelectorAll('.inquiry-items').forEach((e) => { e.hidden = false; });"

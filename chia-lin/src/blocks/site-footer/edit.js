@@ -120,14 +120,19 @@ export default function Edit( { attributes, setAttributes } ) {
 								<Icon name="line" className="social-icon social-icon-line" />
 							</li>
 						</ul>
-						<RichText
-							{ ...plainText }
-							tagName="p"
-							className="copyright"
-							value={ copyright }
-							onChange={ ( value ) => setAttributes( { copyright: value } ) }
-							placeholder={ __( '版權文字', 'chia-lin' ) }
-						/>
+						<div className="footer-legal">
+							<a className="footer-privacy" href="/">
+								{ __( '隱私權政策', 'chia-lin' ) }
+							</a>
+							<RichText
+								{ ...plainText }
+								tagName="p"
+								className="copyright"
+								value={ copyright }
+								onChange={ ( value ) => setAttributes( { copyright: value } ) }
+								placeholder={ __( '版權文字', 'chia-lin' ) }
+							/>
+						</div>
 					</div>
 				</div>
 			</footer>
