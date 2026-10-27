@@ -17,3 +17,6 @@ Thumbs.db
 desktop.ini
 .idea/
 .vscode/
+
+# 檢查工具用的 Local 網站帳號
+.wp-check.json

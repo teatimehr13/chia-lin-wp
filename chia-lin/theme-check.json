@@ -7,6 +7,12 @@
   "imageMaxKB": 300,
   "parity": {
     "css": ".motion-ready [data-motion] { opacity: 1 !important; transition: none !important; } *, *::before, *::after { transition: none !important; animation: none !important; }",
+    "frontOnly": [
+      ".header-inquiry",
+      ".inquiry-toast",
+      ".drug-inquiry-status",
+      ".inquiry-items"
+    ],
     "targets": [
       {
         "name": "home",
