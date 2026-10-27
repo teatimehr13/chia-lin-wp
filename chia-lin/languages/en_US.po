@@ -131,3 +131,6 @@ msgstr ")"
 
 msgid "%1$s（%2$d）"
 msgstr "%1$s (%2$d)"
+
+msgid "隱私權政策"
+msgstr "Privacy Policy"
