@@ -1,4 +1,4 @@
-# 交接（2026-10-22，2026-10-27 更新待辦）
+# 交接（2026-10-27）
 
 ## 環境
 
@@ -36,7 +36,7 @@
 - **最新品項輪播**：
   - 改用 Swiper 11（`assets/lib/swiper`），設定照 FTL：無限循環、每 3 秒、1 秒 ease。
   - 只在有這個區塊的頁面載入（`render.php` 呼叫 `wp_enqueue_script('chln-slider')`）。
-- **卡片**：首頁、列表、相關產品都是同一種樣式：白底細框、名稱一行加省略號，被截斷時滑過會顯示提示框（`assets/js/drug-card.js`）。
+- **卡片**：首頁、列表、相關產品都是同一種樣式：白底細框（滑過不變，只有圖片放大）、名稱一行加省略號，被截斷時滑過會顯示提示框（`assets/js/drug-card.js`）。
 - **產品內頁**：規格改成「欄位｜內容」表格，加了「加入詢價」按鈕。
 - **詢價清單（詢價車）**：用 Interactivity API 做。
   - store 是 `chln/inquiry`（`src/modules/inquiry.js`），載入方式在 `inc/interactivity.php`。
@@ -64,14 +64,14 @@
   - 手機分類列：原生橫向捲動、滑鼠拖曳、左右淡出。
 - **產品內頁改版**（`src/blocks/drug-single`）：
   - 圖片 55%｜摘要 45%（991px 以下上下排列），麵包屑到內容 2.5rem。
-  - 左：主圖和卡片圖片同做法：4:3 灰底框（`--wp--preset--color--surface`），圖片縮在框內 85%（卡片 75%）；縮圖也是灰底；有相簿時縮圖直排在左側（767px 以下移到主圖下方），點縮圖換主圖：store `chln/drug-media`（`view.js`，伺服器端初始值在 `render.php` 的 `wp_interactivity_state()`）。原本的兩欄相簿已拿掉。
+  - 左：主圖和卡片圖片同做法：4:3 灰底框（`--wp--preset--color--surface`），圖片縮在框內 85%（卡片 75%）；縮圖也是灰底，只有目前顯示的那張藍框（滑過不變）；有相簿時縮圖直排在左側（767px 以下移到主圖下方），點縮圖換主圖：store `chln/drug-media`（`view.js`，伺服器端初始值在 `render.php` 的 `wp_interactivity_state()`）。原本的兩欄相簿已拿掉。
   - 放大：主圖輸出成 core/image 區塊並開啟 WordPress 內建燈箱（點擊後展開，所有圖片都能點），半透明黑底、白色按鈕（`drug.css` 最後）。同一產品共用 galleryId，燈箱內可切換上一張／下一張。原本全站載入的 `assets/js/lightbox.js` 已刪除。
   - 右（無底無框，991px 以上 sticky）：分類眉標、名稱、規格／健保碼、滿版「加入詢價」（加入清單後下方顯示「前往詢價」）。
   - 下方「產品資訊」：主成分、適應症、其他、詳細介紹，全寬「欄位｜內容」。
   - 新增區塊欄位 `detailsHeading`。
 - **按鈕共用樣式**（`base.css`）：`.button` 實心（滑過底色加深）、`.button-outline` 外框（滑過變實心）、`.button-arrow` 右側箭頭，可組合；實心與外框都有 1px 邊框，高度一致。原本的 `.button-light` 改名 `.button-outline`，按鈕上的 `.arrow-link` 改成 `.button-arrow`（`.arrow-link` 只留給非按鈕的文字連結）。聯絡我們的送出鈕也改用 `.button`。
 - **theme.json**：顏色、字級都在 theme.json，CSS 直接用 `--wp--preset--color--*`、`--wp--preset--font-size--*`（xs、s、m、l、heading-1～4、page-title）。間距、寬度、會隨斷點改變的值留在 `base.css` 的 `--chln-*`。色票 slug 避開 WordPress 通用 class：`text`→`body-text`、`heading`→`heading-text`、`border`→`divider`（`has-text-color` 等是 WordPress 自己會加的 class）；字級 slug 不要「字母＋數字」（`h1` 會被轉成 `h-1`）。
-- **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組｜說明在上，下方四張卡片（991px 以下兩欄、767px 以下一欄；白底、無框線、灰陰影 `0 0.375rem 1rem` 黑色 8%，卡片不能點所以沒有滑過效果；圓角同產品卡片）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem；2026-10-27 照 FTL feature 插圖風格重畫：主體淡藍白漸層、無外框與底影，點綴用 `#1956af`→`#124688` 漸層，手寫 SVG），由 `chln/service-item` 的 `icon` 欄位選。
+- **首頁服務項目改成卡片**（參考 FTL 的 feature，不做滑動）：標題組在上（右側說明 2026-10-27 拿掉，`summary` 預設空白，留空不顯示），下方四張卡片（991px 以下兩欄、767px 以下一欄；白底、無框線、灰陰影 `0 0.375rem 1rem` 黑色 8%，卡片不能點所以沒有滑過效果；圓角同產品卡片）；左上角英文小標（`eyebrow` 欄位，留空不顯示）；卡片右上角插圖超出上緣，插圖是 `assets/images/services/*.svg`（distribution、supplement、weight、oem；2026-10-27 照 FTL feature 插圖風格重畫：主體淡藍白漸層、無外框與底影，點綴用 `#1956af`→`#124688` 漸層，手寫 SVG），由 `chln/service-item` 的 `icon` 欄位選。
 - **最新消息**（WordPress 原生文章）：列表 `/news/`（`home.php` → `parts/news-archive.html`，`chln/news-archive`）、單篇（`single.php` → `parts/news-single.html`，`chln/news-single`：日期、標題、內文、上一則｜回列表｜下一則）、首頁區塊 `chln/recent-news`（最新 5 則，沒有文章時整段不顯示）。共用輸出在 `inc/news.php`，樣式在 `assets/css/news.css`。純文字列表、不分類。首頁「下方接行動呼籲的較大留白」從最新品項移到最新消息。文章網址目前是 `/%postname%/`（例如 `/news-sample-3/`）。
 - **Header 搜尋改放大鏡**（2026-10-23）：一排 Logo｜選單｜中文 / EN（相連的兩顆直角按鈕，目前語言實心）｜放大鏡｜詢價清單（清單空的時候隱藏，放最右邊才不會讓其他項目位移），放大鏡與詢價清單用線條圖示 `chln_line_icon()`（同聯絡資訊），選單間距 30→44px 隨寬度放大。放大鏡用原生 `popover`（`popovertarget="header-search"`），Header 正下方展開搜尋列，開關、Esc、點外面關閉、焦點都由瀏覽器處理，不用腳本；輸入框 `autofocus`（`chln_search_form()` 第 4 個參數）；滑入動畫用 `@starting-style`（motion.css）。991px 以下：Header 為 Logo｜放大鏡｜詢價清單｜選單按鈕（三個同為線條圖示 28px、線寬 1.25），語言切換移到 offcanvas 選單底部（`.offcanvas-lang`），offcanvas 裡原本的搜尋框拿掉（改用放大鏡）。600px 以下登入時管理列不固定，搜尋列固定在 5rem，頁面最上方未捲動時會蓋到 Header 一點（只影響登入狀態）。Safari 17 以前不支援 popover（點了沒反應），可接受。
 - **多語言（進行中，Polylang 免費版）**：中文預設（網址不變）、英文 `/en/`。`inc/i18n.php`：`chln_template_part()` 依語言挑 `parts/*-en.html`、`chln_url()` 把站內路徑換成目前語言的頁面、`chln_home_url()`、頁首語言切換 `chln_language_switcher()`。程式字串英文在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）。地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文、品名用中文版。`chln_drug_count()` 只算目前語言。
@@ -81,6 +81,16 @@
   - **待辦**：藥品英文是示範稿，醫藥內容（主成分、用法、適應症）與廠牌英文名稱上線前須藥師／嘉林確認：對照表 `backups/db-content-2026-10/drugs-translation-review.csv`（Excel 可開）。新增藥品時要在後台另外建立英文版（Polylang「+」）。
   - 後台編輯器（已檢查）：藥品、頁面、消息、分類、選單、網站編輯器的中英文版都正常。Polylang 免費版的 REST 不認 `?lang=`，`inc/i18n.php` 補上過濾，編輯器的最新消息／產品預覽只列同語言；頁首頁尾的選單預覽依範本組件語言（`header-en` → 英文選單）；其他語言的地址、詢價成功訊息在編輯器顯示翻譯且唯讀（存的是中文原文，翻譯到「語言 → 翻譯字串」改）。編輯器的藥品預覽 API（/chln/v1/drugs、drug-categories）帶 `lang`，數據區的藥品數只算該語言；消息預覽帶 `chln_lang`（網站編輯器中 Polylang 會再附加 lang=預設語言蓋掉 lang）。編輯器內主題寫死的字（例如地圖上的「三重總部」、螢幕閱讀器用的標籤）跟後台語言顯示中文，前台是英文。
 - **列表頁不重載換頁**：Interactivity Router（`src/blocks/drug-archive/view.js`）。點分類、分頁、排序只換掉列表區塊；每次點擊都向伺服器取最新的頁面，滑鼠移過時先預載；在頁尾點分頁會捲回列表開頭。原本全站載入的 `assets/js/drug-archive.js` 已刪除。
+
+## 這輪完成的（10/27）
+
+- **檢查工具接上新版**：見上方「檢查工具」。為了讓編輯器和前台一致，改了幾處編輯器的預覽（前台不變）：
+  - Header 編輯器預覽補上語言切換（桌機與 offcanvas）。語言清單由 `chln_editor_languages()` 傳給編輯器（`window.chlnEditor.languages`），顯示文字共用 `chln_language_label()`（`inc/i18n.php`）。
+  - 聯絡資訊：編輯器的隱藏標籤補上冒號；前台沒有連結的值包一層 `<span>`（看不見，只是讓結構和編輯器相同）。
+  - `assets/css/editor.css`：產品內頁右欄在編輯器不 sticky；主視覺沒有徽章時，未選取不顯示空的徽章區（選取時顯示新增區）。注意：`add_editor_style` 會自動加 `.editor-styles-wrapper`，選擇器不要自己加，`:not()` 裡也不要用逗號（要寫成 `:not(.a):not(.b)`）。
+  - 詢價品項列的編輯器說明縮短為「（前台列出訪客加入的產品，清單空時不顯示）」。
+- **服務項目**：插圖照 FTL 風格重畫；卡片拿掉框線改灰陰影、沒有滑過效果；拿掉標題右側說明（英文首頁的資料庫內容也改了，見下方）。
+- **卡片滑過效果**：全站拿掉滑過的藍框。產品卡片滑過只有圖片放大（沒有陰影）；服務卡片不能點，沒有滑過效果；產品內頁縮圖只有目前那張藍框。
 
 ## 待辦（依優先順序）
 
@@ -99,7 +109,8 @@
    - 換 LINE token。
    - **啟用 FluentSMTP**（Brevo，寄件人 noreply@mail.itsmehenry.com）。本機刻意不啟用，所以 `wp_mail` 的信會被 Local 的 Mailpit 攔下，Gmail 收不到；上線後要實際送出一次表單，確認 Gmail 有收到，並確認信裡和 LINE 的產品縮圖都正常顯示（本機的 .local 圖片外部抓不到）。
    - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
-   - 打包 ZIP 前跑完整的 parity 和 interact-check。
+   - 打包 ZIP 前跑完整的 parity 和 interact-check（`--parallel 1`，兩個分開跑）。
+   - 刪掉檢查用帳號 `wp-check`（使用者 ID 6）。
    - **刪掉示範消息**（中文 2512～2516、2729，英文 2547～2551、2730，標題開頭「【示範】」／「[Sample]」），換成實際公告；沒有公告時首頁最新消息區段會自動隱藏。
 
 ## 資料庫裡的修改（不在 git，上線時要搬）
