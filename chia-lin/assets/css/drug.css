@@ -359,7 +359,7 @@ a.page-numbers:hover {
   list-style: none;
 }
 
-/* 縮圖：同樣灰底；平常不加框，目前顯示的那張藍框 */
+/* 縮圖：同樣灰底；平常不加框，只有目前顯示的那張藍框（滑過不變） */
 .drug-thumb {
   display: block;
   width: 100%;
@@ -370,7 +370,6 @@ a.page-numbers:hover {
   cursor: pointer;
 }
 
-.drug-thumb:hover,
 .drug-thumb.is-current {
   border-color: var(--wp--preset--color--primary);
 }
