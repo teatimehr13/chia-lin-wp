@@ -237,7 +237,7 @@
 }
 
 .service-card {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: box-shadow 0.25s ease;
 }
 
 .button,
@@ -251,14 +251,13 @@
   transform: scale(1.1);
 }
 
-/* 卡片滑過：品牌藍框線＋淡陰影（加入詢價按鈕只在滑過按鈕本身時變實心，見 base.css） */
+/* 卡片滑過：淡陰影，框線不變（加入詢價按鈕只在滑過按鈕本身時變實心，見 base.css） */
 .drug-card,
 .drug-card-add {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .drug-card:hover {
-  border-color: var(--wp--preset--color--primary);
   box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--wp--preset--color--black) 8%, transparent);
 }
 

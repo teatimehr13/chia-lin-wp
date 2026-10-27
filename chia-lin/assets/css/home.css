@@ -496,7 +496,7 @@
 }
 
 /* 標題組｜說明（靠右下）；下方四張服務卡片（參考 FTL 的 feature）：右上角插圖超出卡片上緣、左上角英文小標、名稱、說明；
-   細線＋淡陰影，滑過時框線變藍、陰影加深；
+   無框線、偏藍陰影，滑過時陰影加深；
    991px 以下兩欄、767px 以下一欄 */
 /* 標題組到卡片：3rem＋卡片上方預留給插圖的 1.75rem */
 .services-grid {
@@ -537,17 +537,14 @@
   position: relative;
   height: 100%;
   padding: 2.5rem 1.75rem 2.25rem;
-  /* 框線、圓角與產品卡片（.drug-card，base.css）相同 */
-  border: 1px solid var(--wp--preset--color--divider);
+  /* 不加框線；與白底的對比靠陰影：範圍較小、顏色偏主色藍；圓角同產品卡片 */
   border-radius: 0.25rem;
   background: var(--wp--preset--color--white);
-  box-shadow: 0 0.125rem 0.75rem color-mix(in srgb, var(--wp--preset--color--black) 3%, transparent);
+  box-shadow: 0 0.375rem 1rem color-mix(in srgb, var(--wp--preset--color--primary) 14%, transparent);
 }
 
 .service-card:hover {
-  border-color: var(--wp--preset--color--primary);
-  /* 與產品卡片滑過的陰影相同（motion.css 的 .drug-card:hover） */
-  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--wp--preset--color--black) 8%, transparent);
+  box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent);
 }
 
 /* 插圖超出卡片上緣 1.75rem，下半部伸進卡片，英文小標落在插圖下段（與 FTL 相同的對齊） */
