@@ -118,7 +118,7 @@
         {
           "slug": "body",
           "name": "內文（Noto Sans TC）",
-          "fontFamily": "\"Noto Sans TC\", sans-serif"
+          "fontFamily": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif"
         },
         {
           "slug": "en",

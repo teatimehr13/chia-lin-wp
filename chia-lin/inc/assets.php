@@ -24,8 +24,9 @@ function chln_asset_version( $file ) {
 add_action(
 	'enqueue_block_assets',
 	static function () {
-		// 網頁字體（theme.json 的 fontFamilies）：Noto Sans TC 與 Roboto Condensed，只載入用到的字重.
-		wp_enqueue_style( 'chln-fonts', 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Roboto+Condensed:wght@300;500;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts 以網址參數管理版本.
+		// 網頁字體（theme.json 的 fontFamilies）：Noto Sans TC 與 Roboto Condensed，放在主題內（assets/fonts，Google Fonts 的切片），
+		// 不用連到 Google；font-display: swap，字體下載完成前先用系統字體顯示.
+		wp_enqueue_style( 'chln-fonts', get_theme_file_uri( 'assets/fonts/fonts.css' ), array(), chln_asset_version( 'assets/fonts/fonts.css' ) );
 		// 依區域分檔，順序即原本單一檔案的頁面順序（後面的檔案可覆寫前面的規則）.
 		$styles   = array( 'base', 'header', 'home', 'contact', 'drug', 'news', 'pages', 'footer', 'motion' );
 		$previous = 'chln-fonts';
@@ -41,6 +42,19 @@ add_action(
 			wp_add_inline_style( 'chln-base', '.editor-visual-editor__post-title-wrapper { display: none; }' );
 		}
 	}
+);
+
+// 前台的字體樣式不擋住畫面：先以 media="print" 載入、載完再套用，期間用系統字體顯示（字體本身也是 font-display: swap）.
+add_filter(
+	'style_loader_tag',
+	static function ( $tag, $handle ) {
+		if ( 'chln-fonts' !== $handle || is_admin() ) {
+			return $tag;
+		}
+		return str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag ) . '<noscript>' . $tag . '</noscript>';
+	},
+	10,
+	2
 );
 
 add_action(
