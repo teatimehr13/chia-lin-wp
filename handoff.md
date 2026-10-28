@@ -107,6 +107,11 @@
   - **內容已搬到 staging**（2026-10-28）：Local 用 All-in-One WP Migration 匯出（不含主題），staging 匯入。伺服器的 Upload Size 為此從 30MB 調到 400MB（Cloudways 伺服器層級設定，同一台的其他網站也受影響）。匯入後主題 `chia-lin` 自動接上；中英文首頁、產品列表與內頁、分類、隱私權、消息、搜尋、聯絡頁都檢查過（200、無 PHP 錯誤、內容沒有 Local 網址）。
   - staging 已刪：Bricks、bricks-child、Twenty Twenty-Three／Four，WP All Import Pro、WordPress Importer、Wordfence、Custom Gallery Meta Box、CPT UI、WPCode、WPvivid；檢查帳號 `wp-check`。留著：ACF Pro、Akismet、FluentSMTP、Object Cache Pro（停用）、All-in-One WP Migration（之後可刪）。「不讓搜尋引擎索引」是勾的。staging 登入用 Local 的帳號。
   - **頁面快取（Varnish）**：Polylang 每次回應都設 `pll_language` cookie，Varnish 因此從不快取（每頁 1～5 秒）。staging 的 `wp-config.php` 加了 `define( 'PLL_COOKIE', false );`（語言看網址、瀏覽器語言偵測是關的，所以用不到這個 cookie；修改前備份在伺服器上），之後看過的頁面約 0.4 秒。Varnish 排除 `/contact/`、`/en/contact-us/`（詢價表單的 nonce 會過期）。**正式站上線時兩項都要設**（wp-config 與 Cloudways 的 Varnish 排除都是 app 各自的設定）。測速度要用無痕視窗（登入時不走快取）。
+  - **改內容後自動清 Varnish：用 Proxy Cache Purge**（`varnish-http-purge` 5.12.3，2026-10-28 實測）。Cloudways 的 Varnish 自己不知道內容改了，要外掛通知。先試過 Cloudways 推的 Breeze，不採用：它的清除排進 Action Scheduler，要等有沒快取的請求才執行（實測 30 秒以上或一直卡著），而且不清自訂分類（產品分類頁一直是舊的），已移除。Proxy Cache Purge 設定是在 `wp-config.php` 加 `define( 'VHP_VARNISH_IP', '127.0.0.1:8080' );`（修改前備份 `~/wp-config.cjrqwucfxd.before-vhp.php`）。實測改產品名稱後，產品頁、分類頁、`/products/`、首頁都當下更新。注意：
+    - 它預設當下清除；`DISABLE_WP_CRON`（Cron Optimizer）不會讓它變背景執行（readme 寫的是舊行為，原始碼第 403 行起已改）。staging 已經是 `DISABLE_WP_CRON true`。
+    - 每次都清整站：Cloudways 的 VCL（`/etc/varnish/recv/wordpress.vcl`）收到 `PURGE` 一律 ban 整個 host，只清單頁要用 `URLPURGE`，外掛的 method 寫死不能改。代價是改完後每頁第一個訪客沒快取（1～5 秒）；嘉林不常改，接受。
+    - 只改選單、只改分類本身（名稱等）不會觸發，要按後台頂端的「Purge Cache」。
+    - **正式站上線時也要裝並設 `VHP_VARNISH_IP`**；不要再裝 Breeze（兩個都會清 Varnish）。
   - 伺服器只有 1 核、1GB，跑 4 個 WordPress，可用記憶體約 64MB；沒有快取時的頁面慢。要不要刪空的 app 或升級，使用者還沒決定。
   - Local 是 PHP 8.2、staging 是 8.3，之後可把 Local 切成 8.3 再跑一次檢查工具。
   - staging 的 `wp-config.php` 沒有 LINE 常數（舊站的 token 在 WPCode 片段裡），搬完要新增 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`。
@@ -128,6 +133,7 @@
 7. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
+   - 快取設定照測試站：`PLL_COOKIE false`、Varnish 排除聯絡頁、Proxy Cache Purge＋`VHP_VARNISH_IP`（見「這輪完成的（10/28）」）。
    - **啟用 FluentSMTP**（Brevo，寄件人 noreply@mail.itsmehenry.com）。本機刻意不啟用，所以 `wp_mail` 的信會被 Local 的 Mailpit 攔下，Gmail 收不到；上線後要實際送出一次表單，確認 Gmail 有收到，並確認信裡和 LINE 的產品縮圖都正常顯示（本機的 .local 圖片外部抓不到）。
    - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
    - 打包 ZIP 前跑完整的 parity 和 interact-check（`--parallel 1`，兩個分開跑）。
