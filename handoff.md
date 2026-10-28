@@ -100,6 +100,8 @@
 ## 這輪完成的（10/28）
 
 - **最新品項輪播**：拖到最左、最右時卡片會重播進場淡入。原因是 Swiper 循環會把卡片搬到另一端（重新插入 DOM），CSS 動畫跟著重播。改成卡片進場動畫播完就加 `is-entered`（`assets/js/slider.js` 監聽 `animationend`），`motion.css` 對 `.is-entered` 設 `animation: none`。第一次進場的順序不變。
+- **自動化部署設定**：加上 `.github/workflows/deploy.yml`（照 `dev-tools/scaffold/site` 的範本，主題 `chia-lin`，外掛 `site-catalog`、`site-inquiry`）。push 到 main 而且改到主題或外掛時自動部署到測試站；正式站在 GitHub Actions 手動按。Cloudways 測試站、SSH 金鑰、GitHub Secrets 都還沒設定（步驟見 `dev-tools/腳手架說明.md` 的部署段落）；設好之前 push 會讓部署失敗在路徑檢查，不會傳任何東西。這份範本還沒在 GitHub＋Cloudways 實際跑過，嘉林是第一次。
+- **打包清單修正**（`chia-lin/scripts/build.py`，部署和交付 ZIP 共用）：原本漏了 `languages/`（英文翻譯）和 `archive-drug.php`、`single-drug.php`、`taxonomy.php`、`search.php`，用舊清單上傳的話英文字串會變回中文、產品與分類頁會改用通用樣板。`dist/` 裡舊的 ZIP 是用舊清單打包的，不要用。起手專案的 `dev-tools/theme-template/scripts/build.py` 也沒有 `languages`，有 i18n 的案子會遇到同樣問題（還沒改）。
 
 ## 待辦（依優先順序）
 
@@ -113,7 +115,8 @@
 5. **整理回 dev-tools 起手專案**：大部分已在 2026-10-23 完成（Swiper 改 npm＋Script Module、`STARTER.md` 與規範、固定的顏色／字級 slug 與命名規則），細節見 `dev-tools/更新紀錄.md`。還沒做的：
    - ~~parity／interact-check 處理只在前台出現的元素~~（dev-tools 已做；嘉林已接上，見下方「檢查工具」）。
    - 嘉林自己要不要改成起手專案的新寫法（選單、輪播）：還沒決定。
-6. **上正式站前**：
+6. **上測試站**（先開測試站，照 `dev-tools/新案子流程.md` 第 8 步）：Cloudways 開站 → SSH 金鑰與 GitHub Secrets → push 部署、後台啟用主題和外掛 → 整站搬內容（資料庫＋uploads）→ 刪 `wp-check`、勾「不讓搜尋引擎索引」→ 啟用 FluentSMTP 送一次表單、PageSpeed 測速度。下面「上正式站前」的項目大多在測試站做。
+7. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
    - **啟用 FluentSMTP**（Brevo，寄件人 noreply@mail.itsmehenry.com）。本機刻意不啟用，所以 `wp_mail` 的信會被 Local 的 Mailpit 攔下，Gmail 收不到；上線後要實際送出一次表單，確認 Gmail 有收到，並確認信裡和 LINE 的產品縮圖都正常顯示（本機的 .local 圖片外部抓不到）。

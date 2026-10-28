@@ -1,0 +1,101 @@
+# 部署：用 SSH（rsync）把主題與我們自己的外掛上傳到 Cloudways。內容（資料庫、uploads）不在這裡，只在第一次上線時搬一次。
+# - push 到 main 且改到主題或外掛時，自動部署到測試站（staging）。
+# - 正式站只能手動：Actions → Deploy → Run workflow → production（或 gh workflow run deploy.yml -f target=production）。
+#
+# Secrets（Settings → Secrets and variables → Actions）：
+#   repository：SSH_PRIVATE_KEY、SSH_KNOWN_HOSTS、SSH_HOST、SSH_USER
+#   environment「staging」「production」各一個：WP_CONTENT_PATH，該站的 wp-content 資料夾，
+#   例：applications/<app 資料夾>/public_html/wp-content
+#
+# 主題用打包的允許清單（chia-lin/scripts/build.py）決定上傳哪些檔案，和交付 ZIP 相同；
+# build/ 已經 commit，這裡不重新建置。外掛整個資料夾上傳（略過開發設定）。
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'chia-lin/**'
+      - 'site-catalog/**'
+      - 'site-inquiry/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 部署到哪個站
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: deploy-${{ inputs.target || 'staging' }}
+  cancel-in-progress: false
+
+env:
+  THEME: chia-lin
+  PLUGINS: site-catalog site-inquiry
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target || 'staging' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # 固定主機指紋，避免傳到冒充的伺服器.
+          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Check target path
+        # rsync 帶 --delete，路徑錯了會清掉別的資料夾，所以只接受以 /wp-content 結尾的路徑.
+        env:
+          WP_CONTENT_PATH: ${{ secrets.WP_CONTENT_PATH }}
+        run: |
+          case "$WP_CONTENT_PATH" in
+            */wp-content) ;;
+            *) echo "WP_CONTENT_PATH 要以 /wp-content 結尾"; exit 1 ;;
+          esac
+
+      - name: Collect theme files
+        run: |
+          python3 "$THEME/scripts/build.py" --skip-npm --out "$RUNNER_TEMP/dist"
+          mkdir -p "$RUNNER_TEMP/theme"
+          unzip -q "$RUNNER_TEMP"/dist/*.zip -d "$RUNNER_TEMP/theme"
+
+      - name: Upload
+        # --delete 只在各自的主題、外掛資料夾裡，讓伺服器上的內容和 repo 一致.
+        env:
+          WP_CONTENT_PATH: ${{ secrets.WP_CONTENT_PATH }}
+          REMOTE: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes"
+          rsync -rlz --delete --checksum --no-perms --no-owner --no-group -e "$SSH" \
+            "$RUNNER_TEMP/theme/$THEME/" "$REMOTE:$WP_CONTENT_PATH/themes/$THEME/"
+          for plugin in $PLUGINS; do
+            rsync -rlz --delete --checksum --no-perms --no-owner --no-group -e "$SSH" \
+              --exclude '.git*' --exclude 'phpcs.xml.dist' \
+              "$plugin/" "$REMOTE:$WP_CONTENT_PATH/plugins/$plugin/"
+          done
+
+      - name: Purge page cache
+        # rsync 不經過 WordPress，Cloudways 的 Varnish 不會自己清，沒登入的訪客會看到舊 HTML 配新 CSS.
+        # 對 "/.*" 送 regex PURGE 清掉整站；失敗只警告（檔案已經傳上去了）.
+        env:
+          WP_CONTENT_PATH: ${{ secrets.WP_CONTENT_PATH }}
+        run: |
+          if ! ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            bash -s -- "${WP_CONTENT_PATH%/wp-content}" <<'SH'; then
+          set -e
+          cd "$1"
+          host=$(wp option get home | sed -E 's#^https?://##; s#/.*##')
+          curl -fsS -o /dev/null -X PURGE -H "Host: $host" -H "X-Purge-Method: regex" "http://127.0.0.1:8080/.*"
+          echo "Purged Varnish for $host"
+          SH
+            echo "::warning::Varnish 快取沒清掉，請到 Cloudways → 該 app → Application Settings → Varnish → Purge。"
+          fi
