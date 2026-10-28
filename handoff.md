@@ -2,6 +2,8 @@
 
 2026-10-28 濃縮過：10/20～10/27 的完成細節改成下方「功能在哪裡」的索引，原文在 git（`git log -p handoff.md`）。
 
+**下次從這裡開始（2026-10-29）**：圖片優化已完成並套到測試站。下一步做「待辦 2」：測試站啟用 FluentSMTP、送一次詢價表單，順便確認改成 WebP 後，通知信與 LINE 的產品縮圖仍正常（thumbnail 維持 PNG）。
+
 ## 環境
 
 - **主題原始碼**：`C:\Users\a5432\projects\chia-lin-wp\chia-lin`（junction 到 Local 站 `chia-lin-new`，https://chia-lin-new.local）
