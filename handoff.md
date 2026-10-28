@@ -117,6 +117,7 @@
   - 伺服器只有 1 核、1GB，跑 4 個 WordPress，可用記憶體約 64MB；沒有快取時的頁面慢。要不要刪空的 app 或升級，使用者還沒決定。
   - Local 是 PHP 8.2、staging 是 8.3，之後可把 Local 切成 8.3 再跑一次檢查工具。
   - staging 的 `wp-config.php` 沒有 LINE 常數（舊站的 token 在 WPCode 片段裡），搬完要新增 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`。
+- **網頁字體改放主題內**（bdef5c1，2026-10-28）：Google Fonts 的 CSS 約 100KB 又擋畫面，慢速手機首頁要等 4.7 秒。改成切片放 `assets/fonts/`、CSS 合併、不擋畫面載入，測試站首頁 2.1 秒、產品頁 1.5 秒（原本 2.2 秒），版面不跳動。**改字體或字重時執行 `python chia-lin/scripts/fonts.py`**，不要手改 `fonts.css`。
 - **打包清單修正**（`chia-lin/scripts/build.py`，部署和交付 ZIP 共用）：原本漏了 `languages/`（英文翻譯）和 `archive-drug.php`、`single-drug.php`、`taxonomy.php`、`search.php`，用舊清單上傳的話英文字串會變回中文、產品與分類頁會改用通用樣板。`dist/` 裡舊的 ZIP 是用舊清單打包的，不要用。起手專案的 `dev-tools/theme-template/scripts/build.py` 也沒有 `languages`，有 i18n 的案子會遇到同樣問題（還沒改）。
 
 ## 待辦（依優先順序）
