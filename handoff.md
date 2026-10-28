@@ -115,7 +115,7 @@
 5. **整理回 dev-tools 起手專案**：大部分已在 2026-10-23 完成（Swiper 改 npm＋Script Module、`STARTER.md` 與規範、固定的顏色／字級 slug 與命名規則），細節見 `dev-tools/更新紀錄.md`。還沒做的：
    - ~~parity／interact-check 處理只在前台出現的元素~~（dev-tools 已做；嘉林已接上，見下方「檢查工具」）。
    - 嘉林自己要不要改成起手專案的新寫法（選單、輪播）：還沒決定。
-6. **上測試站**（先開測試站，照 `dev-tools/新案子流程.md` 第 8 步）：Cloudways 開站 → SSH 金鑰與 GitHub Secrets → push 部署、後台啟用主題和外掛 → 整站搬內容（資料庫＋uploads）→ 刪 `wp-check`、勾「不讓搜尋引擎索引」→ 啟用 FluentSMTP 送一次表單、PageSpeed 測速度。下面「上正式站前」的項目大多在測試站做。
+6. **上測試站**（先開測試站，照 `dev-tools/新案子流程.md` 第 8 步）：決定從正式站（Cloudways）開 staging（內容會被 Local 蓋掉；選它是因為最後可用 Cloudways 推到正式站並先備份，網域與 SSL 不用動）。搬內容用 All-in-One WP Migration，匯出時**不要匯出主題**：Local 的 `themes/chia-lin`、`plugins/site-catalog`、`plugins/site-inquiry` 是連到 repo 的連結，會把 node_modules、vendor 一起打包；這三個由部署上傳。搬完刪掉 bricks、bricks-child、Wordfence、WP All Import Pro 等用不到的。流程：Cloudways 開站 → SSH 金鑰與 GitHub Secrets → push 部署、後台啟用主題和外掛 → 整站搬內容（資料庫＋uploads）→ 刪 `wp-check`、勾「不讓搜尋引擎索引」→ 啟用 FluentSMTP 送一次表單、PageSpeed 測速度。下面「上正式站前」的項目大多在測試站做。
 7. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
