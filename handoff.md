@@ -106,6 +106,8 @@
   - GitHub Secrets：repository 的 `SSH_PRIVATE_KEY`、`SSH_KNOWN_HOSTS`、`SSH_HOST`、`SSH_USER`；environment `staging` 的 `WP_CONTENT_PATH`。正式站的 environment `production` 還沒建。
   - **內容已搬到 staging**（2026-10-28）：Local 用 All-in-One WP Migration 匯出（不含主題），staging 匯入。伺服器的 Upload Size 為此從 30MB 調到 400MB（Cloudways 伺服器層級設定，同一台的其他網站也受影響）。匯入後主題 `chia-lin` 自動接上；中英文首頁、產品列表與內頁、分類、隱私權、消息、搜尋、聯絡頁都檢查過（200、無 PHP 錯誤、內容沒有 Local 網址）。
   - staging 已刪：Bricks、bricks-child、Twenty Twenty-Three／Four，WP All Import Pro、WordPress Importer、Wordfence、Custom Gallery Meta Box、CPT UI、WPCode、WPvivid；檢查帳號 `wp-check`。留著：ACF Pro、Akismet、FluentSMTP、Object Cache Pro（停用）、All-in-One WP Migration（之後可刪）。「不讓搜尋引擎索引」是勾的。staging 登入用 Local 的帳號。
+  - **頁面快取（Varnish）**：Polylang 每次回應都設 `pll_language` cookie，Varnish 因此從不快取（每頁 1～5 秒）。staging 的 `wp-config.php` 加了 `define( 'PLL_COOKIE', false );`（語言看網址、瀏覽器語言偵測是關的，所以用不到這個 cookie；修改前備份在伺服器上），之後看過的頁面約 0.4 秒。Varnish 排除 `/contact/`、`/en/contact-us/`（詢價表單的 nonce 會過期）。**正式站上線時兩項都要設**（wp-config 與 Cloudways 的 Varnish 排除都是 app 各自的設定）。測速度要用無痕視窗（登入時不走快取）。
+  - 伺服器只有 1 核、1GB，跑 4 個 WordPress，可用記憶體約 64MB；沒有快取時的頁面慢。要不要刪空的 app 或升級，使用者還沒決定。
   - Local 是 PHP 8.2、staging 是 8.3，之後可把 Local 切成 8.3 再跑一次檢查工具。
   - staging 的 `wp-config.php` 沒有 LINE 常數（舊站的 token 在 WPCode 片段裡），搬完要新增 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`。
 - **打包清單修正**（`chia-lin/scripts/build.py`，部署和交付 ZIP 共用）：原本漏了 `languages/`（英文翻譯）和 `archive-drug.php`、`single-drug.php`、`taxonomy.php`、`search.php`，用舊清單上傳的話英文字串會變回中文、產品與分類頁會改用通用樣板。`dist/` 裡舊的 ZIP 是用舊清單打包的，不要用。起手專案的 `dev-tools/theme-template/scripts/build.py` 也沒有 `languages`，有 i18n 的案子會遇到同樣問題（還沒改）。
