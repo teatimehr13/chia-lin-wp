@@ -33,6 +33,10 @@
 
   document.querySelectorAll('[data-slider]').forEach((slider) => {
     fill(slider);
+    // 循環時 Swiper 會把卡片搬到另一端（重新插入 DOM），進場動畫會再播一次；卡片進場播完後就不再套用動畫（motion.css）
+    slider.addEventListener('animationend', (event) => {
+      if (event.target.classList.contains('product-slider-slide')) event.target.classList.add('is-entered');
+    });
     // eslint-disable-next-line no-new
     new window.Swiper(slider, {
       wrapperClass: 'product-slider-track',

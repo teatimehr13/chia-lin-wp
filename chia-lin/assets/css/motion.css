@@ -67,6 +67,11 @@
   animation: chln-rise 0.6s ease-out var(--d, 0s) backwards;
 }
 
+/* 輪播卡片進場後（is-entered，assets/js/slider.js）不再套用動畫：循環搬動卡片時才不會重播 */
+.motion-ready [data-motion].is-visible .product-slider-slide.is-entered {
+  animation: none;
+}
+
 /* 各區的出現順序：眉標 → 標題擦出 → 說明淡入 → 按鈕 → 圖片／清單 */
 .section-eyebrow {
   --d: 0s;
