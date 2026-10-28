@@ -112,6 +112,8 @@
     - 每次都清整站：Cloudways 的 VCL（`/etc/varnish/recv/wordpress.vcl`）收到 `PURGE` 一律 ban 整個 host，只清單頁要用 `URLPURGE`，外掛的 method 寫死不能改。代價是改完後每頁第一個訪客沒快取（1～5 秒）；嘉林不常改，接受。
     - 只改選單、只改分類本身（名稱等）不會觸發，要按後台頂端的「Purge Cache」。
     - **正式站上線時也要裝並設 `VHP_VARNISH_IP`**；不要再裝 Breeze（兩個都會清 Varnish）。
+  - **聯絡頁維持不快取，不做「打洞」**（2026-10-28 使用者決定）：聯絡頁從台灣打開約 1.1～1.9 秒（伺服器上產生約 0.4～0.5 秒，和其他沒快取的頁面一樣，不是表單程式慢），其他頁走快取約 0.4～0.6 秒。評估過「整頁快取、送出前另外抓新 nonce」：只省約 1 秒，卻在最重要的詢價表單多一個可能壞掉的環節，不值得。對照 chia-lin.com.tw（CodeIgniter）：整站都不快取，表單用每次不同的 CSRF token＋圖片驗證碼；它快是因為主機在台灣、框架輕，不是快取技巧。要變快的方向是主機（地點、規格），不是改表單。
+  - **Cron Optimizer 已開**（2026-10-28）：staging 的 `wp-config.php` 有 `DISABLE_WP_CRON true`，但 Cron Optimizer 原本沒開、也沒有系統排程，WordPress 排程完全沒跑（卡了 2.5 小時，預約發佈不會發）。打開後補跑完成。XMLRPC 與 Direct PHP Files Access 的開關維持關（關＝已封鎖，實測 `xmlrpc.php` 被斷線、直接開 PHP 檔 403）；Object Cache Pro 開關沒開，但 Redis 其實已在用，實測開關 Redis 對前台速度沒有可量到的差別，維持現狀。**正式站也要確認 Cron Optimizer。**
   - 伺服器只有 1 核、1GB，跑 4 個 WordPress，可用記憶體約 64MB；沒有快取時的頁面慢。要不要刪空的 app 或升級，使用者還沒決定。
   - Local 是 PHP 8.2、staging 是 8.3，之後可把 Local 切成 8.3 再跑一次檢查工具。
   - staging 的 `wp-config.php` 沒有 LINE 常數（舊站的 token 在 WPCode 片段裡），搬完要新增 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`。
@@ -133,7 +135,7 @@
 7. **上正式站前**：
    - 搬資料庫內容（見下方）。
    - 換 LINE token。
-   - 快取設定照測試站：`PLL_COOKIE false`、Varnish 排除聯絡頁、Proxy Cache Purge＋`VHP_VARNISH_IP`（見「這輪完成的（10/28）」）。
+   - 快取設定照測試站：`PLL_COOKIE false`、Varnish 排除聯絡頁、Proxy Cache Purge＋`VHP_VARNISH_IP`、Cron Optimizer（見「這輪完成的（10/28）」）。
    - **啟用 FluentSMTP**（Brevo，寄件人 noreply@mail.itsmehenry.com）。本機刻意不啟用，所以 `wp_mail` 的信會被 Local 的 Mailpit 攔下，Gmail 收不到；上線後要實際送出一次表單，確認 Gmail 有收到，並確認信裡和 LINE 的產品縮圖都正常顯示（本機的 .local 圖片外部抓不到）。
    - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
    - 打包 ZIP 前跑完整的 parity 和 interact-check（`--parallel 1`，兩個分開跑）。
