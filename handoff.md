@@ -104,7 +104,9 @@
   - 測試站：Cloudways staging app `cjrqwucfxd`（https://wordpress-1490966-6754328.cloudwaysapps.com，從正式站 `hhzpxwwatb` chia-lin.itsmehenry.com 複製）。同一台伺服器 152.42.190.91 還有個人網站的 app，部署只碰 `WP_CONTENT_PATH` 底下的主題與兩個外掛資料夾。
   - SSH：部署專用金鑰在本機 `~/.ssh/chia-lin-deploy`，公鑰加在 Cloudways 的 Master Credentials（label `chia-lin-wp deploy`），用 master 帳號 `master_gfysnxwrxs`。
   - GitHub Secrets：repository 的 `SSH_PRIVATE_KEY`、`SSH_KNOWN_HOSTS`、`SSH_HOST`、`SSH_USER`；environment `staging` 的 `WP_CONTENT_PATH`。正式站的 environment `production` 還沒建。
-  - 主題與外掛已上傳到 staging，但**還沒啟用**（staging 目前還是 Bricks 舊版內容），搬完內容後才啟用。
+  - **內容已搬到 staging**（2026-10-28）：Local 用 All-in-One WP Migration 匯出（不含主題），staging 匯入。伺服器的 Upload Size 為此從 30MB 調到 400MB（Cloudways 伺服器層級設定，同一台的其他網站也受影響）。匯入後主題 `chia-lin` 自動接上；中英文首頁、產品列表與內頁、分類、隱私權、消息、搜尋、聯絡頁都檢查過（200、無 PHP 錯誤、內容沒有 Local 網址）。
+  - staging 已刪：Bricks、bricks-child、Twenty Twenty-Three／Four，WP All Import Pro、WordPress Importer、Wordfence、Custom Gallery Meta Box、CPT UI、WPCode、WPvivid；檢查帳號 `wp-check`。留著：ACF Pro、Akismet、FluentSMTP、Object Cache Pro（停用）、All-in-One WP Migration（之後可刪）。「不讓搜尋引擎索引」是勾的。staging 登入用 Local 的帳號。
+  - Local 是 PHP 8.2、staging 是 8.3，之後可把 Local 切成 8.3 再跑一次檢查工具。
   - staging 的 `wp-config.php` 沒有 LINE 常數（舊站的 token 在 WPCode 片段裡），搬完要新增 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`。
 - **打包清單修正**（`chia-lin/scripts/build.py`，部署和交付 ZIP 共用）：原本漏了 `languages/`（英文翻譯）和 `archive-drug.php`、`single-drug.php`、`taxonomy.php`、`search.php`，用舊清單上傳的話英文字串會變回中文、產品與分類頁會改用通用樣板。`dist/` 裡舊的 ZIP 是用舊清單打包的，不要用。起手專案的 `dev-tools/theme-template/scripts/build.py` 也沒有 `languages`，有 i18n 的案子會遇到同樣問題（還沒改）。
 
