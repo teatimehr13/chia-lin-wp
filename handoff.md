@@ -100,7 +100,12 @@
 ## 這輪完成的（10/28）
 
 - **最新品項輪播**：拖到最左、最右時卡片會重播進場淡入。原因是 Swiper 循環會把卡片搬到另一端（重新插入 DOM），CSS 動畫跟著重播。改成卡片進場動畫播完就加 `is-entered`（`assets/js/slider.js` 監聽 `animationend`），`motion.css` 對 `.is-entered` 設 `animation: none`。第一次進場的順序不變。
-- **自動化部署設定**：加上 `.github/workflows/deploy.yml`（照 `dev-tools/scaffold/site` 的範本，主題 `chia-lin`，外掛 `site-catalog`、`site-inquiry`）。push 到 main 而且改到主題或外掛時自動部署到測試站；正式站在 GitHub Actions 手動按。Cloudways 測試站、SSH 金鑰、GitHub Secrets 都還沒設定（步驟見 `dev-tools/腳手架說明.md` 的部署段落）；設好之前 push 會讓部署失敗在路徑檢查，不會傳任何東西。這份範本還沒在 GitHub＋Cloudways 實際跑過，嘉林是第一次。
+- **自動化部署設定**：加上 `.github/workflows/deploy.yml`（照 `dev-tools/scaffold/site` 的範本，主題 `chia-lin`，外掛 `site-catalog`、`site-inquiry`）。push 到 main 而且改到主題或外掛時自動部署到測試站；正式站在 GitHub Actions 手動按。已設定並跑通（2026-10-28，第一次實際在 GitHub＋Cloudways 跑，27 秒，Varnish 有清）：
+  - 測試站：Cloudways staging app `cjrqwucfxd`（https://wordpress-1490966-6754328.cloudwaysapps.com，從正式站 `hhzpxwwatb` chia-lin.itsmehenry.com 複製）。同一台伺服器 152.42.190.91 還有個人網站的 app，部署只碰 `WP_CONTENT_PATH` 底下的主題與兩個外掛資料夾。
+  - SSH：部署專用金鑰在本機 `~/.ssh/chia-lin-deploy`，公鑰加在 Cloudways 的 Master Credentials（label `chia-lin-wp deploy`），用 master 帳號 `master_gfysnxwrxs`。
+  - GitHub Secrets：repository 的 `SSH_PRIVATE_KEY`、`SSH_KNOWN_HOSTS`、`SSH_HOST`、`SSH_USER`；environment `staging` 的 `WP_CONTENT_PATH`。正式站的 environment `production` 還沒建。
+  - 主題與外掛已上傳到 staging，但**還沒啟用**（staging 目前還是 Bricks 舊版內容），搬完內容後才啟用。
+  - staging 的 `wp-config.php` 沒有 LINE 常數（舊站的 token 在 WPCode 片段裡），搬完要新增 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`。
 - **打包清單修正**（`chia-lin/scripts/build.py`，部署和交付 ZIP 共用）：原本漏了 `languages/`（英文翻譯）和 `archive-drug.php`、`single-drug.php`、`taxonomy.php`、`search.php`，用舊清單上傳的話英文字串會變回中文、產品與分類頁會改用通用樣板。`dist/` 裡舊的 ZIP 是用舊清單打包的，不要用。起手專案的 `dev-tools/theme-template/scripts/build.py` 也沒有 `languages`，有 i18n 的案子會遇到同樣問題（還沒改）。
 
 ## 待辦（依優先順序）
