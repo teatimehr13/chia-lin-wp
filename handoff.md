@@ -54,13 +54,14 @@
 - **伺服器**：1 核、1GB、跑 4 個 WordPress，偶爾負載高；要不要刪空的 app 或升級，使用者還沒決定。PHP 8.3（Local 是 8.2，之後可切 8.3 再跑檢查工具）。
 - **網頁字體**：放在主題內（`assets/fonts/`，Google Fonts 的切片），CSS 合併、不擋畫面載入。慢速手機下測試站首頁 4.7 → 2.1 秒、產品頁 2.2 → 1.5 秒，版面不跳動。**改字體或字重時執行 `python chia-lin/scripts/fonts.py`**，不要手改 `fonts.css`。
 
-## 圖片優化（2026-10-28 本機完成，測試站還沒做）
+## 圖片優化（2026-10-28 完成，本機與測試站都已套用）
 
 - **PNG 改存 WebP**：`inc/images.php` 的 `chln_png_to_webp`。上傳 PNG 時另存 WebP 當原尺寸（PNG 留在主機，附件的 `original_image`），各尺寸也是 WebP；**thumbnail 維持 PNG**（詢價通知信、LINE 用，LINE 不支援 WebP）。JPG 不轉（已經夠小，卡片用的約 10～50KB）。
-  - 本機已對 35 張產品 PNG 跑 `wp media regenerate`：卡片實際用到的原尺寸 4485KB → 207KB、medium_large 7156 → 758KB、large 4525 → 452KB。thumbnail 反而 601 → 1020KB（GD 重新壓 PNG 比較大，只在詢價清單面板出現，不處理）。
+  - 測試站（Imagick）35 張產品 PNG 已 `wp media regenerate`：卡片實際用到的原尺寸 4485KB → 1267KB、medium_large 7156 → 1059KB、large 4525 → 601KB、medium 1265 → 379KB。正式站沿用測試站資料庫與 uploads，推上去就是轉好的。
+  - **GD 的限制**：索引色（調色盤）PNG 用 GD 存 WebP 會寫出 0 位元組的檔案、WordPress 不會發現（`chln_is_gd_palette_png` 擋掉，這種圖原尺寸維持 PNG）。Local 用 GD，所以本機 22 張產品圖原尺寸是 PNG、13 張是 WebP；測試站與正式站用 Imagick，全部是 WebP。
   - 改之前確認過：資料庫沒有內文或設定引用這些 PNG 的檔名。
 - **首頁輪播延遲載入**：卡片改成 lazy，`assets/js/slider.js` 在輪播接近畫面（一個畫面高）時全部改成立即載入。慢速 4G 手機：主視覺下載完 3.0 → 1.7 秒、LCP 3.2 → 1.8 秒；往下捲到輪播與自動輪播時沒有空白卡片（手機、桌機都測過）。
-- **測試站要做**：push 部署後 SSH 進測試站跑 `wp media regenerate <ID…> --yes`（產品 PNG 的 ID：`401 395 383 381 379 377 373 363 361 359 357 355 353 351 349 343 337 333 331 323 321 319 317 265 259 257 255 253 1137 249 1136 243 1135 121 101`，資料庫是從本機搬的，ID 相同），然後清 Varnish。
+- 產品 PNG 的附件 ID（要重新產生時用）：`401 395 383 381 379 377 373 363 361 359 357 355 353 351 349 343 337 333 331 323 321 319 317 265 259 257 255 253 1137 249 1136 243 1135 121 101`。SSH 進測試站：`ssh -i ~/.ssh/chia-lin-deploy master_gfysnxwrxs@152.42.190.91`，WordPress 在 `/home/master/applications/cjrqwucfxd/public_html`。
 - **字體（評估過，先不做）**：手機首頁下載約 1.3MB 字體（21 個切片、只用到 317 字）。實測改成「全站用字做成一個檔」（1346 字、三字重 412KB）：LCP 1.9 → 1.7 秒、字體換上 8.7 → 3.7 秒；因為字體不擋畫面，差別只在晚幾秒換字形，不值得多一套產生流程與新字備援。測試站 PageSpeed 明確點名字體時再處理。
 - 量測方式：本機 Chrome（playwright-core，`channel: 'chrome'`）模擬慢速 4G（150ms、1.6Mbps）＋CPU 4 倍降速，看 FCP／LCP 與各類型下載量；Google PageSpeed API 的免費額度一天會用完。
 

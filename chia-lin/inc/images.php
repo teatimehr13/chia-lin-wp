@@ -185,9 +185,30 @@ add_filter( 'image_resize_dimensions', 'chln_track_thumbnail_resize', 10, 6 );
  * @return array<string,string>
  */
 function chln_png_to_webp( $formats, $filename, $mime_type ) {
-	if ( 'image/png' === $mime_type && ( null !== $filename || ! chln_resizing_thumbnail() ) ) {
+	if ( 'image/png' !== $mime_type ) {
+		return $formats;
+	}
+	$convert = null === $filename ? ! chln_resizing_thumbnail() : ! chln_is_gd_palette_png( $filename );
+	if ( $convert ) {
 		$formats['image/png'] = 'image/webp';
 	}
 	return $formats;
+}
+
+/**
+ * 主機用 GD 處理圖片、而且這張 PNG 是索引色（調色盤）時，GD 存不了 WebP：只出警告、寫出 0 位元組的檔案，
+ * WordPress 不會發現. 縮放後的尺寸已經是全彩，不受影響；只有原尺寸要維持 PNG.
+ * 測試站與正式站（Cloudways）用 Imagick，沒有這個問題；Local 用 GD.
+ *
+ * @param string $file PNG 路徑.
+ * @return bool
+ */
+function chln_is_gd_palette_png( $file ) {
+	if ( ! is_readable( $file ) || 'WP_Image_Editor_GD' !== _wp_image_editor_choose( array( 'mime_type' => 'image/png' ) ) ) {
+		return false;
+	}
+	// PNG 檔頭第 26 個位元組是色彩類型，3 是索引色.
+	$header = (string) file_get_contents( $file, false, null, 0, 26 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	return 26 === strlen( $header ) && 3 === ord( $header[25] );
 }
 add_filter( 'image_editor_output_format', 'chln_png_to_webp', 10, 3 );
