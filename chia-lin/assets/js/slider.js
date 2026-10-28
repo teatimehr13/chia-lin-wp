@@ -33,6 +33,16 @@
 
   document.querySelectorAll('[data-slider]').forEach((slider) => {
     fill(slider);
+    // 卡片圖片延遲載入（輪播在首頁下方，不和首屏主視覺搶頻寬）；但畫面外的卡片要等滑進來才會載入而先空白，
+    // 所以輪播接近畫面（一個畫面高）時全部改成立即載入
+    const loadImages = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      loadImages.disconnect();
+      slider.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+        img.loading = 'eager';
+      });
+    }, { rootMargin: '100% 0px' });
+    loadImages.observe(slider);
     // 循環時 Swiper 會把卡片搬到另一端（重新插入 DOM），進場動畫會再播一次；卡片進場播完後就不再套用動畫（motion.css）
     slider.addEventListener('animationend', (event) => {
       if (event.target.classList.contains('product-slider-slide')) event.target.classList.add('is-entered');

@@ -175,7 +175,7 @@ function chln_drug_category_tree( $lang = '' ) {
  *
  * @param int    $post_id          藥品 ID.
  * @param string $ingredient_label 主成分前綴文字.
- * @param bool   $lazy             圖片是否延遲載入（首頁輪播只有幾張，且卡片會從畫面外滑入，不延遲）.
+ * @param bool   $lazy             圖片是否延遲載入（首頁輪播也延遲，接近畫面時由 slider.js 改成立即載入）.
  * @param string $inquiry_label    卡片底部「加入詢價」按鈕文字（Interactivity API store「chln/inquiry」，
  *                                 呼叫端須先 chln_use_inquiry_list()）；空字串時不輸出按鈕.
  * @return string

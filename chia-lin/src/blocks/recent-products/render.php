@@ -44,7 +44,7 @@ wp_enqueue_script( 'chln-slider' );
 		<div class="product-slider" data-slider>
 			<ul class="product-slider-track">
 				<?php foreach ( $chln_ids as $chln_id ) : ?>
-					<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id, $chln_ing, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+					<li class="product-slider-slide"><?php echo chln_drug_card( $chln_id, $chln_ing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>

@@ -131,3 +131,63 @@ function chln_about_image_sizes( $image ) {
 	return $image;
 }
 add_filter( 'wp_content_img_tag', 'chln_about_image_sizes' );
+
+/**
+ * 正在產生的縮圖是不是 thumbnail 尺寸（chln_png_to_webp 用）.
+ *
+ * WordPress 產生各尺寸時，每張都是先縮放（觸發 image_resize_dimensions）、再存檔（觸發 image_editor_output_format），
+ * 存檔的 filter 拿不到尺寸名稱，所以在縮放時先記下來.
+ *
+ * @param bool|null $is_thumbnail 傳入時更新.
+ * @return bool
+ */
+function chln_resizing_thumbnail( $is_thumbnail = null ) {
+	static $current = false;
+	if ( null !== $is_thumbnail ) {
+		$current = $is_thumbnail;
+	}
+	return $current;
+}
+
+/**
+ * 記下這次縮放是不是 thumbnail 尺寸.
+ *
+ * @param null|mixed $output 縮放結果（不修改）.
+ * @param int        $orig_w 原圖寬.
+ * @param int        $orig_h 原圖高.
+ * @param int        $dest_w 目標寬.
+ * @param int        $dest_h 目標高.
+ * @param bool|array $crop   是否裁切.
+ * @return null|mixed
+ */
+function chln_track_thumbnail_resize( $output, $orig_w, $orig_h, $dest_w, $dest_h, $crop ) {
+	$thumbnail = wp_get_registered_image_subsizes()['thumbnail'] ?? array();
+	chln_resizing_thumbnail(
+		$thumbnail
+		&& (int) $dest_w === (int) $thumbnail['width']
+		&& (int) $dest_h === (int) $thumbnail['height']
+		&& (bool) $crop === (bool) $thumbnail['crop']
+	);
+	return $output;
+}
+add_filter( 'image_resize_dimensions', 'chln_track_thumbnail_resize', 10, 6 );
+
+/**
+ * PNG 上傳後改存 WebP：產品照存成 PNG 時，卡片用的圖會到 0.2～1MB.
+ *
+ * WordPress 會另存一份 WebP 當「原尺寸」，上傳的 PNG 留在主機上（附件的 original_image），各尺寸從 PNG 產生；
+ * thumbnail 維持 PNG，因為詢價通知信與 LINE 用它當產品縮圖，LINE 不支援 WebP.
+ * 已上傳的圖片用 `wp media regenerate <ID>` 重新產生.
+ *
+ * @param array<string,string> $formats   來源格式 => 輸出格式.
+ * @param string|null          $filename  存檔路徑；產生各尺寸時是 null（剛縮放完，用 chln_resizing_thumbnail 判斷尺寸）.
+ * @param string|null          $mime_type 來源格式.
+ * @return array<string,string>
+ */
+function chln_png_to_webp( $formats, $filename, $mime_type ) {
+	if ( 'image/png' === $mime_type && ( null !== $filename || ! chln_resizing_thumbnail() ) ) {
+		$formats['image/png'] = 'image/webp';
+	}
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'chln_png_to_webp', 10, 3 );

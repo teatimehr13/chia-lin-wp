@@ -54,11 +54,14 @@
 - **伺服器**：1 核、1GB、跑 4 個 WordPress，偶爾負載高；要不要刪空的 app 或升級，使用者還沒決定。PHP 8.3（Local 是 8.2，之後可切 8.3 再跑檢查工具）。
 - **網頁字體**：放在主題內（`assets/fonts/`，Google Fonts 的切片），CSS 合併、不擋畫面載入。慢速手機下測試站首頁 4.7 → 2.1 秒、產品頁 2.2 → 1.5 秒，版面不跳動。**改字體或字重時執行 `python chia-lin/scripts/fonts.py`**，不要手改 `fonts.css`。
 
-## 下一步：圖片優化（2026-10-28 分析完，還沒動）
+## 圖片優化（2026-10-28 本機完成，測試站還沒做）
 
-1. **產品圖改輸出 WebP**（效果最大）：350 項產品中 70 張產品圖是 PNG，卡片用的尺寸（medium_large）最大有 0.8～1.2MB（JPG 一般 30～50KB）；首頁輪播有一張 229KB 的 PNG（`20250618163743kfzlv.png`）。做法：用 WordPress 內建的 `image_editor_output_format` filter 讓產生的縮圖輸出 WebP（伺服器的 GD、Imagick 都支援 WebP），舊圖用 `wp media regenerate` 重新產生；原始檔不動。先在本機做、量改前改後大小，再推測試站（測試站也要 regenerate）。
-2. **首頁輪播圖片延遲載入**：輪播在首頁下方，但 8 張圖一開始就下載（約 500KB，和主視覺搶頻寬）。`chln_drug_card()` 的 `$lazy` 參數當初刻意設成不延遲（卡片從畫面外滑入）。改成延遲載入後要實測滑動時會不會先空白，會的話維持現狀。
-- 其他已經沒問題：主視覺 46KB 且優先載入、SVG 圖示、QR code 是 WebP、下方圖片都延遲載入。
+- **PNG 改存 WebP**：`inc/images.php` 的 `chln_png_to_webp`。上傳 PNG 時另存 WebP 當原尺寸（PNG 留在主機，附件的 `original_image`），各尺寸也是 WebP；**thumbnail 維持 PNG**（詢價通知信、LINE 用，LINE 不支援 WebP）。JPG 不轉（已經夠小，卡片用的約 10～50KB）。
+  - 本機已對 35 張產品 PNG 跑 `wp media regenerate`：卡片實際用到的原尺寸 4485KB → 207KB、medium_large 7156 → 758KB、large 4525 → 452KB。thumbnail 反而 601 → 1020KB（GD 重新壓 PNG 比較大，只在詢價清單面板出現，不處理）。
+  - 改之前確認過：資料庫沒有內文或設定引用這些 PNG 的檔名。
+- **首頁輪播延遲載入**：卡片改成 lazy，`assets/js/slider.js` 在輪播接近畫面（一個畫面高）時全部改成立即載入。慢速 4G 手機：主視覺下載完 3.0 → 1.7 秒、LCP 3.2 → 1.8 秒；往下捲到輪播與自動輪播時沒有空白卡片（手機、桌機都測過）。
+- **測試站要做**：push 部署後 SSH 進測試站跑 `wp media regenerate <ID…> --yes`（產品 PNG 的 ID：`401 395 383 381 379 377 373 363 361 359 357 355 353 351 349 343 337 333 331 323 321 319 317 265 259 257 255 253 1137 249 1136 243 1135 121 101`，資料庫是從本機搬的，ID 相同），然後清 Varnish。
+- **發現但還沒處理**：首頁在手機上下載約 1.3MB 字體（圖片只剩約 70KB），是目前最大的一塊；要不要減字重、減切片，之後再評估。
 - 量測方式：本機 Chrome（playwright-core，`channel: 'chrome'`）模擬慢速 4G（150ms、1.6Mbps）＋CPU 4 倍降速，看 FCP／LCP 與各類型下載量；Google PageSpeed API 的免費額度一天會用完。
 
 ## 待辦
