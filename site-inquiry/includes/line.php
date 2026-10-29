@@ -146,7 +146,8 @@ function site_inquiry_line_items( $items ) {
 	);
 	foreach ( array_slice( $items, 0, $max ) as $item ) {
 		$image = (string) ( $item['image'] ?? '' );
-		$thumb = str_starts_with( $image, 'https://' ) && preg_match( '/\.(jpe?g|png)$/i', (string) wp_parse_url( $image, PHP_URL_PATH ) )
+		$has_thumb = str_starts_with( $image, 'https://' ) && preg_match( '/\.(jpe?g|png)$/i', (string) wp_parse_url( $image, PHP_URL_PATH ) );
+		$thumb     = $has_thumb
 			? array(
 				'type'        => 'image',
 				'url'         => $image,
@@ -158,23 +159,29 @@ function site_inquiry_line_items( $items ) {
 				'type' => 'filler',
 			);
 
+		// 縮圖框只固定寬度，高度由 1:1 的圖片撐開；框固定高度時電腦版 LINE 只顯示灰底、不顯示圖片（手機正常）.
+		// 沒有圖片時才固定高度，讓灰底方塊維持正方形.
+		$frame = array(
+			'type'            => 'box',
+			'layout'          => 'vertical',
+			'width'           => '48px',
+			'flex'            => 0,
+			'backgroundColor' => '#f2f2f2',
+			'borderColor'     => '#e5e5e5',
+			'borderWidth'     => '1px',
+			'contents'        => array( $thumb ),
+		);
+		if ( ! $has_thumb ) {
+			$frame['height'] = '48px';
+		}
+
 		$contents[] = array(
 			'type'     => 'box',
 			'layout'   => 'horizontal',
 			'spacing'  => 'md',
 			'margin'   => 'sm',
 			'contents' => array(
-				array(
-					'type'            => 'box',
-					'layout'          => 'vertical',
-					'width'           => '48px',
-					'height'          => '48px',
-					'flex'            => 0,
-					'backgroundColor' => '#f2f2f2',
-					'borderColor'     => '#e5e5e5',
-					'borderWidth'     => '1px',
-					'contents'        => array( $thumb ),
-				),
+				$frame,
 				array(
 					'type'    => 'text',
 					'text'    => site_inquiry_line_clean( $item['title'] ?? '', 60 ) . ' × ' . absint( $item['qty'] ?? 1 ),
