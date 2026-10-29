@@ -152,6 +152,12 @@
   appearance: none;
 }
 
+/* 焦點：品牌藍框線（與詢價表單欄位相同，contact.css） */
+.drug-sort-select:focus {
+  border-color: var(--wp--preset--color--primary);
+  outline: none;
+}
+
 .drug-pills {
   display: none;
 }
