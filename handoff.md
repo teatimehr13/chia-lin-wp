@@ -85,6 +85,7 @@
    - **Cloudflare**：正式站網域在 Cloudflare 後面（DNS 也在 Cloudflare）。靜態檔案由台北節點快取，實測每個檔案比直連伺服器快約 3 倍；HTML 不快取（`DYNAMIC`），由 Varnish 處理。**不要開 Cache Everything**（Proxy Cache Purge 清不到 Cloudflare，聯絡頁 nonce 也會過期）。SSL 用 Full (strict)；寄信的 DNS 紀錄要保持「僅 DNS」。對外憑證是 Let's Encrypt。
    - 正式站 PageSpeed 手機（有 Cloudflare）：首頁 96、57（還是會跳，字體原因不變）、產品列表 99、產品內頁 95。
    - 登入後台時 Varnish 不給快取，每頁都由伺服器現做（1～2 秒，偶爾很久）；體驗速度要用無痕視窗。產品列表換頁加了載入提示（點的分類先變色、等超過 0.2 秒列表變淡，`src/blocks/drug-archive/view.js` 的 `go()`）。
+   - **評估過、決定不做**（10/29，在瀏覽器實際看過）：最新品項的「目前那張放大」效果（參考 twn.brighteyesclinic.com 的患者回饋；適合人像照片，不適合產品）；最新品項左側加灰色色塊，連卡片改成服務項目外型（白底＋陰影）一起看過，使用者覺得不好看。手機版最新品項改成靠左、露出下一張（已上線）。
 
 ## 資料庫裡的修改（不在 git）
 
