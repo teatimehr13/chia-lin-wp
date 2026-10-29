@@ -225,7 +225,7 @@
 }
 
 /* 首頁：最新品項（標題列＋輪播；輪播左右都延伸到畫面邊緣）
-   每張卡寬 --slide：992px 以上一個內容寬放 3.9 張、991px 以下 2.3 張、478px 以下 0.8 張 */
+   每張卡寬 --slide：992px 以上一個內容寬放 3.9 張、991px 以下 2.3 張、767px 以下內容寬的 70% */
 
 .recent-products {
   padding: 0 var(--chln-gutter);
@@ -254,9 +254,9 @@
   flex-shrink: 0;
 }
 
-/* 輪播（Swiper，assets/js/slider.js；參考 FirstTrade 的 HOT ITEMS）：左右延伸到畫面邊緣，
-   768px 以上第一張與每次停下的那張對齊內容寬左緣（容器左內距），767px 以下置中。
-   卡片間距用左右各半的外距（Swiper 以 slidesPerView: 'auto' 量卡片含外距的寬度，置中時才會左右對稱），
+/* 輪播（Swiper，src/modules/slider.js；參考 FirstTrade 的 HOT ITEMS）：左右延伸到畫面邊緣，
+   第一張與每次停下的那張對齊內容寬左緣（容器左內距），右邊露出下一張。
+   卡片間距用左右各半的外距（Swiper 以 slidesPerView: 'auto' 量卡片含外距的寬度），
    容器左內距扣掉半個間距，讓卡片本身對齊內容寬左緣 */
 .product-slider {
   /* 100cqi = 內容寬，見 .recent-products-inner 的 container-type */
@@ -289,14 +289,10 @@
 }
 
 @media (max-width: 767px) {
-  /* 手機：中間一張卡（置中，內容寬 70%），左右露出一小段；最寬 22rem，避免橫向手機時卡片太大 */
+  /* 手機：一張卡（內容寬 70%）對齊內容左緣，右邊露出下一張；最寬 22rem，避免橫向手機時卡片太大 */
   .recent-products-inner {
     --slide-gap: 1rem;
     --slide: min(100cqi * 0.7, 22rem);
-  }
-
-  .product-slider {
-    padding-left: 0;
   }
 
   .recent-products-head {
