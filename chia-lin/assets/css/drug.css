@@ -49,7 +49,8 @@
   color: var(--wp--preset--color--primary);
 }
 
-.drug-nav-parent.is-active {
+.drug-nav-parent.is-active,
+.drug-nav-parent.is-pending {
   color: var(--wp--preset--color--primary);
   font-weight: 500;
 }
@@ -86,8 +87,15 @@
   text-decoration: underline;
 }
 
-.drug-nav-child.is-active {
+.drug-nav-child.is-active,
+.drug-nav-child.is-pending {
   color: var(--wp--preset--color--primary);
+}
+
+/* 換頁載入中（view.js 的 go()）：點的分類先變成選取色（is-pending）；等超過 0.2 秒列表變淡、不能點（is-loading），換好後恢復 */
+.drug-archive.is-loading .drug-main {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .not-found-search .search-input {
@@ -271,7 +279,8 @@ a.page-numbers:hover {
     white-space: nowrap;
   }
 
-  .drug-pill.is-active {
+  .drug-pill.is-active,
+  .drug-pill.is-pending {
     background: var(--wp--preset--color--primary);
     color: var(--wp--preset--color--white);
   }

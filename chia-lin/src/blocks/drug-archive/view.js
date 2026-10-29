@@ -3,7 +3,7 @@
  *   - 換頁不重新載入：側欄分類、手機分類列、分頁、排序改由 Interactivity Router 取得新頁面，
  *     只替換整個列表區塊（render.php 的 data-wp-router-region），網址、上一頁、分頁標題照常更新；
  *     新列表的開頭已捲出畫面上方時（例如在頁尾點分頁），捲回列表開頭；
- *     每次點擊都取得最新的頁面，滑鼠移過連結時先預載（見 go()）。
+ *     每次點擊都取得最新的頁面，滑鼠移過連結時先預載；等待時點的分類先變色、等久了列表變淡（見 go()）。
  *     沒有 JS 或載入失敗時，連結與排序表單照一般方式整頁載入。
  *   - 手機分類列（原生橫向捲動）：把目前的分類捲到可見位置；左右還有內容時加 is-more-start／is-more-end
  *     （CSS 邊緣淡出）；滑鼠可按住拖曳，拖曳後放開不會誤點到分類。
@@ -40,7 +40,14 @@ const fetchedAt = new Map();
 const isFresh = ( url ) => Date.now() - ( fetchedAt.get( url ) || 0 ) < FRESH_MS;
 const loadRouter = () => import( '@wordpress/interactivity-router' );
 
-function* go( url ) {
+// 載入中：點的連結立刻加 is-pending（分類先變成選取色）；等超過 LOADING_DELAY 才在列表區塊加 is-loading（drug.css：列表變淡），
+// 快取的頁面通常不到這個時間就換好，不會一閃一閃. 換好後新列表的 class 由伺服器輸出，這裡加的一律拿掉.
+const LOADING_DELAY = 200;
+
+function* go( url, link = null ) {
+	const region = document.querySelector( '[data-wp-router-region="chln/drug-archive"]' );
+	link?.classList.add( 'is-pending' );
+	const timer = window.setTimeout( () => region?.classList.add( 'is-loading' ), LOADING_DELAY );
 	try {
 		const { actions: router } = yield loadRouter();
 		yield router.navigate( url, { force: ! isFresh( url ) } );
@@ -48,6 +55,10 @@ function* go( url ) {
 		revealList();
 	} catch {
 		window.location.assign( url );
+	} finally {
+		window.clearTimeout( timer );
+		region?.classList.remove( 'is-loading' );
+		link?.classList.remove( 'is-pending' );
 	}
 }
 
@@ -59,7 +70,7 @@ store( 'chln/drug-archive', {
 				return;
 			}
 			event.preventDefault();
-			yield* go( link.href );
+			yield* go( link.href, link );
 		},
 		*prefetch( event ) {
 			const link = event.target.closest( 'a[href]' );

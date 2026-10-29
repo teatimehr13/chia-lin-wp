@@ -243,6 +243,11 @@
 
 .button,
 .nav-trigger-icon,
+/* 產品列表換頁載入中變淡（drug.css 的 is-loading） */
+.drug-main {
+  transition: opacity 0.15s ease;
+}
+
 .drug-nav-icon {
   transition: transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
