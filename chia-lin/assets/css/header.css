@@ -51,14 +51,24 @@
   height: auto;
 }
 
+/* 主選單是原生 popover（991px 以下的手機選單）：992px 以上蓋掉瀏覽器給 popover 的預設樣式，直接顯示在 Header */
 .primary-nav {
   display: flex;
+  position: static;
+  inset: auto;
   justify-content: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
 .primary-nav-close,
 .nav-toggle,
-.nav-scrim,
 .offcanvas-lang,
 .nav-trigger-icon {
   display: none;
@@ -541,29 +551,40 @@
     color: var(--wp--preset--color--heading-text);
   }
 
+  /* 手機選單（popover，開關由瀏覽器處理）：左側滑出；滑入、滑出的動畫在 motion.css */
   .primary-nav {
     position: fixed;
     top: 0;
     bottom: 0;
     left: 0;
-    z-index: 999;
     flex-direction: column;
     justify-content: flex-start;
     width: 18.75rem;
     padding-top: 4.5rem;
     overflow-y: auto;
     background: var(--wp--preset--color--white);
-    visibility: hidden;
     transform: translateX(-100%);
+  }
+
+  .primary-nav:not(:popover-open) {
+    display: none;
   }
 
   .admin-bar .primary-nav {
     top: var(--wp-admin--admin-bar--height, 0);
   }
 
-  .site-header[data-nav-state="open"] .primary-nav {
-    visibility: visible;
+  .primary-nav:popover-open {
     transform: none;
+  }
+
+  /* 遮罩：點遮罩關閉由瀏覽器處理（popover 點外面關閉） */
+  .primary-nav::backdrop {
+    background: transparent;
+  }
+
+  .primary-nav:popover-open::backdrop {
+    background: color-mix(in srgb, var(--wp--preset--color--black) 50%, transparent);
   }
 
   .primary-nav-close {
@@ -581,23 +602,6 @@
   .primary-nav-close svg {
     width: 1.02rem;
     height: 1.02rem;
-  }
-
-  .nav-scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 998;
-    padding: 0;
-    border: 0;
-    background: color-mix(in srgb, var(--wp--preset--color--black) 50%, transparent);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .site-header[data-nav-state="open"] .nav-scrim {
-    display: block;
-    opacity: 1;
-    pointer-events: auto;
   }
 
   .primary-nav-list {

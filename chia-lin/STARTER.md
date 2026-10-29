@@ -13,7 +13,7 @@
 | `inc/setup.php` | theme support、選單位置（`primary`、`footer`） |
 | `functions.php`、`header.php`、`footer.php`、`front-page.php` | 主題外框與首頁 |
 | `src/shared/*` | 編輯器共用：`BlockImage`／`ImageSettings`（側欄換圖與替代文字）／`ImageToolbar`（工具列換圖）／`ImageToolbarMenu`（多張圖的工具列下拉換圖）／`useImageSource`（圖片）、`useMenuTree`（選單）、`plainText`（RichText 純文字） |
-| `assets/js/navigation.js` | 手機選單、下拉、Escape／遮罩關閉；只認 `data-nav-*` 屬性，用法寫在檔頭 |
+| `src/blocks/site-header/view.js` | 下拉選單（Script Module，跟著 Header 區塊載入）；手機選單是原生 popover，開關、Escape、點外面關閉由瀏覽器處理；只認 `data-nav-*` 屬性，用法寫在檔頭 |
 
 ## 要做的
 

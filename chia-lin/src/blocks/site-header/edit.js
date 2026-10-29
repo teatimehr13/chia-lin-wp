@@ -136,8 +136,9 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 			<header { ...blockProps } onClickCapture={ preventNavigation }>
 				<div className="site-header-inner">
 					<SiteLogo className="site-logo" />
-					<nav className="primary-nav" data-nav-panel aria-label={ __( '主要導覽', 'chia-lin' ) }>
-						<button className="primary-nav-close" type="button" data-nav-close aria-label={ __( '關閉主選單', 'chia-lin' ) }>
+					{ /* 與前台相同：992px 以上直接顯示（header.css），以下是未開啟的 popover。 */ }
+					<nav className="primary-nav" data-nav-panel popover="" aria-label={ __( '主要導覽', 'chia-lin' ) }>
+						<button className="primary-nav-close" type="button" aria-label={ __( '關閉主選單', 'chia-lin' ) }>
 							<Icon name="close" />
 						</button>
 						<PrimaryMenu items={ items } isOpen={ isSelected } />
@@ -155,10 +156,9 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 							<span className="header-inquiry-count">0</span>
 						</a>
 					</div>
-					<button className="nav-toggle" type="button" data-nav-toggle aria-expanded={ isSelected } aria-label={ __( '開啟主選單', 'chia-lin' ) }>
+					<button className="nav-toggle" type="button" aria-label={ __( '開啟主選單', 'chia-lin' ) }>
 						<LineIcon name="menu" className="nav-toggle-icon" />
 					</button>
-					<button className="nav-scrim" type="button" data-nav-scrim tabIndex="-1" aria-label={ __( '關閉主選單', 'chia-lin' ) }></button>
 				</div>
 			</header>
 		</>

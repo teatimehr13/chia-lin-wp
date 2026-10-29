@@ -3,9 +3,11 @@
  * 網站 Header：Logo、主選單（含產品分類下拉）、搜尋、語言切換（inc/i18n.php）；991px 以下改為左側 offcanvas 選單.
  *
  * 搜尋：放大鏡按鈕開啟原生 popover（Header 下方展開的搜尋列）；開關、Esc、點外面關閉與焦點由瀏覽器處理，不需要腳本.
+ * 主選單：992px 以上直接顯示在 Header；991px 以下是原生 popover（選單按鈕的 popovertarget），開關、Esc、點外面關閉與焦點
+ * 由瀏覽器處理，遮罩是 ::backdrop（header.css）。下拉（滑過展開、↓ 鍵、Esc）由 view.js 處理（Script Module，跟著本區塊載入）.
  * 991px 以下：放大鏡與詢價清單留在 Header，語言切換移到 offcanvas 選單底部.
  *
- * 保留 data-nav-* 與 aria 屬性（assets/js/navigation.js 依此運作），edit.js 輸出相同結構.
+ * 保留 data-nav、data-nav-panel、popover 相關屬性與 aria 屬性（view.js 依此運作），edit.js 輸出相同結構.
  *
  * @package chia-lin
  *
@@ -56,8 +58,8 @@ $chln_menu        = wp_nav_menu(
 <header <?php echo $chln_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="site-header-inner">
 		<?php echo chln_site_logo( 'site-logo' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<nav class="primary-nav" id="primary-nav" data-nav-panel aria-label="<?php esc_attr_e( '主要導覽', 'chia-lin' ); ?>">
-			<button class="primary-nav-close" type="button" data-nav-close aria-label="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+		<nav class="primary-nav" id="primary-nav" data-nav-panel popover aria-label="<?php esc_attr_e( '主要導覽', 'chia-lin' ); ?>">
+			<button class="primary-nav-close" type="button" popovertarget="primary-nav" popovertargetaction="hide" aria-label="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 			<?php echo $chln_menu; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<div class="offcanvas-lang">
 				<?php echo chln_language_switcher(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inc/i18n.php 已跳脫. ?>
@@ -101,8 +103,7 @@ $chln_menu        = wp_nav_menu(
 				</div>
 			</div>
 		<?php endif; ?>
-		<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="<?php echo esc_attr( $chln_open ); ?>" data-label-open="<?php echo esc_attr( $chln_open ); ?>" data-label-close="<?php echo esc_attr( $chln_close ); ?>"><?php echo chln_line_icon( 'menu', 'nav-toggle-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-		<button class="nav-scrim" type="button" data-nav-scrim tabindex="-1" aria-label="<?php echo esc_attr( $chln_close ); ?>"></button>
+		<button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="<?php echo esc_attr( $chln_open ); ?>"><?php echo chln_line_icon( 'menu', 'nav-toggle-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 	</div>
 	<div class="header-search" id="header-search" popover>
 		<div class="header-search-inner">

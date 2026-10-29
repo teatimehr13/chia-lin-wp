@@ -1,6 +1,6 @@
 <?php
 /**
- * 最新品項：標題列（區段標題組、說明｜按鈕），下方為最新上架藥品的輪播（assets/js/slider.js），
+ * 最新品項：標題列（區段標題組、說明｜按鈕），下方為最新上架藥品的輪播（src/modules/slider.js），
  * 輪播左右延伸到畫面邊緣、停下的卡片對齊內容寬左緣.
  *
  * @package chia-lin
@@ -23,8 +23,8 @@ $chln_ids = get_posts(
 $chln_url = chln_url( $attributes['ctaUrl'] );
 $chln_ing = wp_strip_all_tags( (string) $attributes['ingredientLabel'] );
 
-// 輪播腳本（Swiper＋assets/js/slider.js）只在有這個區塊的頁面載入（inc/assets.php 只註冊）.
-wp_enqueue_script( 'chln-slider' );
+// 輪播腳本（Script Module，src/modules/slider.js）只在有這個區塊的頁面載入（inc/assets.php 只註冊）.
+chln_use_slider();
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'recent-products' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id="products" aria-labelledby="products-title">
 	<div class="recent-products-inner" data-motion>

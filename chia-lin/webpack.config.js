@@ -8,6 +8,8 @@ const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 
 const sharedModules = {
 	'modules/inquiry': path.resolve( __dirname, 'src/modules/inquiry.js' ),
+	// 輪播（Swiper），inc/assets.php 註冊、最新品項區塊載入.
+	'modules/slider': path.resolve( __dirname, 'src/modules/slider.js' ),
 };
 
 if ( ! Array.isArray( defaultConfig ) ) {

@@ -329,10 +329,25 @@
   }
 }
 
+/* 手機選單（popover）滑入、滑出與遮罩淡入：display、overlay 用 allow-discrete 讓關閉時播完動畫才移出畫面 */
 @media (max-width: 991px) {
   .primary-nav,
-  .nav-scrim {
-    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+  .primary-nav::backdrop {
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+
+  @starting-style {
+    .primary-nav:popover-open {
+      transform: translateX(-100%);
+    }
+
+    .primary-nav:popover-open::backdrop {
+      background: transparent;
+    }
   }
 }
 

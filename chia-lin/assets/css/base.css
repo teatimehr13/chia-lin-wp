@@ -63,7 +63,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-body[data-nav-open] {
+/* 手機選單（popover）開著時頁面不捲動 */
+body:has(.primary-nav:popover-open) {
   overflow: hidden;
 }
 

@@ -21,7 +21,7 @@
 
 - 帳號：Local 管理員 `wp-check`（ID 6），帳密在專案根目錄 `.wp-check.json`（不進 git）。
 - 執行（在 dev-tools）：`node parity-run.mjs <嘉林>/chia-lin/theme-check.json --parallel 1`、`node interact-check.mjs <嘉林>/chia-lin/theme-check.json`，兩個不要同時跑（Local 會 502）。
-- 2026-10-27 結果：parity 全部一致；interact-check 只有「手機選單」失敗，因為嘉林是舊的 offcanvas 寫法（工具找起手專案的 popover），不是壞掉。
+- 2026-10-29 結果（選單、輪播改新寫法後）：parity 全部一致、interact-check 全部通過（39 項）。跑之前若產品分類頁、`/en/` 在本機是 404，是本機網址規則過期：`python dev-tools/wp.py --site chia-lin-new rewrite flush`（等同後台「永久連結」按儲存）。
 - `theme-check.json` 的 `parity.frontOnly` 列出只在前台出現的元素，各目標的略過都寫了原因；沒設 `modules`（class 名稱和 dev-tools 模組不同）。
 
 ## 合作方式
@@ -35,11 +35,11 @@
 ## 功能在哪裡（10/20～10/27 完成，細節看程式註解與 git）
 
 - **設計規則**：顏色、字級在 `theme.json`（CSS 用 `--wp--preset--color--*`、`--wp--preset--font-size--*`）；間距、寬度、隨斷點變的值在 `base.css` 的 `--chln-*`。色票 slug 避開 WordPress 通用 class（`body-text`、`heading-text`、`divider`），字級 slug 不要「字母＋數字」。按鈕 `.button`／`.button-outline`／`.button-arrow`（`base.css`）。
-- **首頁**：各區塊在 `src/blocks/`；輪播 Swiper 11（`assets/js/slider.js`，只在有區塊的頁面載入）；服務卡片插圖 `assets/images/services/*.svg`；最新消息區塊 `chln/recent-news`。
+- **首頁**：各區塊在 `src/blocks/`；輪播 Swiper 11（Script Module `src/modules/slider.js`，Swiper 由 npm 打包、只帶 A11y＋Autoplay；最新品項區塊呼叫 `chln_use_slider()` 才載入）；服務卡片插圖 `assets/images/services/*.svg`；最新消息區塊 `chln/recent-news`。
 - **產品**：卡片 `chln_drug_card()`（`inc/drug.php`）；列表頁不重載換頁用 Interactivity Router（`src/blocks/drug-archive/view.js`）；內頁 `src/blocks/drug-single`（縮圖換主圖 store `chln/drug-media`、WordPress 內建燈箱）。
 - **詢價清單**：Interactivity API store `chln/inquiry`（`src/modules/inquiry.js`、`inc/interactivity.php`），存在 localStorage；換語言時透過 `/wp-json/chln/v1/inquiry-items` 換成該語言的產品。表單 `src/blocks/inquiry`，送出由 site-inquiry 處理。
 - **最新消息**：WordPress 原生文章，列表 `/news/`、單篇，共用輸出 `inc/news.php`、樣式 `news.css`。
-- **Header**：放大鏡用原生 `popover`；991px 以下 offcanvas 選單（語言切換在選單底部）。
+- **Header**：放大鏡與 991px 以下的手機選單都是原生 `popover`（開關、Esc、點外面關閉由瀏覽器處理，遮罩是 `::backdrop`，滑入動畫在 `motion.css`）；下拉由 `src/blocks/site-header/view.js`（Script Module，跟著 Header 區塊載入）處理；語言切換在手機選單底部。
 - **多語言（Polylang 免費版）**：中文預設、英文 `/en/`。`inc/i18n.php`（`chln_template_part()`、`chln_url()`、語言切換、REST 的語言過濾）；程式字串在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）；地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文。英文藥品是示範稿，作品集不做內容確認；新增藥品要另外建英文版。
 - **隱私權政策**：中文 3（`/privacy-policy/`）、英文 3508（`/en/privacy/`），模板「設計版面」；頁尾連結 `.footer-legal`；表單下方說明 `chln_privacy_note()`。
 - **編輯器**：為了和前台一致改過預覽（`assets/css/editor.css` 等）；`add_editor_style` 會自動加 `.editor-styles-wrapper`，選擇器不要自己加，`:not()` 裡不要用逗號。
@@ -71,9 +71,9 @@
 
 ## 待辦
 
-1. **需要使用者提供內容的**：欄位範例提示的文案；聯絡頁左欄的服務時間、LINE QR code。
+1. ~~**需要使用者提供內容的**~~（10/29 使用者決定不做：作品集，沒有客戶提供內容）：欄位範例提示的文案；聯絡頁左欄的服務時間、LINE QR code。
 2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；~~新增 LINE 常數~~（10/29 完成，手機 LINE 縮圖正常。**電腦版 LINE 在測試站看不到縮圖**，只有灰底：測過是測試站網址 `*.cloudwaysapps.com` 的憑證（SSL.com TLS ECC Root CA 2022，新的根憑證）電腦版 LINE 不認得，同一張圖用正式站網址（Let's Encrypt）就有圖、LINE 官方範例圖也有。程式不用改，上正式站後電腦版也要再確認一次） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；~~PageSpeed Insights 測首頁、產品列表、產品內頁~~（10/29 完成，見最上方）。
-3. **dev-tools**：嘉林自己要不要改成起手專案的新寫法（選單、輪播），還沒決定。
+3. ~~**dev-tools**：嘉林改成起手專案的新寫法（選單、輪播）~~（10/29 完成，見上方 Header、首頁）。
 4. **上正式站前**：
    - 做法：最後用 Cloudways 從 staging 推到正式站（推之前先備份正式站）；網域與 SSL 不用動。
    - 正式站也要設：`PLL_COOKIE false`、Varnish 排除聯絡頁、Proxy Cache Purge＋`VHP_VARNISH_IP`、Cron Optimizer、LINE 常數；建立 GitHub environment `production`。

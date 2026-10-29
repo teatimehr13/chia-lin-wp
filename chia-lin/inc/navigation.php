@@ -3,7 +3,7 @@
  * 「外觀 → 選單」的輸出：主選單（可含一層下拉）與 Footer 選單（群組 + 連結）.
  *
  * Walker 不帶任何預設 class：設計稿的 class 由呼叫端以 wp_nav_menu() 的 item_classes 傳入，
- * 互動只依賴 data-nav-* 屬性（assets/js/navigation.js），因此不會和設計稿的 class 衝突.
+ * 互動只依賴 data-nav-* 屬性（src/blocks/site-header/view.js），因此不會和設計稿的 class 衝突.
  * 設計的選單結構和這裡差很多時，直接改寫 walker；保留 data-nav-* 屬性與 aria 屬性即可.
  *
  * @package chia-lin
