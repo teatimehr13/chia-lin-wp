@@ -2,7 +2,7 @@
 
 2026-10-28 濃縮過：10/20～10/27 的完成細節改成下方「功能在哪裡」的索引，原文在 git（`git log -p handoff.md`）。
 
-**下次從這裡開始（2026-10-29）**：測試站已啟用 FluentSMTP，送詢價表單後 Gmail 收到通知信、產品縮圖正常；通知信標題列改成主色藍（`inc/site-info.php` 的 `email_color`）。LINE 常數也設好了（從 Local 的 `wp-config.php` 複製，值沒經過對話），LINE 推播與縮圖正常。效能也測了（PageSpeed API 的免費額度沒帶金鑰時常是用完的，改用本機 `npx lighthouse@12 <網址> --only-categories=performance --form-factor=mobile`，評分方式相同）：手機版首頁 99、產品列表 95～98、產品內頁 99，CLS 都是 0。但 Google PageSpeed 網頁版實測首頁手機 57（FCP 8.4 秒），本機也偶爾出現 57，**不是偶發**：分數在 57 與 95+ 之間跳。原因是字體（21 個切片約 1.3MB）：Lighthouse 用「第一次繪製前下載的檔案」換算慢速 4G，測試機若在字體開始下載後才畫出畫面，1.3MB 字體就被算進去（擋掉字體後本機 98～99）。**10/29 使用者決定維持現狀**：Noto 切片是常見做法（worldftl.com 同做法手機 56），對真實訪客影響小、不影響排名（作品集沒有真實使用者數據）。評估過的選項：A 字體延後載入（不做，晚換字更突兀）；B 縮成一個檔約 412KB（慢速手機換字 8.7→3.7 秒，要多一套產生流程、新字先用系統字體）；C 中文改系統字體（Seiko、kanemitsu.co.jp 的做法，最快；但 Windows 是微軟正黑體，標題變細、標點靠下，對照圖看過，外觀打折）。之後想讓分數穩定時優先考慮 B。剩下的建議都是小的：JPG 沒轉 WebP（刻意的）、列表卡片圖比顯示尺寸大（約省 400KB，但在畫面下方、延遲載入，不影響分數），先不處理。待辦 2 完成。
+**下次從這裡開始（2026-10-29）**：**已上正式站**（見待辦 4）。剩下：正式站送一次表單確認電腦版 LINE 縮圖；伺服器要不要升級或刪 app 還沒決定。以下是 10/29 上線前的紀錄——測試站已啟用 FluentSMTP，送詢價表單後 Gmail 收到通知信、產品縮圖正常；通知信標題列改成主色藍（`inc/site-info.php` 的 `email_color`）。LINE 常數也設好了（從 Local 的 `wp-config.php` 複製，值沒經過對話），LINE 推播與縮圖正常。效能也測了（PageSpeed API 的免費額度沒帶金鑰時常是用完的，改用本機 `npx lighthouse@12 <網址> --only-categories=performance --form-factor=mobile`，評分方式相同）：手機版首頁 99、產品列表 95～98、產品內頁 99，CLS 都是 0。但 Google PageSpeed 網頁版實測首頁手機 57（FCP 8.4 秒），本機也偶爾出現 57，**不是偶發**：分數在 57 與 95+ 之間跳。原因是字體（21 個切片約 1.3MB）：Lighthouse 用「第一次繪製前下載的檔案」換算慢速 4G，測試機若在字體開始下載後才畫出畫面，1.3MB 字體就被算進去（擋掉字體後本機 98～99）。**10/29 使用者決定維持現狀**：Noto 切片是常見做法（worldftl.com 同做法手機 56），對真實訪客影響小、不影響排名（作品集沒有真實使用者數據）。評估過的選項：A 字體延後載入（不做，晚換字更突兀）；B 縮成一個檔約 412KB（慢速手機換字 8.7→3.7 秒，要多一套產生流程、新字先用系統字體）；C 中文改系統字體（Seiko、kanemitsu.co.jp 的做法，最快；但 Windows 是微軟正黑體，標題變細、標點靠下，對照圖看過，外觀打折）。之後想讓分數穩定時優先考慮 B。剩下的建議都是小的：JPG 沒轉 WebP（刻意的）、列表卡片圖比顯示尺寸大（約省 400KB，但在畫面下方、延遲載入，不影響分數），先不處理。待辦 2 完成。
 
 **SSH 操作方式（使用者選的）**：Claude 不直接 SSH 進伺服器，而是給指令（附一句白話說明），由使用者在提示框用 `! ` 執行。
 
@@ -74,14 +74,17 @@
 1. ~~**需要使用者提供內容的**~~（10/29 使用者決定不做：作品集，沒有客戶提供內容）：欄位範例提示的文案；聯絡頁左欄的服務時間、LINE QR code。
 2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；~~新增 LINE 常數~~（10/29 完成，手機 LINE 縮圖正常。**電腦版 LINE 在測試站看不到縮圖**，只有灰底：測過是測試站網址 `*.cloudwaysapps.com` 的憑證（SSL.com TLS ECC Root CA 2022，新的根憑證）電腦版 LINE 不認得，同一張圖用正式站網址（Let's Encrypt）就有圖、LINE 官方範例圖也有。程式不用改，上正式站後電腦版也要再確認一次） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；~~PageSpeed Insights 測首頁、產品列表、產品內頁~~（10/29 完成，見最上方）。
 3. ~~**dev-tools**：嘉林改成起手專案的新寫法（選單、輪播）~~（10/29 完成，見上方 Header、首頁）。
-4. **上正式站前**：
-   - 做法：最後用 Cloudways 從 staging 推到正式站（推之前先備份正式站）；網域與 SSL 不用動。
-   - 正式站也要設：`PLL_COOKIE false`、Varnish 排除聯絡頁、Proxy Cache Purge＋`VHP_VARNISH_IP`、Cron Optimizer、LINE 常數；建立 GitHub environment `production`。
-   - 啟用 FluentSMTP（Brevo，寄件人 noreply@mail.itsmehenry.com），實際送一次表單。本機刻意不啟用（信會被 Local 的 Mailpit 攔下）。
-   - 詢價通知信收件人改成公司信箱（目前是 itsmehenryleee@gmail.com）。
-   - 跑完整的 parity 和 interact-check（`--parallel 1`，分開跑）。
-   - **刪掉示範消息**（中 2512～2516、2729，英 2547～2551、2730，標題開頭「【示範】」／「[Sample]」）；沒有公告時首頁最新消息區段會自動隱藏。
-   - 取消勾選「不讓搜尋引擎索引」；All-in-One WP Migration 可刪；Upload Size 可從 400MB 調回 30MB（伺服器層級設定）。
+4. ~~**上正式站**~~（2026-10-29 完成）：
+   - 先備份正式站，再用 Cloudways 從 staging 推到正式站（檔案＋整個資料庫）。推送沒有覆蓋正式站的 `wp-config.php`，所以推之前就先加好 `PLL_COOKIE`、`VHP_VARNISH_IP`、LINE 常數（`DISABLE_WP_CRON` 原本就有）。
+   - 推完確認：各頁 200、網址都換成正式站、外掛都啟用、FluentSMTP 測試信成功（Brevo 金鑰在正式站也解得開）。
+   - Cloudways 後台（使用者設定）：Cron Optimizer 開、Varnish 排除 `/contact/` 與 `/en/contact-us/`、Upload Size 調回 30MB（伺服器層級，三個 app 都受影響）。
+   - All-in-One WP Migration 已從正式站刪除（**測試站的還在**，可刪）。
+   - GitHub environment `production` 已建（`WP_CONTENT_PATH`＝`/home/master/applications/hhzpxwwatb/public_html/wp-content`），已手動部署過一次。之後部署正式站：`gh workflow run deploy.yml -f target=production`（Claude 執行會被權限擋，由使用者執行）。
+   - **使用者決定**：示範消息留著（作品集展示用）；詢價通知信收件人維持使用者的 Gmail；**「不讓搜尋引擎索引」維持勾選**（作品集不需要搜尋；用了嘉林藥品的名稱，避免被誤認成官方網站而收到真的詢價）。之後可考慮頁尾加「作品集展示，非官方網站」，文字要先討論。
+   - **還沒確認**：在正式站送一次詢價表單，看電腦版 LINE 有沒有縮圖（測試站看不到是憑證問題，見待辦 2）。
+   - **Cloudflare**：正式站網域在 Cloudflare 後面（DNS 也在 Cloudflare）。靜態檔案由台北節點快取，實測每個檔案比直連伺服器快約 3 倍；HTML 不快取（`DYNAMIC`），由 Varnish 處理。**不要開 Cache Everything**（Proxy Cache Purge 清不到 Cloudflare，聯絡頁 nonce 也會過期）。SSL 用 Full (strict)；寄信的 DNS 紀錄要保持「僅 DNS」。對外憑證是 Let's Encrypt。
+   - 正式站 PageSpeed 手機（有 Cloudflare）：首頁 96、57（還是會跳，字體原因不變）、產品列表 99、產品內頁 95。
+   - 登入後台時 Varnish 不給快取，每頁都由伺服器現做（1～2 秒，偶爾很久）；體驗速度要用無痕視窗。產品列表換頁加了載入提示（點的分類先變色、等超過 0.2 秒列表變淡，`src/blocks/drug-archive/view.js` 的 `go()`）。
 
 ## 資料庫裡的修改（不在 git）
 
