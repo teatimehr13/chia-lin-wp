@@ -98,7 +98,7 @@ add_filter(
 	static function () {
 		return array(
 			'name'        => '嘉林藥品',
-			'email_color' => '#f97316',
+			'email_color' => '#1956af',
 			'line_color'  => '#1956af',
 		);
 	}

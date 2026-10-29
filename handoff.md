@@ -2,7 +2,9 @@
 
 2026-10-28 濃縮過：10/20～10/27 的完成細節改成下方「功能在哪裡」的索引，原文在 git（`git log -p handoff.md`）。
 
-**下次從這裡開始（2026-10-29）**：圖片優化已完成並套到測試站。下一步做「待辦 2」：測試站啟用 FluentSMTP、送一次詢價表單，順便確認改成 WebP 後，通知信與 LINE 的產品縮圖仍正常（thumbnail 維持 PNG）。
+**下次從這裡開始（2026-10-29）**：測試站已啟用 FluentSMTP，送詢價表單後 Gmail 收到通知信、產品縮圖正常；通知信標題列改成主色藍（`inc/site-info.php` 的 `email_color`）。下一步：設 LINE 常數並確認 LINE 縮圖、PageSpeed Insights（待辦 2 剩下的）。
+
+**SSH 操作方式（使用者選的）**：Claude 不直接 SSH 進伺服器，而是給指令（附一句白話說明），由使用者在提示框用 `! ` 執行。
 
 ## 環境
 
@@ -70,7 +72,7 @@
 ## 待辦
 
 1. **需要使用者提供內容的**：欄位範例提示的文案；聯絡頁左欄的服務時間、LINE QR code。
-2. **測試站還沒做的**：啟用 FluentSMTP 送一次表單（確認 Gmail 收到、信裡與 LINE 的產品縮圖正常）；新增 LINE 常數 `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；PageSpeed Insights 測首頁、產品列表、產品內頁。
+2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；新增 LINE 常數（設好後送一次表單，確認 LINE 的產品縮圖） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；PageSpeed Insights 測首頁、產品列表、產品內頁。
 3. **dev-tools**：嘉林自己要不要改成起手專案的新寫法（選單、輪播），還沒決定。
 4. **上正式站前**：
    - 做法：最後用 Cloudways 從 staging 推到正式站（推之前先備份正式站）；網域與 SSL 不用動。
