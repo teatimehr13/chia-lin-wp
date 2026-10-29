@@ -72,7 +72,7 @@
 ## 待辦
 
 1. **需要使用者提供內容的**：欄位範例提示的文案；聯絡頁左欄的服務時間、LINE QR code。
-2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；~~新增 LINE 常數~~（10/29 完成，LINE 縮圖正常） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；~~PageSpeed Insights 測首頁、產品列表、產品內頁~~（10/29 完成，見最上方）。
+2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；~~新增 LINE 常數~~（10/29 完成，手機 LINE 縮圖正常。**電腦版 LINE 在測試站看不到縮圖**，只有灰底：測過是測試站網址 `*.cloudwaysapps.com` 的憑證（SSL.com TLS ECC Root CA 2022，新的根憑證）電腦版 LINE 不認得，同一張圖用正式站網址（Let's Encrypt）就有圖、LINE 官方範例圖也有。程式不用改，上正式站後電腦版也要再確認一次） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；~~PageSpeed Insights 測首頁、產品列表、產品內頁~~（10/29 完成，見最上方）。
 3. **dev-tools**：嘉林自己要不要改成起手專案的新寫法（選單、輪播），還沒決定。
 4. **上正式站前**：
    - 做法：最後用 Cloudways 從 staging 推到正式站（推之前先備份正式站）；網域與 SSL 不用動。
