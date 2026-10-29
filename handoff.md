@@ -2,7 +2,7 @@
 
 2026-10-28 濃縮過：10/20～10/27 的完成細節改成下方「功能在哪裡」的索引，原文在 git（`git log -p handoff.md`）。
 
-**下次從這裡開始（2026-10-29）**：測試站已啟用 FluentSMTP，送詢價表單後 Gmail 收到通知信、產品縮圖正常；通知信標題列改成主色藍（`inc/site-info.php` 的 `email_color`）。LINE 常數也設好了（從 Local 的 `wp-config.php` 複製，值沒經過對話），LINE 推播與縮圖正常。下一步：PageSpeed Insights（待辦 2 剩下的）。
+**下次從這裡開始（2026-10-29）**：測試站已啟用 FluentSMTP，送詢價表單後 Gmail 收到通知信、產品縮圖正常；通知信標題列改成主色藍（`inc/site-info.php` 的 `email_color`）。LINE 常數也設好了（從 Local 的 `wp-config.php` 複製，值沒經過對話），LINE 推播與縮圖正常。效能也測了（PageSpeed API 的免費額度沒帶金鑰時常是用完的，改用本機 `npx lighthouse@12 <網址> --only-categories=performance --form-factor=mobile`，評分方式相同）：手機版首頁 99、產品列表 95～98、產品內頁 99，CLS 都是 0。產品列表第一次跑出 57 是偶發（重跑兩次都 95 以上）。剩下的建議都是小的：JPG 沒轉 WebP（刻意的）、列表卡片圖比顯示尺寸大（約省 400KB，但在畫面下方、延遲載入，不影響分數），先不處理。待辦 2 完成。
 
 **SSH 操作方式（使用者選的）**：Claude 不直接 SSH 進伺服器，而是給指令（附一句白話說明），由使用者在提示框用 `! ` 執行。
 
@@ -72,7 +72,7 @@
 ## 待辦
 
 1. **需要使用者提供內容的**：欄位範例提示的文案；聯絡頁左欄的服務時間、LINE QR code。
-2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；~~新增 LINE 常數~~（10/29 完成，LINE 縮圖正常） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；PageSpeed Insights 測首頁、產品列表、產品內頁。
+2. **測試站還沒做的**：~~啟用 FluentSMTP 送一次表單~~（10/29 完成，Brevo 金鑰在測試站能解密，信與縮圖正常）；~~新增 LINE 常數~~（10/29 完成，LINE 縮圖正常） `SITE_INQUIRY_LINE_TOKEN`、`SITE_INQUIRY_LINE_TO`（token 由使用者自己貼進伺服器，不要貼在對話裡）；~~PageSpeed Insights 測首頁、產品列表、產品內頁~~（10/29 完成，見最上方）。
 3. **dev-tools**：嘉林自己要不要改成起手專案的新寫法（選單、輪播），還沒決定。
 4. **上正式站前**：
    - 做法：最後用 Cloudways 從 staging 推到正式站（推之前先備份正式站）；網域與 SSL 不用動。
