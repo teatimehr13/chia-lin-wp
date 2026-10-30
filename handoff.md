@@ -53,6 +53,7 @@
 - **頁面快取（Varnish）**：
   - `wp-config.php` 加了 `define( 'PLL_COOKIE', false );`（Polylang 的 cookie 會讓 Varnish 從不快取）。看過的頁面約 0.4 秒。測速度用無痕視窗。
   - Varnish 排除 `/contact/`、`/en/contact-us/`（表單 nonce 會過期）。**聯絡頁維持不快取**（使用者決定）：從台灣約 1～2 秒，評估過「整頁快取、送出前抓新 nonce」，只省約 1 秒卻讓表單多一個會壞的環節，不做。
+  - **Varnish 排除是每個 app 各自的設定，Cloudways Push 不會帶過去**：10/30 發現正式站聯絡頁被快取約 15 小時（`x-cache: HIT`），補設排除後確認不再快取。檢查方式：`curl -sI <聯絡頁>` 不應出現 `x-cache`／`Age`；nonce 是否有效可 POST `action=site_inquiry&site_inquiry_nonce=<值>&website=probe` 到 `admin-post.php`（填了防機器人欄位，只驗 nonce，不建紀錄、不寄信）：導回 `inquiry=sent` 是有效，`error` 是失效。
   - 改內容後自動清快取用 **Proxy Cache Purge**（`wp-config.php` 的 `VHP_VARNISH_IP` 設 `127.0.0.1:8080`），當下清除、包含自訂分類頁。不用 Breeze（清除要等排程、不清自訂分類，已移除）。在 Cloudways 上每次都清整站，改完後每頁第一個訪客沒快取（伺服器上約 0.4～0.8 秒）。只改選單、分類名稱時要按後台頂端的「Purge Cache」。
 - **Cloudways 開關**：Cron Optimizer 已開（`DISABLE_WP_CRON true` 時一定要開，不然排程完全不跑）。XMLRPC、Direct PHP Files Access 維持「關」（關＝已封鎖，實測過）。Object Cache Pro 開關沒開，但 Redis 已在用，實測開關對前台速度沒差，維持現狀。
 - **伺服器**：1 核、1GB、跑 4 個 WordPress，偶爾負載高；要不要刪空的 app 或升級，使用者還沒決定。PHP 8.3（Local 是 8.2，之後可切 8.3 再跑檢查工具）。

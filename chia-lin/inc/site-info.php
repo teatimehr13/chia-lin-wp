@@ -110,3 +110,16 @@ add_filter(
 		return $defaults;
 	}
 );
+
+/**
+ * 有詢價表單的頁面不給快取：表單的 nonce 12～24 小時就過期，被整頁快取後訪客會送出失敗.
+ * 主機的快取排除（例如 Cloudways 的 Varnish 設定）是另一層，換主機或推送時可能漏掉.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_singular() && has_block( 'chln/inquiry' ) ) {
+			nocache_headers();
+		}
+	}
+);

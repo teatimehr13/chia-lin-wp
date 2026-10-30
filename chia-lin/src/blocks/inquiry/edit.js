@@ -129,14 +129,15 @@ export default function Edit( { attributes, setAttributes } ) {
 						</div>
 						{ FIELDS.map( ( field ) => (
 							<div className="inquiry-field" key={ field.name }>
-								<label className="inquiry-label" htmlFor={ `inquiry-${ field.name }` }>
+								{ /* 編輯器用 div：label 會把點擊轉給唯讀的 input，欄位名稱就點不進去. */ }
+								<div className="inquiry-label">
 									<RichText { ...plainText } tagName="span" value={ attributes[ field.labelKey ] } onChange={ set( field.labelKey ) } placeholder={ __( '欄位名稱', 'chia-lin' ) } />
 									{ field.required && requiredLabel && (
 										<span className="inquiry-required" aria-hidden="true">
 											{ requiredLabel }
 										</span>
 									) }
-								</label>
+								</div>
 								<div className="inquiry-control">
 									{ field.type === 'textarea' ? (
 										<textarea className="inquiry-input inquiry-textarea" id={ `inquiry-${ field.name }` } readOnly></textarea>
