@@ -41,6 +41,7 @@
 - **最新消息**：WordPress 原生文章，列表 `/news/`、單篇，共用輸出 `inc/news.php`、樣式 `news.css`。
 - **Header**：放大鏡與 991px 以下的手機選單都是原生 `popover`（開關、Esc、點外面關閉由瀏覽器處理，遮罩是 `::backdrop`，滑入動畫在 `motion.css`）；下拉由 `src/blocks/site-header/view.js`（Script Module，跟著 Header 區塊載入）處理；語言切換在手機選單底部。
 - **多語言（Polylang 免費版）**：中文預設、英文 `/en/`。`inc/i18n.php`（`chln_template_part()`、`chln_url()`、語言切換、REST 的語言過濾）；程式字串在 `languages/en_US.po`（改完跑 `wp i18n make-mo languages && wp i18n make-php languages`）；地址、詢價成功訊息在「語言 → 翻譯字串」。通知信與 LINE 強制中文。英文藥品是示範稿，作品集不做內容確認；新增藥品要另外建英文版。
+  - **改內容時哪些要兩邊各改**（2026-11-02 查 Polylang「同步」設定：分類、主圖、頁面順序）：分類、主圖、排序改一邊就好；標題、內文、藥品欄位（成份、規格…）、**相簿 `extra_images`**、首頁與其他頁面的區塊內容，要切到另一個語言再改一次（欄位不同步是刻意的，同步會把英文蓋成中文）；顏色、版面在主題，跟語言無關。
 - **隱私權政策**：中文 3（`/privacy-policy/`）、英文 3508（`/en/privacy/`），模板「設計版面」；頁尾連結 `.footer-legal`；表單下方說明 `chln_privacy_note()`。
 - **編輯器**：為了和前台一致改過預覽（`assets/css/editor.css` 等）；`add_editor_style` 會自動加 `.editor-styles-wrapper`，選擇器不要自己加，`:not()` 裡不要用逗號。
 
