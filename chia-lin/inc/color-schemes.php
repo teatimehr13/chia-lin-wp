@@ -234,7 +234,7 @@ function chln_color_scheme_page() {
 	<?php
 }
 
-// 換配色時清整站頁面快取：Proxy Cache Purge 把這個動作當成「整站清除」的時機.
+// Proxy Cache Purge 把 chln_color_scheme_changed 當成「整站清除」的時機（只由 chln_color_scheme_purge() 觸發）.
 foreach ( array( 'varnish_http_purge_events', 'varnish_http_purge_events_full' ) as $chln_filter ) {
 	add_filter(
 		$chln_filter,
@@ -246,10 +246,19 @@ foreach ( array( 'varnish_http_purge_events', 'varnish_http_purge_events_full' )
 }
 
 /**
- * 設定改變後：馬上清快取，並在每個排程的起日、迄日隔天 0 點（網站時區）各排一次清快取.
+ * 清整站頁面快取：觸發 Proxy Cache Purge 的整站清除.
+ * 一定要帶一個參數：Proxy Cache Purge 的清除函式要求一個參數，WP-Cron 執行沒有參數的事件時會直接 Fatal error.
+ */
+function chln_color_scheme_purge() {
+	do_action( 'chln_color_scheme_changed', 'all' );
+}
+add_action( 'chln_color_scheme_switch', 'chln_color_scheme_purge' );
+
+/**
+ * 設定改變後：馬上清快取，並在每個排程的起日、迄日隔天 0 點（網站時區）各排一次 chln_color_scheme_switch（換配色並清快取）.
  */
 function chln_color_scheme_saved() {
-	wp_unschedule_hook( 'chln_color_scheme_changed' );
+	wp_unschedule_hook( 'chln_color_scheme_switch' );
 	$now = time();
 	foreach ( chln_color_scheme_settings()['schedule'] as $row ) {
 		$start = new DateTimeImmutable( $row['start'], wp_timezone() );
@@ -257,11 +266,11 @@ function chln_color_scheme_saved() {
 		foreach ( array( $start, $after ) as $day ) {
 			$time = $day->getTimestamp();
 			if ( $time > $now ) {
-				wp_schedule_single_event( $time, 'chln_color_scheme_changed', array( $day->format( 'Y-m-d' ) ) );
+				wp_schedule_single_event( $time, 'chln_color_scheme_switch', array( $day->format( 'Y-m-d' ) ) );
 			}
 		}
 	}
-	do_action( 'chln_color_scheme_changed' );
+	chln_color_scheme_purge();
 }
 add_action( 'add_option_' . CHLN_COLOR_SCHEME_OPTION, 'chln_color_scheme_saved' );
 add_action( 'update_option_' . CHLN_COLOR_SCHEME_OPTION, 'chln_color_scheme_saved' );
