@@ -22,13 +22,18 @@
       "palette": [
         {
           "slug": "primary",
-          "name": "主色藍",
+          "name": "主色",
           "color": "#1956af"
         },
         {
           "slug": "primary-dark",
-          "name": "深藍",
+          "name": "主色（深）",
           "color": "#124688"
+        },
+        {
+          "slug": "accent",
+          "name": "強調色（小標、數字）",
+          "color": "#1956af"
         },
         {
           "slug": "body-text",

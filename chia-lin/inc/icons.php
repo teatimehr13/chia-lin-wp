@@ -56,3 +56,40 @@ function chln_line_icon( $name, $css_class = '' ) {
 	}
 	return '<svg' . ( $css_class ? ' class="' . esc_attr( $css_class ) . '"' : '' ) . ' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $name ] . '</svg>';
 }
+
+/**
+ * 服務卡片插圖（assets/images/services/*.svg）的內容：以 inline SVG 輸出，顏色才會跟著配色（inc/color-schemes.php）改變.
+ * 檔案裡的顏色寫成 style（CSS 變數帶預設值），漸層 id 以檔名為前綴，同一頁放多張不會衝突.
+ *
+ * @return array<string,array{viewBox:string,inner:string}> 檔名 => viewBox 與 <svg> 內的標記.
+ */
+function chln_service_icons() {
+	static $icons = null;
+	if ( null === $icons ) {
+		$icons = array();
+		foreach ( array( 'distribution', 'supplement', 'weight', 'oem' ) as $name ) {
+			$svg = (string) file_get_contents( get_theme_file_path( 'assets/images/services/' . $name . '.svg' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- 讀取主題內的 SVG 檔.
+			if ( preg_match( '#<svg[^>]*viewBox="([^"]+)"[^>]*>(.*)</svg>#s', $svg, $match ) ) {
+				$icons[ $name ] = array(
+					'viewBox' => $match[1],
+					'inner'   => $match[2],
+				);
+			}
+		}
+	}
+	return $icons;
+}
+
+/**
+ * 輸出服務卡片插圖（裝飾用，aria-hidden）；編輯器的 service-item/edit.js 用 window.chlnEditor.serviceIcons 輸出相同結構.
+ *
+ * @param string $name 插圖檔名（不含副檔名）.
+ * @return string
+ */
+function chln_service_icon( $name ) {
+	$icons = chln_service_icons();
+	if ( ! isset( $icons[ $name ] ) ) {
+		return '';
+	}
+	return '<svg class="service-icon" xmlns="http://www.w3.org/2000/svg" viewBox="' . esc_attr( $icons[ $name ]['viewBox'] ) . '" width="160" height="120" aria-hidden="true" focusable="false">' . $icons[ $name ]['inner'] . '</svg>';
+}

@@ -14,6 +14,8 @@ const ICONS = [
 /** 與 render.php 相同的結構。 */
 export default function Edit( { attributes, setAttributes, isSelected } ) {
 	const { eyebrow, title, summary, icon } = attributes;
+	// 插圖內容由 PHP 提供（chln_service_icons()），和前台一樣是 inline SVG，顏色跟著配色.
+	const serviceIcon = icon ? window.chlnEditor?.serviceIcons?.[ icon ] : null;
 	return (
 		<>
 			<InspectorControls>
@@ -30,7 +32,18 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 			</InspectorControls>
 			<li { ...useBlockProps( { className: 'service-item' } ) }>
 				<div className="service-card">
-					{ icon && <img className="service-icon" src={ `${ window.chlnEditor?.imagesUrl || '' }services/${ icon }.svg` } alt="" width="160" height="120" /> }
+					{ serviceIcon && (
+						<svg
+							className="service-icon"
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox={ serviceIcon.viewBox }
+							width="160"
+							height="120"
+							aria-hidden="true"
+							focusable="false"
+							dangerouslySetInnerHTML={ { __html: serviceIcon.inner } }
+						/>
+					) }
 					{ ( eyebrow || isSelected ) && (
 						<RichText
 							{ ...plainText }

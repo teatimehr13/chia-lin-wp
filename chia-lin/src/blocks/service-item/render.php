@@ -9,12 +9,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$chln_icon = in_array( $attributes['icon'], array( 'distribution', 'supplement', 'weight', 'oem' ), true ) ? $attributes['icon'] : '';
+$chln_icon = (string) $attributes['icon'];
 ?>
 <li <?php echo get_block_wrapper_attributes( array( 'class' => 'service-item' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="service-card">
 		<?php if ( $chln_icon ) : ?>
-			<img class="service-icon" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/services/' . $chln_icon . '.svg' ) ); ?>" alt="" width="160" height="120" loading="lazy" decoding="async">
+			<?php echo chln_service_icon( $chln_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 主題內的 SVG 檔. ?>
 		<?php endif; ?>
 		<?php if ( chln_has_text( $attributes['eyebrow'] ) ) : ?>
 			<p class="service-eyebrow has-en-font-family"><?php echo chln_text( $attributes['eyebrow'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>

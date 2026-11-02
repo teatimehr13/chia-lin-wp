@@ -171,7 +171,7 @@
 }
 
 .stat-value {
-  color: var(--wp--preset--color--heading-text);
+  color: var(--wp--preset--color--accent);
   /* 數字不是標題，不用標題字級：390px 寬 18.4px → 1440px 寬 28px */
   font-size: clamp(1.15rem, 0.9271rem + 0.9143vw, 1.75rem);
   font-weight: 500;
@@ -551,7 +551,7 @@
 
 /* 英文小標：與區段眉標（.section-eyebrow，base.css）相同的字樣 */
 .service-eyebrow {
-  color: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--accent);
   font-size: var(--wp--preset--font-size--s);
   font-weight: 500;
   letter-spacing: 0.13em;

@@ -191,7 +191,7 @@ button {
 }
 
 .section-eyebrow {
-  color: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--accent);
   font-size: var(--wp--preset--font-size--s);
   font-weight: 500;
   letter-spacing: 0.13em;

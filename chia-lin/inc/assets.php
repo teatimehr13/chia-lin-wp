@@ -100,13 +100,14 @@ add_action(
 			'chln-editor-data',
 			'window.chlnEditor = ' . wp_json_encode(
 				array(
-					'imagesUrl'   => trailingslashit( get_theme_file_uri( 'assets/images' ) ),
-					'defaultLang' => chln_default_lang(),
-					'postLang'    => chln_editor_post_lang(),
-					'menus'       => (object) chln_language_menus(),
-					'languages'   => chln_editor_languages(),
-					'translated'  => (object) chln_editor_translated_settings(),
-					'newsTitles'  => (object) chln_editor_news_titles(),
+					'imagesUrl'    => trailingslashit( get_theme_file_uri( 'assets/images' ) ),
+					'defaultLang'  => chln_default_lang(),
+					'postLang'     => chln_editor_post_lang(),
+					'menus'        => (object) chln_language_menus(),
+					'languages'    => chln_editor_languages(),
+					'translated'   => (object) chln_editor_translated_settings(),
+					'newsTitles'   => (object) chln_editor_news_titles(),
+					'serviceIcons' => (object) chln_service_icons(),
 				)
 			) . ';'
 		);
