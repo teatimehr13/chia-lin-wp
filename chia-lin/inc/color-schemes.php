@@ -190,6 +190,7 @@ function chln_color_scheme_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( '配色', 'chia-lin' ); ?></h1>
+		<?php settings_errors(); // 「外觀」底下的頁面不會自動顯示「設定已儲存」. ?>
 		<p>
 			<?php
 			/* translators: %s: 配色名稱. */
