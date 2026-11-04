@@ -31,7 +31,7 @@ $chln_url   = chln_url( $attributes['ctaUrl'] );
 					<p class="cta-summary"><?php echo chln_text( $attributes['summary'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<?php endif; ?>
 				<?php if ( chln_has_text( $attributes['ctaLabel'] ) && $chln_url ) : ?>
-					<a class="button button-outline button-arrow" href="<?php echo esc_url( $chln_url ); ?>"><?php echo chln_text( $attributes['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a class="button button-arrow" href="<?php echo esc_url( $chln_url ); ?>"><?php echo chln_text( $attributes['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 			</div>
 		</div>

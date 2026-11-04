@@ -689,31 +689,16 @@
   overflow-wrap: break-word;
 }
 
-/* 收尾的主要按鈕：白底藍字、放大；滑過變藍底白字（.button-outline） */
+/* 按鈕用一般的實心按鈕（.button，base.css），大小、顏色跟其他按鈕相同；滑過整張卡時按鈕也跟著變深 */
 .cta-content .button {
   margin-top: 2.5rem;
-  padding: 1rem 4.5rem 1rem 2rem;
-  border-color: var(--wp--preset--color--white);
-  color: var(--wp--preset--color--primary);
-  font-size: var(--wp--preset--font-size--m);
-  font-weight: 500;
   text-shadow: none;
   pointer-events: auto;
 }
 
-.cta-content .button::before {
-  left: calc(100% - 3rem);
-}
-
-.cta-content .button::after {
-  right: 1.75rem;
-}
-
-.cta-panel:hover .button,
-.cta-content .button:hover {
-  border-color: var(--wp--preset--color--primary);
-  background: var(--wp--preset--color--primary);
-  color: var(--wp--preset--color--white);
+.cta-panel:hover .button {
+  border-color: var(--wp--preset--color--primary-dark);
+  background: var(--wp--preset--color--primary-dark);
 }
 
 @media (max-width: 991px) {
@@ -734,28 +719,7 @@
     text-wrap: pretty;
   }
 
-  /* 手機：改回一般的實心按鈕（大小、顏色同最新消息的「查看全部消息」），滑過底色加深 */
   .cta-content .button {
     margin-top: 2rem;
-    padding: 0.75rem 3.5rem 0.75rem 1.75rem;
-    border-color: var(--wp--preset--color--primary);
-    background: var(--wp--preset--color--primary);
-    color: var(--wp--preset--color--white);
-    font-size: var(--wp--preset--font-size--s);
-    font-weight: 400;
-  }
-
-  .cta-content .button::before {
-    left: calc(100% - 2.25rem);
-  }
-
-  .cta-content .button::after {
-    right: 1rem;
-  }
-
-  .cta-panel:hover .button,
-  .cta-content .button:hover {
-    border-color: var(--wp--preset--color--primary-dark);
-    background: var(--wp--preset--color--primary-dark);
   }
 }
