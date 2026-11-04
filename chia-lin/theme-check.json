@@ -138,6 +138,24 @@
       "rule": "css-sections",
       "path": "assets/css/header.css",
       "reason": "CSS 依區域分檔；header.css 只有 Header 一個區段，唯一的 @media（991px 以下 offcanvas）就是該區段的 RWD"
+    },
+    {
+      "rule": "css-fluid-start",
+      "path": "assets/css/header.css",
+      "match": ".primary-nav-list",
+      "reason": "桌機選單項目間距，只在 992px 以上顯示（991px 以下是手機選單），所以從 992px 開始放大"
+    },
+    {
+      "rule": "css-fluid-start",
+      "path": "assets/css/news.css",
+      "match": ".recent-news-grid",
+      "reason": "最新消息左右兩欄的間距，兩欄只在 992px 以上；從 1200px 開始放大是刻意的（窄桌機欄距維持 80px）"
+    },
+    {
+      "rule": "css-fluid-override",
+      "path": "assets/css/news.css",
+      "match": ".recent-news-grid",
+      "reason": "991px 以下兩欄改成上下排，間距換成上下的 36px，是排版換了，不是單純變小"
     }
   ]
 }

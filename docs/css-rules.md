@@ -19,6 +19,8 @@
 
 不要在 767 以下另外把流動變數蓋成固定值：clamp 的最小值本來就會在 767 以下生效，另外蓋值反而會在 768 跳一下。
 
+`composer check`（theme-check）會抓這兩種錯：clamp 不是從 768 開始放大（`css-fluid-start`）、流動的值在斷點被蓋掉（`css-fluid-override`）。刻意的例外（桌機選單間距、最新消息兩欄間距）寫在 `chia-lin/theme-check.json` 的 `ignore`，附原因。
+
 ## 值放在哪裡：theme.json 與 base.css
 
 - **`theme.json`**：顏色、字體、字級（CSS 用 `--wp--preset--color--*`、`--wp--preset--font-size--*`），以及後台編輯器功能的開關。
