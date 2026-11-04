@@ -96,7 +96,7 @@
 /* 列表頁（文章頁 /news/）：標題區與產品列表相同（.page-heading-inner，contact.css） */
 
 .news-archive {
-  padding: 0 var(--chln-gutter) 6.25rem;
+  padding: 0 var(--chln-gutter) var(--chln-space-24);
 }
 
 .news-archive-heading {
@@ -116,18 +116,6 @@
 /* 標題區已有底線，清單第一則不再畫上線 */
 .news-archive-inner .news-item:first-child {
   border-top: 0;
-}
-
-@media (max-width: 991px) {
-  .news-archive {
-    padding-bottom: 5rem;
-  }
-}
-
-@media (max-width: 767px) {
-  .news-archive {
-    padding-bottom: 2.5rem;
-  }
 }
 
 /* 內頁：寬度 60rem（960px）置中；日期與標題下方細線；內文是後台編輯的區塊內容（內文樣式與一般文字頁 .page-prose 共用，pages.css） */
@@ -262,8 +250,8 @@ a.news-nav-item:hover .news-nav-title {
   max-width: var(--chln-wide);
   margin: 0 auto;
   padding-top: var(--chln-section-space);
-  /* 768px 寬約 98px（與其他區塊相同）→ 1440px 寬 144px */
-  padding-bottom: clamp(3.5rem, 2.786rem + 6.905vw, 9rem);
+  /* 767px 以下 48px（同其他區塊），768px 起放大 → 1440px 寬 144px */
+  padding-bottom: clamp(3rem, -3.8571rem + 14.2857vw, 9rem);
 }
 
 .recent-news-grid {
@@ -289,8 +277,3 @@ a.news-nav-item:hover .news-nav-title {
   }
 }
 
-@media (max-width: 767px) {
-  .recent-news-inner {
-    padding-bottom: var(--chln-section-space);
-  }
-}

@@ -22,14 +22,17 @@
 /* 斷點：991／767／478（theme-check.json） */
 
 :root {
-  --chln-space-16: clamp(2rem, 1rem + 3.3333vw, 4rem);
-  --chln-space-24: clamp(3rem, 1.5rem + 5vw, 6rem);
-  /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：768px 寬約 98px，約 1010px 寬以上 120px；767px 以下見下方固定 48px */
-  --chln-section-space: clamp(3.5rem, 1.643rem + 9.286vw, 7.5rem);
-  /* 頁面標題（.page-heading-inner）的分隔線到下方內容：聯絡我們、藥品列表共用；767px 以下 2rem */
-  --chln-heading-gap: 3rem;
-  /* 頁首到麵包屑：藥品列表、藥品內頁共用；767px 以下 1.25rem */
-  --chln-crumb-top: 2.5rem;
+  /* 767px 以下固定最小值，768px 起放大，1440px 寬到最大值 */
+  --chln-space-16: clamp(2rem, -0.2857rem + 4.7619vw, 4rem);
+  --chln-space-24: clamp(3rem, -0.4286rem + 7.1429vw, 6rem);
+  /* 首頁內容區塊的上下留白（關於、服務、最新品項共用）：767px 以下 48px，768px 起放大 → 1440px 寬 120px */
+  --chln-section-space: clamp(3rem, -2.1429rem + 10.7143vw, 7.5rem);
+  /* 頁面標題（.page-heading-inner）的分隔線到下方內容：聯絡我們、藥品列表共用；首頁服務項目的標題組到卡片也用它；767px 以下 32px，768px 起放大 → 1440px 寬 48px */
+  --chln-heading-gap: clamp(2rem, 0.8571rem + 2.381vw, 3rem);
+  /* 頁首到麵包屑：藥品列表、藥品內頁、最新消息共用；767px 以下 20px，768px 起放大 → 1440px 寬 40px */
+  --chln-crumb-top: clamp(1.25rem, -0.1786rem + 2.9762vw, 2.5rem);
+  /* 藥品內頁的麵包屑到照片、摘要：767px 以下 24px，768px 起放大 → 1440px 寬 40px */
+  --chln-crumb-gap: clamp(1.5rem, 0.3571rem + 2.381vw, 2.5rem);
   --chln-gutter: 1.25rem;
   --chln-wide: 80rem;
 }
@@ -37,10 +40,6 @@
 @media (max-width: 767px) {
   :root {
     --chln-gutter: 1rem;
-    /* 手機的區塊上下留白固定 48px */
-    --chln-section-space: 3rem;
-    --chln-heading-gap: 2rem;
-    --chln-crumb-top: 1.25rem;
   }
 }
 

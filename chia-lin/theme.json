@@ -136,11 +136,11 @@
         { "slug": "s", "name": "小（15px）", "size": "0.9375rem" },
         { "slug": "m", "name": "內文（17px）", "size": "1.0625rem" },
         { "slug": "l", "name": "大（19px）", "size": "1.1875rem" },
-        { "slug": "heading-1", "name": "標題 1", "size": "clamp(2.45625rem, 2.2167rem + 1.0648vw, 3.175rem)" },
-        { "slug": "heading-2", "name": "標題 2", "size": "clamp(1.8125rem, 1.4681rem + 1.47vw, 2.64375rem)" },
-        { "slug": "heading-3", "name": "標題 3", "size": "clamp(1.5rem, 1.2075rem + 1.249vw, 2.20625rem)" },
-        { "slug": "heading-4", "name": "標題 4", "size": "clamp(1.375rem, 1.1806rem + 0.829vw, 1.84375rem)" },
-        { "slug": "page-title", "name": "頁面標題（聯絡我們、產品列表）", "size": "clamp(1.875rem, 1.5278rem + 1.4248vw, 2.75rem)" }
+        { "slug": "heading-1", "name": "標題 1", "size": "clamp(2.45625rem, 1.6348rem + 1.7113vw, 3.175rem)" },
+        { "slug": "heading-2", "name": "標題 2", "size": "clamp(1.8125rem, 0.5656rem + 2.5977vw, 2.64375rem)" },
+        { "slug": "heading-3", "name": "標題 3", "size": "clamp(1.5rem, 0.4406rem + 2.207vw, 2.20625rem)" },
+        { "slug": "heading-4", "name": "標題 4", "size": "clamp(1.375rem, 0.6719rem + 1.4648vw, 1.84375rem)" },
+        { "slug": "page-title", "name": "頁面標題（聯絡我們、產品列表）", "size": "clamp(1.875rem, 0.875rem + 2.0833vw, 2.75rem)" }
       ],
       "fontStyle": false,
       "fontWeight": false,

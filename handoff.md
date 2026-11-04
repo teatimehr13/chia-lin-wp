@@ -29,12 +29,13 @@
 - **文案、設計**：修改前先跟使用者討論，確認後才改。
 - **網站上的修改**：不用截圖，使用者自己重新整理看。比較多個版本時才用模擬圖（只在瀏覽器臨時套用）。
 - **省 token**：圖片用 `Start-Process` 打開給使用者看；自己確認時優先用程式量數值。
-- **斷點**：只用 991、767、478（例外：`header.css` 的 600 是管理列的斷點）。
+- **斷點、間距與字級怎麼隨寬度變、`theme.json` 與 `base.css` 怎麼分**：見 `docs/css-rules.md`（斷點只用 991、767、478；767 以下固定、768 起流動）。
 - 使用者不熟伺服器、快取這類原理：解釋用白話＋比喻，先給結論和建議；回答前先查證或實測，不要被質疑就改答案。
 
 ## 功能在哪裡（10/20～10/27 完成，細節看程式註解與 git）
 
-- **設計規則**：顏色、字級在 `theme.json`（CSS 用 `--wp--preset--color--*`、`--wp--preset--font-size--*`）；間距、寬度、隨斷點變的值在 `base.css` 的 `--chln-*`。色票 slug 避開 WordPress 通用 class（`body-text`、`heading-text`、`divider`），字級 slug 不要「字母＋數字」。按鈕 `.button`／`.button-outline`／`.button-arrow`（`base.css`）。
+- **設計規則**：顏色、字級在 `theme.json`，間距、寬度在 `base.css` 的 `--chln-*`（規則與共用值見 `docs/css-rules.md`）。
+  - 色票 slug 避開 WordPress 通用 class（`body-text`、`heading-text`、`divider`），字級 slug 不要「字母＋數字」。按鈕 `.button`／`.button-outline`／`.button-arrow`（`base.css`）。
 - **首頁**：各區塊在 `src/blocks/`；輪播 Swiper 11（Script Module `src/modules/slider.js`，Swiper 由 npm 打包、只帶 A11y＋Autoplay；最新品項區塊呼叫 `chln_use_slider()` 才載入）；服務卡片插圖 `assets/images/services/*.svg`；最新消息區塊 `chln/recent-news`。
 - **產品**：卡片 `chln_drug_card()`（`inc/drug.php`）；列表頁不重載換頁用 Interactivity Router（`src/blocks/drug-archive/view.js`）；內頁 `src/blocks/drug-single`（縮圖換主圖 store `chln/drug-media`、WordPress 內建燈箱）。
 - **詢價清單**：Interactivity API store `chln/inquiry`（`src/modules/inquiry.js`、`inc/interactivity.php`），存在 localStorage；換語言時透過 `/wp-json/chln/v1/inquiry-items` 換成該語言的產品。表單 `src/blocks/inquiry`，送出由 site-inquiry 處理。

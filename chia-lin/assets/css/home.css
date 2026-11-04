@@ -63,8 +63,8 @@
 }
 
 .hero-title {
-  /* 主視覺標語自己的字級，不與一般頁面的 h1 共用：390px 寬 30px → 1440px 寬 50.8px */
-  font-size: clamp(1.875rem, 1.3921rem + 1.981vw, 3.175rem);
+  /* 主視覺標語自己的字級，不與一般頁面的 h1 共用：767px 以下 30px，768px 起放大 → 1440px 寬 50.8px */
+  font-size: clamp(1.875rem, 0.3893rem + 3.0952vw, 3.175rem);
   line-height: 1.25;
   letter-spacing: 0.06em;
 }
@@ -172,8 +172,8 @@
 
 .stat-value {
   color: var(--wp--preset--color--accent);
-  /* 數字不是標題，不用標題字級：390px 寬 18.4px → 1440px 寬 28px */
-  font-size: clamp(1.15rem, 0.9271rem + 0.9143vw, 1.75rem);
+  /* 數字不是標題，不用標題字級：767px 以下 18.4px，768px 起放大 → 1440px 寬 28px */
+  font-size: clamp(1.15rem, 0.4643rem + 1.4286vw, 1.75rem);
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
@@ -312,8 +312,8 @@
   max-width: var(--chln-wide);
   margin: 0 auto;
   padding-block: var(--chln-section-space);
-  /* 上方接在數據卡片後，留白比其他區塊大：手機 56px → 1440px 寬 160px */
-  padding-top: clamp(3.5rem, 1.643rem + 9.286vw, 10rem);
+  /* 上方接在數據卡片後，留白比其他區塊大：767px 以下 48px（同其他區塊），768px 起放大 → 1440px 寬 160px */
+  padding-top: clamp(3rem, -5rem + 16.6667vw, 10rem);
 }
 
 .about-grid {
@@ -456,10 +456,6 @@
   .about-image {
     display: none;
   }
-
-  .about-inner {
-    padding-top: var(--chln-section-space);
-  }
 }
 
 /* 首頁：服務項目（編號為 CSS counter） */
@@ -494,10 +490,10 @@
 /* 標題組｜說明（靠右下）；下方四張服務卡片（參考 FTL 的 feature）：右上角插圖超出卡片上緣、左上角英文小標、名稱、說明；
    無框線、灰陰影（不能點，所以沒有滑過效果）；
    991px 以下兩欄、767px 以下一欄 */
-/* 標題組到卡片：3rem＋卡片上方預留給插圖的 1.75rem */
+/* 標題組到卡片：--chln-heading-gap＋卡片上方預留給插圖的 1.75rem（767px 以下 1rem） */
 .services-grid {
   display: grid;
-  gap: 3rem 4rem;
+  gap: var(--chln-heading-gap);
 }
 
 .services-intro {
@@ -590,11 +586,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* 一欄時每張卡上方的預留會疊在卡片之間，插圖改成只超出卡片上緣 1rem，預留跟著縮 */
+  .service-item {
+    padding-top: 1rem;
+  }
+
   .service-card {
     padding: 2.25rem 1.5rem 2rem;
   }
 
   .service-icon {
+    top: -1rem;
     width: 6.25rem;
   }
 }
@@ -722,20 +724,38 @@
 
 @media (max-width: 767px) {
   .cta-panel {
-    padding: 0 1.875rem;
+    padding: 0 1.5rem;
   }
 
+  /* 手機寬度不夠，只在標點換行會讓每行長短不一；改回一般換行，字排滿整行；pretty 避免最後一行只剩一兩個字 */
   .cta-summary {
     font-size: var(--wp--preset--font-size--s);
+    word-break: normal;
+    text-wrap: pretty;
   }
 
+  /* 手機：改回一般的實心按鈕（大小、顏色同最新消息的「查看全部消息」），滑過底色加深 */
   .cta-content .button {
     margin-top: 2rem;
+    padding: 0.75rem 3.5rem 0.75rem 1.75rem;
+    border-color: var(--wp--preset--color--primary);
+    background: var(--wp--preset--color--primary);
+    color: var(--wp--preset--color--white);
+    font-size: var(--wp--preset--font-size--s);
+    font-weight: 400;
   }
-}
 
-@media (max-width: 478px) {
-  .cta-panel {
-    padding: 0 1.5rem;
+  .cta-content .button::before {
+    left: calc(100% - 2.25rem);
+  }
+
+  .cta-content .button::after {
+    right: 1rem;
+  }
+
+  .cta-panel:hover .button,
+  .cta-content .button:hover {
+    border-color: var(--wp--preset--color--primary-dark);
+    background: var(--wp--preset--color--primary-dark);
   }
 }

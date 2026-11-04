@@ -4,7 +4,7 @@
 /* 991px 以下側欄隱藏，改為橫向捲動的分類列 */
 
 .drug-archive {
-  padding: 0 var(--chln-gutter) 6.25rem;
+  padding: 0 var(--chln-gutter) var(--chln-space-24);
 }
 
 /* 標題區：沿用聯絡我們的 .page-heading-inner（contact.css：上下留白、下方細線），上方多了麵包屑 */
@@ -219,10 +219,6 @@ a.page-numbers:hover {
 }
 
 @media (max-width: 991px) {
-  .drug-archive {
-    padding-bottom: 5rem;
-  }
-
   .drug-archive-inner {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -297,10 +293,6 @@ a.page-numbers:hover {
 }
 
 @media (max-width: 767px) {
-  .drug-archive {
-    padding-bottom: 2.5rem;
-  }
-
   .drug-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -324,7 +316,7 @@ a.page-numbers:hover {
   grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
   align-items: start;
   column-gap: 3rem;
-  padding-top: 2.5rem;
+  padding-top: var(--chln-crumb-gap);
 }
 
 /* 主圖與卡片圖片相同做法（base.css 的 .drug-card-media）：4:3 灰底框，圖片完整縮在框內
@@ -491,10 +483,6 @@ a.page-numbers:hover {
   .drug-details .drug-field {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
-  }
-
-  .drug-detail-grid {
-    padding-top: 1.5rem;
   }
 
   .drug-media.has-thumbs {

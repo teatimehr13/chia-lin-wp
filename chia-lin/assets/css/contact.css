@@ -10,7 +10,8 @@
 .page-heading-inner {
   max-width: var(--chln-wide);
   margin: 0 auto;
-  padding-block: clamp(3rem, 1.9rem + 4.6vw, 5rem) 2rem;
+  /* 767px 以下 48px，768px 起放大 → 1080px 寬 80px */
+  padding-block: clamp(3rem, -1.9231rem + 10.2564vw, 5rem) 2rem;
   border-bottom: 1px solid var(--wp--preset--color--divider);
 }
 
@@ -23,7 +24,7 @@
   text-transform: uppercase;
 }
 
-/* 390px 寬 30px → 1440px 寬 44px */
+/* 767px 以下 30px，768px 起放大 → 1440px 寬 44px */
 .page-heading-title {
   margin: 0;
   font-size: var(--wp--preset--font-size--page-title);
