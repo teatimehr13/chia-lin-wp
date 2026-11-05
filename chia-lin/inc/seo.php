@@ -42,7 +42,7 @@ function chln_meta_description() {
 }
 
 /**
- * 分享圖：有主圖的單篇（藥品、消息）用主圖，其他頁面用主題的預設圖（1200×630）.
+ * 分享圖：有主圖的單篇（藥品、消息）用主圖，其他頁面用主題的預設圖（網站圖示，600×600）.
  *
  * @return array{url: string, width: int, height: int}
  */
@@ -60,8 +60,8 @@ function chln_share_image() {
 	// 網址帶檔案修改時間：換圖後 Cloudflare 與 LINE 的快取會抓新的.
 	return array(
 		'url'    => add_query_arg( 'v', (string) filemtime( get_theme_file_path( 'assets/images/share.jpg' ) ), get_theme_file_uri( 'assets/images/share.jpg' ) ),
-		'width'  => 1200,
-		'height' => 630,
+		'width'  => 600,
+		'height' => 600,
 	);
 }
 
