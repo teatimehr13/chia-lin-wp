@@ -57,8 +57,9 @@ function chln_share_image() {
 			);
 		}
 	}
+	// 網址帶檔案修改時間：換圖後 Cloudflare 與 LINE 的快取會抓新的.
 	return array(
-		'url'    => get_theme_file_uri( 'assets/images/share.jpg' ),
+		'url'    => add_query_arg( 'v', (string) filemtime( get_theme_file_path( 'assets/images/share.jpg' ) ), get_theme_file_uri( 'assets/images/share.jpg' ) ),
 		'width'  => 1200,
 		'height' => 630,
 	);
