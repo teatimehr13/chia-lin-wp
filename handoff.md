@@ -6,6 +6,8 @@
 
 **SSH 操作方式（使用者選的）**：Claude 不直接 SSH 進伺服器，而是給指令（附一句白話說明），由使用者在提示框用 `! ` 執行。
 
+**2026-11-05 上線收尾**（本機、測試站、正式站都完成）：網站標題 `chia-lin` → 「嘉林藥品」（英文在 Polylang 翻譯字串設 “Chia Lin Pharmaceutical”）；中文聯絡頁 555 標題 `contact` → 「聯絡我們」；新增 `inc/seo.php`（meta description、OG、預設分享圖 `assets/images/share.jpg` 1200×630、沒設網站圖示時用 `assets/images/favicon.ico`）；產品主圖替代文字沒寫時用「名稱 圖片 N」（卡片圖刻意 `alt=""`＋`aria-hidden`，不改）；頁尾加「作品集展示，非官方網站。」（`site-footer/render.php`，固定文字）。正式站 ACF 6.8.11、FluentSMTP 2.4.5 已更新，Twenty Twenty-Five 兩站都刪了。聯絡資訊維持真實資料（使用者決定）。這些檢查已寫進 dev-tools `新案子流程.md` 第 8 步。
+
 ## 環境
 
 - **主題原始碼**：`C:\Users\a5432\projects\chia-lin-wp\chia-lin`（junction 到 Local 站 `chia-lin-new`，https://chia-lin-new.local）
