@@ -80,6 +80,8 @@ $chln_qrs     = array_filter(
 				<?php if ( chln_has_text( $attributes['copyright'] ) ) : ?>
 					<p class="copyright"><?php echo chln_text( $attributes['copyright'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<?php endif; ?>
+				<?php // 作品集聲明：用了真實公司的名稱，避免被誤認成官方網站；固定文字，不開放在編輯器修改. ?>
+				<p class="footer-disclaimer"><?php esc_html_e( '作品集展示，非官方網站。', 'chia-lin' ); ?></p>
 			</div>
 		</div>
 	</div>

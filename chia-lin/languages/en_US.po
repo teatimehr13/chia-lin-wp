@@ -134,3 +134,15 @@ msgstr "%1$s (%2$d)"
 
 msgid "隱私權政策"
 msgstr "Privacy Policy"
+
+msgid "作品集展示，非官方網站。"
+msgstr "Portfolio project — not the official website."
+
+msgid "結合台灣藥廠與生技公司產品的專業代理商，服務醫院、診所與藥局，持續開發自有學名藥。"
+msgstr "A specialist distributor of products from Taiwanese pharmaceutical and biotech companies, serving hospitals, clinics and pharmacies, and developing its own generic medicines."
+
+msgid "%1$s：%2$s"
+msgstr "%1$s: %2$s"
+
+msgid "；"
+msgstr "; "

@@ -72,11 +72,14 @@ if ( $chln_multi ) {
  */
 $chln_gallery_id = 'drug-' . $chln_id;
 $chln_figure     = static function ( $id, $first, $index ) use ( $chln_gallery_id, $chln_title ) {
-	// 圖片各語言共用，替代文字是中文；其他語言改用「名稱 圖片 N」.
+	// 圖片各語言共用，替代文字是中文；其他語言、或媒體庫沒寫替代文字時，改用「名稱 圖片 N」.
 	$alt = chln_lang() === chln_default_lang()
-		? (string) get_post_meta( $id, '_wp_attachment_image_alt', true )
+		? trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) )
+		: '';
+	if ( '' === $alt ) {
 		/* translators: 1: 藥品名稱, 2: 第幾張 */
-		: sprintf( __( '%1$s 圖片 %2$d', 'chia-lin' ), $chln_title, $index + 1 );
+		$alt = sprintf( __( '%1$s 圖片 %2$d', 'chia-lin' ), $chln_title, $index + 1 );
+	}
 	$img    = wp_get_attachment_image(
 		$id,
 		'large',
