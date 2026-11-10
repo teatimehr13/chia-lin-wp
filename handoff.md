@@ -6,7 +6,7 @@
 
 **SSH 操作方式（使用者選的）**：Claude 不直接 SSH 進伺服器，而是給指令（附一句白話說明），由使用者在提示框用 `! ` 執行。
 
-**2026-11-10 code review 小項**：主視覺檔名 `ChatGPT-Image-2026年7月28日-下午02_26_51.webp` → `hero-pharmacy.webp`（附件 2166，本機與正式站都改，用 dev-tools `rename-media.php`，ID 不變、頁面不用動；正式站已清 Varnish。測試站沒改）。同一份 review 的其他項使用者決定不做：列表頁 `/products/`、`/news/` 的 description 用預設那句；`twitter:card` 維持 `summary_large_image`（不分享到 X，LINE、FB 不看這個標籤）；首頁標題只有「嘉林藥品」；不加 Organization JSON-LD（會告訴搜尋引擎這是官方網站，和頁尾「非官方網站」矛盾）。沒用到的 ChatGPT 圖 1139、2162 還在媒體庫。
+**2026-11-10 code review 小項**：主視覺檔名 `ChatGPT-Image-2026年7月28日-下午02_26_51.webp` → `hero-pharmacy.webp`（附件 2166，本機與正式站都改，用 dev-tools `rename-media.php`，ID 不變、頁面不用動；正式站已清 Varnish。測試站沒改）。同一份 review 的其他項使用者決定不做：列表頁 `/products/`、`/news/` 的 description 用預設那句；`twitter:card` 維持 `summary_large_image`（不分享到 X，LINE、FB 不看這個標籤）；首頁標題只有「嘉林藥品」；不加 Organization JSON-LD（會告訴搜尋引擎這是官方網站，和頁尾「非官方網站」矛盾）。沒用到的 ChatGPT 圖 1139、2162 在本機與正式站都刪了（本機 Windows 刪附件時中文檔名的縮圖沒跟著刪，手動清掉；正式站正常）。
 
 **2026-11-05 上線收尾**（本機、測試站、正式站都完成）：網站標題 `chia-lin` → 「嘉林藥品」（英文在 Polylang 翻譯字串設 “Chia Lin Pharmaceutical”）；中文聯絡頁 555 標題 `contact` → 「聯絡我們」；新增 `inc/seo.php`（meta description、OG、預設分享圖 `assets/images/share.jpg`（使用者決定用網站圖示：600×600 正方形、圖示佔九成，白底；試過 1200×630 主視覺＋文字、1200×630 圖示置中，後者在 LINE 預覽白邊太多。圖示原檔只有 68px，放大有點糊，使用者接受。網址帶 `?v=<檔案修改時間>`，因為 Cloudflare 會快取舊圖）、沒設網站圖示時用 `assets/images/favicon.ico`）；產品主圖替代文字沒寫時用「名稱 圖片 N」（卡片圖刻意 `alt=""`＋`aria-hidden`，不改）；頁尾加「作品集展示，非官方網站。」（`site-footer/render.php`，固定文字）。正式站 ACF 6.8.11、FluentSMTP 2.4.5 已更新，Twenty Twenty-Five 兩站都刪了。聯絡資訊維持真實資料（使用者決定）。這些檢查已寫進 dev-tools `新案子流程.md` 第 8 步。
 
