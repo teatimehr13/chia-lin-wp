@@ -314,6 +314,16 @@ a.inquiry-item-name:hover {
   display: none;
 }
 
+/* Cloudflare Turnstile（外掛有設定金鑰時才有）：對齊輸入框那一欄；寬度跟著欄位（data-size="flexible"）。
+   上外距和送出鈕原本的一樣（3rem）：Invisible 模式時元件高度是 0，上下外距合併，送出鈕位置不變 */
+.inquiry-captcha {
+  margin: 3rem 0 0 12.5rem;
+}
+
+.inquiry-captcha + .inquiry-submit {
+  margin-top: 1.5rem;
+}
+
 /* 送出鈕：共用的 .button（base.css），這裡只調大小與位置 */
 .inquiry-submit {
   display: flex;
@@ -408,6 +418,7 @@ a.inquiry-item-name:hover {
     margin-left: 0;
   }
 
+  .inquiry-captcha,
   .inquiry-privacy {
     margin-left: 0;
   }

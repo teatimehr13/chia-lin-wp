@@ -2,7 +2,7 @@
 
 詢價／聯絡表單的送出處理。表單外觀由主題的區塊負責，外掛處理：
 
-- 驗證（必填、Email 格式、防機器人欄位、nonce）
+- 驗證（必填、Email 格式、防機器人欄位、nonce；可加 Cloudflare Turnstile）
 - 後台「詢價」紀錄：列表、詳細資料可修改、狀態（快速編輯也能改）、內部備註
 - 通知信：寄到設定的收件人，Reply-To 是詢價者，直接回覆就能回給客戶
 - LINE 推播（Messaging API，選用）
@@ -19,11 +19,44 @@ define( 'SITE_INQUIRY_LINE_TOKEN', 'Messaging API 的 Channel access token' );
 define( 'SITE_INQUIRY_LINE_TO', '收件的 userId 或 groupId，多個以逗號分隔' );
 ```
 
+### Cloudflare Turnstile（選用）
+
+防機器人驗證。在 Cloudflare 後台 Turnstile 新增 widget，**Hostname 加上正式站與測試站的網域**（本機用下面的測試金鑰，不用加），把金鑰寫進 `wp-config.php`：
+
+```php
+define( 'SITE_INQUIRY_TURNSTILE_SITE_KEY', 'Site key' );
+define( 'SITE_INQUIRY_TURNSTILE_SECRET', 'Secret key' );
+```
+
+- **主題的表單一定要呼叫 `site_inquiry_captcha()`**：設了金鑰、表單卻沒有元件時，送出都沒有 token，所有詢價都會被擋。
+- 兩個都沒設定：不輸出驗證元件、不載入 Cloudflare 的 JS、送出時不驗證，表單照常運作。只設了一個時也一樣略過，並寫進 log。
+- 模式（Managed／Non-interactive／Invisible）在 Cloudflare 後台的 widget 設定切換，程式碼不用改。
+- 元件的語言跟著頁面（`get_locale()`，有 Polylang 時是目前語言）。
+- 送出時在防機器人欄位之後、整理欄位之前，以 siteverify 驗證（不傳訪客 IP）。沒通過導回 `?inquiry=captcha`。
+- siteverify 連不上（逾時、非 200）時視為沒通過，寫 log，並推一則 LINE 警告（一小時最多一則；沒設定 LINE 時只寫 log）。
+- token 有效 5 分鐘。Cloudflare 文件說元件預設會在過期時自動更新（`refresh-expired: auto`）；過期的 token 送到 siteverify 會回 `timeout-or-duplicate`，導回 `captcha`。測試金鑰的 token 不會過期，這段要用正式金鑰才測得到。
+
+本機測試用 Cloudflare 的測試金鑰：
+
+| 用途 | 金鑰 |
+| --- | --- |
+| Site key：一定通過（看得到元件） | `1x00000000000000000000AA` |
+| Site key：一定通過（Invisible） | `1x00000000000000000000BB` |
+| Site key：一定失敗（前端） | `2x00000000000000000000AB` |
+| Secret：一定通過 | `1x0000000000000000000000000000000AA` |
+| Secret：一定失敗 | `2x0000000000000000000000000000000AA` |
+
+### 上線步驟
+
+1. 先在正式站、測試站的 `wp-config.php` 加上金鑰（Cloudways 推送不會覆蓋 `wp-config.php`），再推程式碼。
+2. 主題的表單訊息是區塊欄位，存在資料庫，**不會跟著程式碼推上去**。新增的訊息（例如 Turnstile 的「驗證未通過」）在預設語言會用區塊的預設值；其他語言的頁面要在編輯器手動補上翻譯（嘉林：英文聯絡頁的「安全驗證未通過的訊息」「還沒完成安全驗證的提示」）。
+3. 正式網域送一次測試詢價，確認通知信、LINE、後台紀錄都有。
+
 ## 主題的表單
 
 ```php
 <?php if ( function_exists( 'site_inquiry_fields' ) ) : ?>
-<?php $status = site_inquiry_status(); // sent、invalid、error 或空字串 ?>
+<?php $status = site_inquiry_status(); // sent、invalid、captcha、error 或空字串 ?>
 <?php if ( 'sent' === $status ) : ?>
 	<div id="inquiry-form"><?php echo esc_html( site_inquiry_settings()['success'] ); ?></div>
 <?php else : ?>
@@ -32,13 +65,15 @@ define( 'SITE_INQUIRY_LINE_TO', '收件的 userId 或 groupId，多個以逗號�
 		<?php foreach ( site_inquiry_fields() as $name => $field ) : ?>
 			<?php // 依 $field['type']、['required']、['autocomplete'] 輸出 name="<?php echo $name ?>" 的欄位 ?>
 		<?php endforeach; ?>
+		<?php site_inquiry_captcha(); // Turnstile（有設定金鑰時才輸出 <div class="inquiry-captcha">…） ?>
 		<button type="submit">送出</button>
 	</form>
 <?php endif; ?>
 <?php endif; ?>
 ```
 
-- 送出後導回原頁面，網址帶 `?inquiry=sent|invalid|error#inquiry-form`。表單或完成區塊要有 `id="inquiry-form"`。
+- 送出後導回原頁面，網址帶 `?inquiry=sent|invalid|captcha|error#inquiry-form`。表單或完成區塊要有 `id="inquiry-form"`。
+- Turnstile：`site_inquiry_captcha()` 放在送出按鈕前。表單是一般 POST，伺服器驗證失敗時訪客填的內容會清掉，所以主題的前端最好先檢查：`.inquiry-captcha` 裡的 `cf-turnstile-response` 是空的就先不送出（嘉林的 `view.js`）。沒有這個欄位（Cloudflare 的 JS 被擋）時照常送出，交給伺服器判斷。
 - 詢價清單：表單每個品項送出 `items[產品 ID]=數量`。
 - 編輯器：設定是網站設定 `site_inquiry`（`recipient`、`success`），用 `useEntityProp( 'root', 'site', 'site_inquiry' )` 讀寫。
 

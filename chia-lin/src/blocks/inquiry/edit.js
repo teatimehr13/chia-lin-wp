@@ -90,6 +90,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<TextareaControl __nextHasNoMarginBottom label={ __( '欄位未填完整時的訊息', 'chia-lin' ) } value={ invalidMessage } onChange={ set( 'invalidMessage' ) } rows={ 2 } />
 					<TextareaControl __nextHasNoMarginBottom label={ __( '送出失敗時的訊息', 'chia-lin' ) } value={ errorMessage } onChange={ set( 'errorMessage' ) } rows={ 2 } />
+					<TextareaControl __nextHasNoMarginBottom label={ __( '安全驗證未通過的訊息', 'chia-lin' ) } help={ __( '有設定 Cloudflare Turnstile 時才會用到。', 'chia-lin' ) } value={ attributes.captchaMessage } onChange={ set( 'captchaMessage' ) } rows={ 2 } />
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={ __( '還沒完成安全驗證的提示', 'chia-lin' ) } help={ __( '驗證還沒完成就按送出時，顯示在驗證框下方。', 'chia-lin' ) } value={ attributes.captchaPending } onChange={ set( 'captchaPending' ) } />
 				</PanelBody>
 			</InspectorControls>
 			<section { ...useBlockProps( { className: 'inquiry' } ) } id="inquiry" aria-labelledby="inquiry-title">

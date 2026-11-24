@@ -45,7 +45,9 @@
 		"requiredError": { "type": "string", "role": "content", "default": "請填寫此欄位。" },
 		"emailError": { "type": "string", "role": "content", "default": "Email 格式不正確，例如 name@example.com。" },
 		"invalidMessage":{ "type": "string", "role": "content", "default": "請完整填寫所有欄位，並確認 Email 格式正確。" },
-		"errorMessage": { "type": "string", "role": "content", "default": "送出失敗，請重新整理頁面後再試一次。" }
+		"errorMessage": { "type": "string", "role": "content", "default": "送出失敗，請重新整理頁面後再試一次。" },
+		"captchaMessage": { "type": "string", "role": "content", "default": "驗證未通過，請再試一次。" },
+		"captchaPending": { "type": "string", "role": "content", "default": "請先完成安全驗證。" }
 	},
 	"editorScript": "file:./index.js",
 	"viewScriptModule": "file:./view.js",

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: 詢價表單
- * Description: 詢價表單的送出處理：驗證、寄通知信、後台詢價紀錄（可改狀態與內部備註）、LINE 推播。表單外觀由主題的區塊負責，外掛只處理送出與資料。
+ * Description: 詢價表單的送出處理：驗證（可加 Cloudflare Turnstile）、寄通知信、後台詢價紀錄（可改狀態與內部備註）、LINE 推播。表單外觀由主題的區塊負責，外掛只處理送出與資料。
  * Version: 1.0.0
  * Requires at least: 6.6
  * Requires PHP: 8.0
@@ -16,6 +16,11 @@
  *   define( 'SITE_INQUIRY_LINE_TO', '收件的 userId 或 groupId，多個以逗號分隔' );
  * 沒有設定時只寄信、建立詢價紀錄，不推播.
  *
+ * Cloudflare Turnstile（選用）也寫在 wp-config.php，主題在送出按鈕前呼叫 site_inquiry_captcha()：
+ *   define( 'SITE_INQUIRY_TURNSTILE_SITE_KEY', 'Site key' );
+ *   define( 'SITE_INQUIRY_TURNSTILE_SECRET', 'Secret key' );
+ * 沒有設定時不輸出驗證元件、不驗證.
+ *
  * @package site-inquiry
  */
 
@@ -27,6 +32,7 @@ require_once __DIR__ . '/includes/post-type.php';
 require_once __DIR__ . '/includes/admin.php';
 require_once __DIR__ . '/includes/email.php';
 require_once __DIR__ . '/includes/line.php';
+require_once __DIR__ . '/includes/turnstile.php';
 require_once __DIR__ . '/includes/handler.php';
 
 /**

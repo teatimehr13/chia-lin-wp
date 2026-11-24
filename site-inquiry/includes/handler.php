@@ -1,8 +1,8 @@
 <?php
 /**
- * 表單送出（admin-post.php?action=site_inquiry）：驗證 → 建立詢價紀錄 → 寄通知信 → LINE 推播 → 導回原頁面.
+ * 表單送出（admin-post.php?action=site_inquiry）：驗證（nonce、防機器人欄位、Turnstile、欄位） → 建立詢價紀錄 → 寄通知信 → LINE 推播 → 導回原頁面.
  *
- * 導回時網址加上 ?inquiry=sent|invalid|error 與 #inquiry-form，主題依 site_inquiry_status() 顯示結果.
+ * 導回時網址加上 ?inquiry=sent|invalid|captcha|error 與 #inquiry-form，主題依 site_inquiry_status() 顯示結果.
  *
  * @package site-inquiry
  */
@@ -33,14 +33,14 @@ function site_inquiry_form_fields( $trap_label = '網站（請留空）' ) {
 }
 
 /**
- * 送出結果：sent、invalid、error，沒有送出時為空字串.
+ * 送出結果：sent、invalid、captcha（Turnstile 驗證未通過）、error，沒有送出時為空字串.
  *
  * @return string
  */
 function site_inquiry_status() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只讀取送出結果顯示訊息.
 	$status = isset( $_GET['inquiry'] ) ? sanitize_key( wp_unslash( $_GET['inquiry'] ) ) : '';
-	return in_array( $status, array( 'sent', 'invalid', 'error' ), true ) ? $status : '';
+	return in_array( $status, array( 'sent', 'invalid', 'captcha', 'error' ), true ) ? $status : '';
 }
 
 /**
@@ -95,6 +95,10 @@ function site_inquiry_handle() {
 	// 防機器人：隱藏欄位有值就當作成功，不處理.
 	if ( ! empty( $_POST['website'] ) ) {
 		$redirect( 'sent' );
+	}
+	// Cloudflare Turnstile（沒有設定金鑰時略過）.
+	if ( ! site_inquiry_turnstile_verify() ) {
+		$redirect( 'captcha' );
 	}
 
 	$data  = array(

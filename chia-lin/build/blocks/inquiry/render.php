@@ -24,6 +24,7 @@ chln_use_inquiry_list();
 // 失敗與欄位不完整的訊息（成功時改顯示完成區塊）.
 $chln_messages = array(
 	'invalid' => $attributes['invalidMessage'],
+	'captcha' => $attributes['captchaMessage'],
 	'error'   => $attributes['errorMessage'],
 );
 $chln_tel      = chln_tel_url( $chln_contact['phone'] );
@@ -78,7 +79,7 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 			</div>
 		<?php else : ?>
 		<?php // 必填檢查由 view.js 處理（novalidate 關掉瀏覽器預設提示）：未填或格式錯誤時框線變紅，欄位下方顯示提示. ?>
-		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( site_inquiry_form_action() ); ?>" novalidate data-required-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['requiredError'] ) ); ?>" data-email-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['emailError'] ) ); ?>">
+		<form class="inquiry-form" id="inquiry-form" method="post" action="<?php echo esc_url( site_inquiry_form_action() ); ?>" novalidate data-required-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['requiredError'] ) ); ?>" data-email-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['emailError'] ) ); ?>" data-captcha-error="<?php echo esc_attr( wp_strip_all_tags( (string) $attributes['captchaPending'] ) ); ?>">
 			<?php site_inquiry_form_fields( __( '網站（請留空）', 'chia-lin' ) ); ?>
 			<?php if ( isset( $chln_messages[ $chln_status ] ) ) : ?>
 				<p class="inquiry-message" role="alert"><?php echo esc_html( wp_strip_all_tags( (string) $chln_messages[ $chln_status ] ) ); ?></p>
@@ -135,6 +136,10 @@ $chln_again    = get_permalink() ? get_permalink() . '#inquiry-form' : '';
 					</div>
 				</div>
 			<?php endforeach; ?>
+			<?php // Cloudflare Turnstile（外掛有設定金鑰時才輸出）；還沒完成驗證時 view.js 先擋下送出. ?>
+			<?php if ( function_exists( 'site_inquiry_captcha' ) ) : ?>
+				<?php site_inquiry_captcha(); ?>
+			<?php endif; ?>
 			<button class="button inquiry-submit" type="submit"><?php echo chln_text( $attributes['submitLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 			<?php if ( chln_has_text( $attributes['privacyNote'] ) ) : ?>
 				<p class="inquiry-privacy"><?php echo chln_privacy_note( $attributes['privacyNote'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
