@@ -34,7 +34,7 @@ define( 'SITE_INQUIRY_TURNSTILE_SECRET', 'Secret key' );
 - 元件的語言跟著頁面（`get_locale()`，有 Polylang 時是目前語言）。
 - 送出時在防機器人欄位之後、整理欄位之前，以 siteverify 驗證（不傳訪客 IP）。沒通過導回 `?inquiry=captcha`。
 - siteverify 連不上（逾時、非 200）時視為沒通過，寫 log，並推一則 LINE 警告（一小時最多一則；沒設定 LINE 時只寫 log）。
-- token 有效 5 分鐘。Cloudflare 文件說元件預設會在過期時自動更新（`refresh-expired: auto`）；過期的 token 送到 siteverify 會回 `timeout-or-duplicate`，導回 `captcha`。測試金鑰的 token 不會過期，這段要用正式金鑰才測得到。
+- token 有效 5 分鐘，元件預設會在過期時自動更新（`refresh-expired: auto`）。嘉林本機用正式金鑰實測：約 294 秒時 `cf-turnstile-response` 變成空的，約 60 秒後自動換成新 token；這段空窗按送出會被前端擋下（顯示「請先完成安全驗證」），等新 token 出來再按就能送出。測試金鑰的 token 不會過期，測不到這段。
 
 本機測試用 Cloudflare 的測試金鑰：
 
