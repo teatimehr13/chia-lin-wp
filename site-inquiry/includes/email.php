@@ -22,8 +22,9 @@ function site_inquiry_send_email( $data ) {
 	$name    = (string) ( $data['fields']['name'] ?? '' );
 	$email   = (string) ( $data['fields']['email'] ?? '' );
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+	// 只放 Email：wp_mail() 會先用逗號切開 Reply-To 再解析名稱，姓名有逗號時回覆對象會錯（加引號也一樣）.
 	if ( is_email( $email ) ) {
-		$headers[] = 'Reply-To: ' . ( '' !== $name ? $name . ' ' : '' ) . '<' . $email . '>';
+		$headers[] = 'Reply-To: ' . $email;
 	}
 	$sent = wp_mail(
 		$recipient,
